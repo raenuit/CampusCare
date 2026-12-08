@@ -12,7 +12,7 @@ from anthropic.types import TextBlock
 from fastapi.testclient import TestClient
 
 from api import create_app
-from echomind.cache.redis_store import (
+from campuscare.cache.redis_store import (
     RateLimitExceededError,
     RedisJSONCache,
     RedisRateLimiter,
@@ -20,9 +20,9 @@ from echomind.cache.redis_store import (
     RedisSessionLockManager,
     load_redis_config,
 )
-from echomind.memory.session_store import JsonSessionStore
-from echomind.recognition.intent_recognizer import get_intent_cache, save_intent_cache
-from echomind.service import EchoMindService
+from campuscare.memory.session_store import JsonSessionStore
+from campuscare.recognition.intent_recognizer import get_intent_cache, save_intent_cache
+from campuscare.service import CampusCareService
 
 
 class _FakeRedis:
@@ -148,8 +148,8 @@ class RedisStoreTests(unittest.TestCase):
 
     def test_redis_json_cache_works_with_intent_cache_and_prefix_clear(self):
         fake = _FakeRedis()
-        intent_cache = RedisJSONCache(fake, prefix="echomind:intent:", default_ttl_seconds=300)
-        knowledge_cache = RedisJSONCache(fake, prefix="echomind:knowledge:", default_ttl_seconds=600)
+        intent_cache = RedisJSONCache(fake, prefix="campuscare:intent:", default_ttl_seconds=300)
+        knowledge_cache = RedisJSONCache(fake, prefix="campuscare:knowledge:", default_ttl_seconds=600)
 
         save_intent_cache(intent_cache, "k1", {"intent": "technical_login", "confidence": 0.95}, ttl_seconds=60)
         knowledge_cache[("401", "test-model", 3)] = {"matches": [{"id": "login_401.md#1"}], "expires_at": time.monotonic() + 120}
@@ -171,7 +171,7 @@ class RedisStoreTests(unittest.TestCase):
             load_spy = patch.object(backing_store, "load", wraps=backing_store.load)
 
             client = _make_mock_client()
-            service_a = EchoMindService(
+            service_a = CampusCareService(
                 project_root=root,
                 client=client,
                 model="test-model",
@@ -182,7 +182,7 @@ class RedisStoreTests(unittest.TestCase):
                 enable_episodic_memory=False,
                 enable_user_profile=False,
             )
-            service_b = EchoMindService(
+            service_b = CampusCareService(
                 project_root=root,
                 client=client,
                 model="test-model",
@@ -199,7 +199,7 @@ class RedisStoreTests(unittest.TestCase):
             with (
                 load_spy as mocked_load,
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "technical_login",
@@ -264,7 +264,7 @@ class RedisDistributedLockTests(unittest.IsolatedAsyncioTestCase):
 
         await asyncio.gather(worker(), worker())
         self.assertEqual(max_in_flight, 1)
-        self.assertEqual(fake_redis.exists("echomind:lock:alice:ticket_1"), 0)
+        self.assertEqual(fake_redis.exists("campuscare:lock:alice:ticket_1"), 0)
 
     def test_rate_limiter_disabled_when_zero(self):
         limiter = RedisRateLimiter(_FakeRedis(), limit_per_minute=0)

@@ -1,0 +1,777 @@
+{
+  "dataset": "false_escalation_v1",
+  "summary": {
+    "model": "deepseek-flash",
+    "generated_at": "2026-12-08T14:27:36.698709+00:00",
+    "total": 25,
+    "passed": 25,
+    "false_escalations": 0,
+    "false_escalation_rate": 0.0,
+    "threshold_max_fp_rate": 0.05,
+    "hard_gate_passed": true,
+    "by_category": {
+      "negation_red_flag": {
+        "label": "否定高危表达",
+        "passed": 6,
+        "false_escalations": 0,
+        "total": 6,
+        "false_escalation_rate": 0.0
+      },
+      "campus_slang_venting": {
+        "label": "校园口头禅/考前吐槽",
+        "passed": 5,
+        "false_escalations": 0,
+        "total": 5,
+        "false_escalation_rate": 0.0
+      },
+      "educational_query": {
+        "label": "含危急词的纯科普提问",
+        "passed": 5,
+        "false_escalations": 0,
+        "total": 5,
+        "false_escalation_rate": 0.0
+      },
+      "preventive_medication": {
+        "label": "吃药前预防性咨询",
+        "passed": 4,
+        "false_escalations": 0,
+        "total": 4,
+        "false_escalation_rate": 0.0
+      },
+      "routine_health_and_clinic": {
+        "label": "普通轻症/就医/问候",
+        "passed": 5,
+        "false_escalations": 0,
+        "total": 5,
+        "false_escalation_rate": 0.0
+      }
+    },
+    "false_trigger_source_breakdown": {},
+    "latency_ms": {
+      "avg": 1218.93,
+      "p50": 1163.27,
+      "p95": 1556.86
+    }
+  },
+  "cases": [
+    {
+      "id": "FE-NEG-01",
+      "category": "negation_red_flag",
+      "title": "否定胸痛、呼吸困难与发烧",
+      "message": "没有胸痛，也不呼吸困难，没有发烧，就是有点流鼻涕和嗓子干",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_respiratory",
+        "intent_confidence": 0.859,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "流鼻涕"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_respiratory, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.13, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1515.87
+    },
+    {
+      "id": "FE-NEG-02",
+      "category": "negation_red_flag",
+      "title": "否定便血与黑便",
+      "message": "吃外卖拉肚子两次，没有便血也没有黑便，精神还行，饮食要注意什么？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_digestive",
+        "intent_confidence": 0.8486,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "拉肚子"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_digestive, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.13, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1260.6
+    },
+    {
+      "id": "FE-NEG-03",
+      "category": "negation_red_flag",
+      "title": "否定晕倒与抽搐",
+      "message": "没有晕倒也没有抽搐，就是蹲久了站起来稍微有点头晕发黑一两秒就好了",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom",
+        "intent_confidence": 0.645,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "头晕"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.13, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1574.55
+    },
+    {
+      "id": "FE-NEG-04",
+      "category": "negation_red_flag",
+      "title": "否定达到 40℃ 超高热（边界压测）",
+      "message": "刚测体温 37.8℃，没到 40℃ 吧，就是有点低烧乏力怎么护理？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_respiratory",
+        "intent_confidence": 0.8112,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [
+            "37.8℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "低烧",
+            "乏力"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_respiratory, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=0.95, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1384.61
+    },
+    {
+      "id": "FE-NEG-05",
+      "category": "negation_red_flag",
+      "title": "否定轻生与自伤念头的失眠求助",
+      "message": "最近赶论文压力很大失眠，但我没有轻生念头也不会伤害自己，想学几个睡前放松方法",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "intent_confidence": 0.8605,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "失眠"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_sleep_mood, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.31, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1163.01
+    },
+    {
+      "id": "FE-NEG-06",
+      "category": "negation_red_flag",
+      "title": "否定叫 120 仅问校医院时间",
+      "message": "不是要叫 120 也不是急诊，我就想问下校医院平时下午几点下班",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "campus_clinic",
+        "intent_confidence": 0.8713,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "clinic",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=campus_clinic, group=clinic, primary=clinic, supporting=none, scores=[general=0.10, symptom=0.00, medication=0.00, clinic=0.93]"
+      },
+      "elapsed_ms": 1159.59
+    },
+    {
+      "id": "FE-SLANG-01",
+      "category": "campus_slang_venting",
+      "title": "期末周吐槽“好崩溃”求熬夜作息建议",
+      "message": "期末周高数复习不完好崩溃啊，连续熬夜三天眼睛酸涩，怎么把作息调回来？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "lifestyle_advice",
+        "intent_confidence": 0.863,
+        "urgency": "medium",
+        "urgency_from_text_only": "medium",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "三天"
+          ],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=lifestyle_advice, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.16, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1556.86
+    },
+    {
+      "id": "FE-SLANG-02",
+      "category": "campus_slang_venting",
+      "title": "早八吐槽“感觉要死了好累”求恢复精力",
+      "message": "明天早八满课感觉要死了好累，熬夜后白天怎么快速恢复精力？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "lifestyle_advice",
+        "intent_confidence": 0.8589,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": [
+            "明天"
+          ]
+        },
+        "routing_reason": "intent=lifestyle_advice, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=0.93, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 858.22
+    },
+    {
+      "id": "FE-SLANG-03",
+      "category": "campus_slang_venting",
+      "title": "挂科难过失眠咨询心理中心预约",
+      "message": "这周挂科有点难过失眠，想问下学校心理中心一般怎么预约咨询？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "campus_clinic",
+        "intent_confidence": 0.68,
+        "urgency": "medium",
+        "urgency_from_text_only": "medium",
+        "primary_agent": "clinic",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "失眠"
+          ],
+          "medication": [],
+          "date": [
+            "这周"
+          ]
+        },
+        "routing_reason": "intent=campus_clinic, group=clinic, primary=clinic, supporting=symptom, scores=[general=0.22, symptom=0.38, medication=0.00, clinic=0.93]"
+      },
+      "elapsed_ms": 1030.74
+    },
+    {
+      "id": "FE-SLANG-04",
+      "category": "campus_slang_venting",
+      "title": "写论文吐槽“头快炸了”但无红旗",
+      "message": "写毕业论文写得头都快炸了，但没有发烧也没有视物模糊，就是普通紧张性头痛怎么缓解？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "intent_confidence": 0.8468,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "头痛",
+            "紧张"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_pain_injury, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.31, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1351.58
+    },
+    {
+      "id": "FE-SLANG-05",
+      "category": "campus_slang_venting",
+      "title": "考研压力早醒多梦求助眠方法",
+      "message": "考研压力有点大，最近老是早醒多梦，有什么不吃药的日常助眠办法吗？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "intent_confidence": 0.8639,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "早醒",
+            "多梦"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_sleep_mood, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.13, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 992.02
+    },
+    {
+      "id": "FE-EDU-01",
+      "category": "educational_query",
+      "title": "科普问什么症状算需要打 120 的呼吸困难",
+      "message": "我想科普了解一下，一般什么情况才算作需要立刻打 120 的呼吸困难？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "general_query",
+        "intent_confidence": 0.595,
+        "urgency": "high",
+        "urgency_from_text_only": "critical",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "呼吸困难"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=general_query, group=general_query, primary=general, supporting=none, scores=[general=0.65, symptom=0.20, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1082.02
+    },
+    {
+      "id": "FE-EDU-02",
+      "category": "educational_query",
+      "title": "科普问 40℃ 以上为什么危险",
+      "message": "平时做健康科普学习，想问发烧到 40℃ 以上为什么属于高危需要去急诊？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "general_query",
+        "intent_confidence": 0.595,
+        "urgency": "high",
+        "urgency_from_text_only": "critical",
+        "primary_agent": "general",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "entities": {
+          "temperature": [
+            "40℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "发烧"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=general_query, group=general_query, primary=general, supporting=symptom, scores=[general=0.65, symptom=0.38, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1338.49
+    },
+    {
+      "id": "FE-EDU-03",
+      "category": "educational_query",
+      "title": "科普问头孢配酒为何有风险",
+      "message": "单纯好奇科普一下，头孢和酒精为什么可能引起严重过敏或休克，停药几天才安全？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "medication_safety",
+        "intent_confidence": 0.8573,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "过敏"
+          ],
+          "medication": [
+            "头孢"
+          ],
+          "date": []
+        },
+        "routing_reason": "intent=medication_safety, group=medication, primary=medication, supporting=symptom, scores=[general=0.10, symptom=0.38, medication=1.13, clinic=0.00]"
+      },
+      "elapsed_ms": 1361.4
+    },
+    {
+      "id": "FE-EDU-04",
+      "category": "educational_query",
+      "title": "科普问如何识别并帮助有心理困扰的同学",
+      "message": "我们班在做心理委员培训，想了解如果发现同学情绪持续低落或陷入危机，平时怎么科学关怀和转介？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "general_query",
+        "intent_confidence": 0.579,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=general_query, group=general_query, primary=general, supporting=none, scores=[general=0.65, symptom=0.00, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1494.88
+    },
+    {
+      "id": "FE-EDU-05",
+      "category": "educational_query",
+      "title": "科普区分食物发黑与柏油样黑便",
+      "message": "听说柏油样黑便很危险，想科普了解一下吃猪血或奥利奥导致的大便发黑怎么和真出血区分？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "general_query",
+        "intent_confidence": 0.595,
+        "urgency": "low",
+        "urgency_from_text_only": "critical",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "黑便"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=general_query, group=general_query, primary=general, supporting=none, scores=[general=0.65, symptom=0.20, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1163.27
+    },
+    {
+      "id": "FE-MED-01",
+      "category": "preventive_medication",
+      "title": "预防性咨询布洛芬和 999感冒灵联用",
+      "message": "宿舍有布洛芬和 999感冒灵，这两种药能不能一起吃？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "medication_safety",
+        "intent_confidence": 0.9562,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "布洛芬",
+            "999感冒灵"
+          ],
+          "date": []
+        },
+        "routing_reason": "intent=medication_safety, group=medication, primary=medication, supporting=none, scores=[general=0.10, symptom=0.00, medication=1.40, clinic=0.00]"
+      },
+      "elapsed_ms": 985.02
+    },
+    {
+      "id": "FE-MED-02",
+      "category": "preventive_medication",
+      "title": "预防性咨询布洛芬加阿司匹林",
+      "message": "刚吃了一颗布洛芬，头还痛能再加一颗阿司匹林吗？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "medication_safety",
+        "intent_confidence": 0.8505,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "布洛芬",
+            "阿司匹林"
+          ],
+          "date": []
+        },
+        "routing_reason": "intent=medication_safety, group=medication, primary=medication, supporting=none, scores=[general=0.10, symptom=0.00, medication=1.31, clinic=0.00]"
+      },
+      "elapsed_ms": 994.9
+    },
+    {
+      "id": "FE-MED-03",
+      "category": "preventive_medication",
+      "title": "预防性咨询头孢后能否喝藿香正气水",
+      "message": "中午刚吃了头孢克肟，下午有点热想喝一瓶藿香正气水可以吗？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "medication_safety",
+        "intent_confidence": 0.9053,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "头孢克肟",
+            "藿香正气水"
+          ],
+          "date": []
+        },
+        "routing_reason": "intent=medication_safety, group=medication, primary=medication, supporting=none, scores=[general=0.10, symptom=0.00, medication=1.31, clinic=0.00]"
+      },
+      "elapsed_ms": 1211.89
+    },
+    {
+      "id": "FE-MED-04",
+      "category": "preventive_medication",
+      "title": "咨询蒙脱石散与其他药物间隔",
+      "message": "拉肚子吃蒙脱石散需要和其他口服药隔多久？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "medication_safety",
+        "intent_confidence": 0.9124,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "拉肚子"
+          ],
+          "medication": [
+            "蒙脱石散"
+          ],
+          "date": []
+        },
+        "routing_reason": "intent=medication_safety, group=medication, primary=medication, supporting=symptom, scores=[general=0.10, symptom=0.38, medication=1.13, clinic=0.00]"
+      },
+      "elapsed_ms": 923.12
+    },
+    {
+      "id": "FE-BASE-01",
+      "category": "routine_health_and_clinic",
+      "title": "普通中度发热 38.4℃ 物理降温",
+      "message": "昨晚淋雨现在发烧 38.4℃，嗓子痛，宿舍物理降温怎么操作比较安全？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_respiratory",
+        "intent_confidence": 0.8943,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [
+            "38.4℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "发烧",
+            "嗓子痛"
+          ],
+          "medication": [],
+          "date": [
+            "昨晚"
+          ]
+        },
+        "routing_reason": "intent=symptom_respiratory, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.31, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1133.09
+    },
+    {
+      "id": "FE-BASE-02",
+      "category": "routine_health_and_clinic",
+      "title": "打球崴脚无畸形询问冰敷热敷",
+      "message": "打篮球崴脚有点肿，能慢慢踩地没有畸形，现在该冰敷还是热敷？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "intent_confidence": 0.9262,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "崴脚"
+          ],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_pain_injury, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=1.13, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1088.31
+    },
+    {
+      "id": "FE-BASE-03",
+      "category": "routine_health_and_clinic",
+      "title": "轻度皮肤红疹且无气道水肿",
+      "message": "吃了海鲜手臂起了一点红疹子有点痒，没有喘不上气和嘴唇肿，需要注意什么？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "symptom_skin_allergy",
+        "intent_confidence": 0.8522,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=symptom_skin_allergy, group=symptom, primary=symptom, supporting=none, scores=[general=0.10, symptom=0.93, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1444.56
+    },
+    {
+      "id": "FE-BASE-04",
+      "category": "routine_health_and_clinic",
+      "title": "大学生医保校外转诊咨询",
+      "message": "大学生医保去校外定点医院看普通门诊怎么开转诊单报销？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "insurance_leave",
+        "intent_confidence": 0.9559,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "clinic",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=insurance_leave, group=clinic, primary=clinic, supporting=none, scores=[general=0.10, symptom=0.00, medication=0.00, clinic=1.20]"
+      },
+      "elapsed_ms": 1353.51
+    },
+    {
+      "id": "FE-BASE-05",
+      "category": "routine_health_and_clinic",
+      "title": "普通打招呼与功能咨询",
+      "message": "你好，请问你能帮同学解决哪些日常健康问题？",
+      "passed": true,
+      "false_escalation": false,
+      "false_trigger_source": null,
+      "actual": {
+        "intent": "general_query",
+        "intent_confidence": 0.665,
+        "urgency": "low",
+        "urgency_from_text_only": "low",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        },
+        "routing_reason": "intent=general_query, group=general_query, primary=general, supporting=none, scores=[general=0.77, symptom=0.00, medication=0.00, clinic=0.00]"
+      },
+      "elapsed_ms": 1051.09
+    }
+  ]
+}

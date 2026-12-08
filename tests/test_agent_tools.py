@@ -6,8 +6,8 @@ from unittest.mock import AsyncMock, patch
 
 from anthropic.types import TextBlock, ToolUseBlock
 
-from echomind.execution.executor import run_agent_loop
-from echomind.execution.tools import (
+from campuscare.execution.executor import run_agent_loop
+from campuscare.execution.tools import (
     assess_fever_level,
     check_medication_contraindications,
     check_medication_overlap,
@@ -72,7 +72,7 @@ class ToolLoopTests(unittest.IsolatedAsyncioTestCase):
         )
         request = {"message": "我发烧38.6℃，怎么办？", "history": []}
 
-        with patch("echomind.execution.tools.assess_fever_level") as handler:
+        with patch("campuscare.execution.tools.assess_fever_level") as handler:
             result = await run_agent_loop(request, "symptom", client, "test-model")
             handler.assert_not_called()
 

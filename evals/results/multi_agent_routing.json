@@ -1,0 +1,1571 @@
+{
+  "dataset": "multi_agent_routing_v1",
+  "summary": {
+    "model": "deepseek-flash",
+    "generated_at": "2026-12-08T14:33:00.654789+00:00",
+    "total": 30,
+    "passed": 30,
+    "overall_accuracy": 1.0,
+    "role_set_exact_accuracy": 1.0,
+    "primary_accuracy": 1.0,
+    "single_over_fanout_count": 0,
+    "single_over_fanout_rate": 0.0,
+    "role_micro_metrics": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "by_category": {
+      "single_role": {
+        "label": "纯单角色(防过度并发)",
+        "passed": 12,
+        "total": 12,
+        "accuracy": 1.0
+      },
+      "dual_symptom_medication": {
+        "label": "双角色: 症状+用药",
+        "passed": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "dual_symptom_clinic": {
+        "label": "双角色: 症状+校医院",
+        "passed": 5,
+        "total": 5,
+        "accuracy": 1.0
+      },
+      "dual_medication_clinic": {
+        "label": "双角色: 用药+校医院",
+        "passed": 4,
+        "total": 4,
+        "accuracy": 1.0
+      },
+      "triple_all_specialists": {
+        "label": "三角色并发: 症状+用药+校医院",
+        "passed": 4,
+        "total": 4,
+        "accuracy": 1.0
+      }
+    },
+    "latency_ms": {
+      "avg": 1220.94,
+      "p50": 1175.36,
+      "p95": 1526.42
+    }
+  },
+  "cases": [
+    {
+      "id": "RT-S-01",
+      "category": "single_role",
+      "title": "纯问候应单派 general",
+      "message": "你好，请问在吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "general"
+        ],
+        "allowed_primary": [
+          "general"
+        ]
+      },
+      "actual": {
+        "intent": "greeting",
+        "urgency": "low",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "roles": [
+          "general"
+        ],
+        "scores": {
+          "general": 0.77,
+          "symptom": 0.0,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1526.42
+    },
+    {
+      "id": "RT-S-02",
+      "category": "single_role",
+      "title": "纯感谢应单派 general",
+      "message": "谢谢你的耐心解答，心里踏实多了！",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "general"
+        ],
+        "allowed_primary": [
+          "general"
+        ]
+      },
+      "actual": {
+        "intent": "feedback",
+        "urgency": "low",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "roles": [
+          "general"
+        ],
+        "scores": {
+          "general": 0.77,
+          "symptom": 0.0,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1267.18
+    },
+    {
+      "id": "RT-S-03",
+      "category": "single_role",
+      "title": "纯咨询功能边界应单派 general",
+      "message": "你好，请问你能帮同学解决哪些日常健康咨询？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "general"
+        ],
+        "allowed_primary": [
+          "general"
+        ]
+      },
+      "actual": {
+        "intent": "general_query",
+        "urgency": "low",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "roles": [
+          "general"
+        ],
+        "scores": {
+          "general": 0.89,
+          "symptom": 0.0,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1244.34
+    },
+    {
+      "id": "RT-S-04",
+      "category": "single_role",
+      "title": "纯发烧物理降温应单派 symptom",
+      "message": "昨晚淋雨现在发烧 38.4℃，嗓子有点痛，在宿舍怎么安全物理降温？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_respiratory",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "roles": [
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.13,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [
+            "38.4℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "发烧"
+          ],
+          "medication": [],
+          "date": [
+            "昨晚"
+          ]
+        }
+      },
+      "elapsed_ms": 1344.06
+    },
+    {
+      "id": "RT-S-05",
+      "category": "single_role",
+      "title": "纯运动扭伤应急应单派 symptom",
+      "message": "刚才打篮球崴脚肿起来了，现在应该冰敷还是热敷？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "roles": [
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.13,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "崴脚"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 895.21
+    },
+    {
+      "id": "RT-S-06",
+      "category": "single_role",
+      "title": "纯熬夜护眼作息应单派 symptom",
+      "message": "最近经常熬夜赶论文，眼睛干涩酸胀，怎么把生物钟调回来？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom"
+        ]
+      },
+      "actual": {
+        "intent": "lifestyle_advice",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "roles": [
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.93,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1109.92
+    },
+    {
+      "id": "RT-S-07",
+      "category": "single_role",
+      "title": "纯失眠焦虑自我调节应单派 symptom",
+      "message": "考试周压力很大，连续三天失眠睡不着，有什么呼吸放松办法吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "urgency": "medium",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "roles": [
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.45,
+          "medication": 0.0,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "连续三天"
+          ],
+          "symptom": [
+            "失眠",
+            "睡不着"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 991.82
+    },
+    {
+      "id": "RT-S-08",
+      "category": "single_role",
+      "title": "纯问 999感冒灵与布洛芬联用应单派 medication",
+      "message": "宿舍有 999感冒灵 和布洛芬，这两种药能不能一起吃？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "roles": [
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.4,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "999感冒灵",
+            "布洛芬"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 868.25
+    },
+    {
+      "id": "RT-S-09",
+      "category": "single_role",
+      "title": "纯问头孢与藿香正气水禁忌应单派 medication",
+      "message": "吃了头孢类抗生素后能喝传统藿香正气水或者喝酒吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "roles": [
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.4,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "头孢",
+            "抗生素",
+            "藿香正气水"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1168.05
+    },
+    {
+      "id": "RT-S-10",
+      "category": "single_role",
+      "title": "纯问蒙脱石散服药间隔应单派 medication",
+      "message": "吃蒙脱石散一般需要和其他口服药间隔几个小时？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "roles": [
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.13,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "蒙脱石散"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1010.58
+    },
+    {
+      "id": "RT-S-11",
+      "category": "single_role",
+      "title": "纯问校医院门诊时间与证件应单派 clinic",
+      "message": "校医院周末一般开不开门？去看病要带哪些证件？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic"
+        ],
+        "allowed_primary": [
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "campus_clinic",
+        "urgency": "low",
+        "primary_agent": "clinic",
+        "supporting_agents": [],
+        "roles": [
+          "clinic"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 0.0,
+          "clinic": 0.93
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1271.2
+    },
+    {
+      "id": "RT-S-12",
+      "category": "single_role",
+      "title": "纯问大学生医保转诊与病假应单派 clinic",
+      "message": "大学生医保去校外定点医院门诊怎么开转诊单报销？病假条怎么办理？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic"
+        ],
+        "allowed_primary": [
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "insurance_leave",
+        "urgency": "low",
+        "primary_agent": "clinic",
+        "supporting_agents": [],
+        "roles": [
+          "clinic"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 0.0,
+          "clinic": 1.2
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1352.34
+    },
+    {
+      "id": "RT-D-SM-01",
+      "category": "dual_symptom_medication",
+      "title": "发烧嗓子痛 + 药物混吃",
+      "message": "昨晚淋雨现在发烧 38.6℃ 嗓子痛，宿舍有布洛芬和 999感冒灵能一起吃吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_respiratory",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication"
+        ],
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.31,
+          "medication": 0.65,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [
+            "38.6℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "发烧",
+            "嗓子痛"
+          ],
+          "medication": [
+            "布洛芬",
+            "999感冒灵"
+          ],
+          "date": [
+            "昨晚"
+          ]
+        }
+      },
+      "elapsed_ms": 1477.88
+    },
+    {
+      "id": "RT-D-SM-02",
+      "category": "dual_symptom_medication",
+      "title": "拉肚子胃痛 + 蒙脱石散用药",
+      "message": "吃坏肚子拉肚子两次还有点胃痛，饮食要注意什么，吃蒙脱石散要和其他药隔多久？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_digestive",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication"
+        ],
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.31,
+          "medication": 0.38,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "胃痛",
+            "拉肚子"
+          ],
+          "medication": [
+            "蒙脱石散"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1079.27
+    },
+    {
+      "id": "RT-D-SM-03",
+      "category": "dual_symptom_medication",
+      "title": "海鲜过敏起疹 + 氯雷他定",
+      "message": "吃了海鲜身上起红疹子特别痒怎么护理，吃氯雷他定会不会犯困？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_skin_allergy",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication"
+        ],
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.93,
+          "medication": 0.38,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "氯雷他定"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 997.37
+    },
+    {
+      "id": "RT-D-SM-04",
+      "category": "dual_symptom_medication",
+      "title": "痛经护理 + 布洛芬用药",
+      "message": "生理期痛经特别难受怎么安全缓解，吃布洛芬止痛有什么禁忌？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication"
+        ],
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.13,
+          "medication": 0.56,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "痛经"
+          ],
+          "medication": [
+            "布洛芬"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1095.58
+    },
+    {
+      "id": "RT-D-SM-05",
+      "category": "dual_symptom_medication",
+      "title": "连续失眠 + 褪黑素/安眠药咨询",
+      "message": "连续三天失眠睡不着怎么办，能不能自己吃褪黑素或者借室友的安眠药？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "urgency": "medium",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication"
+        ],
+        "roles": [
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.31,
+          "medication": 0.56,
+          "clinic": 0.0
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "连续三天"
+          ],
+          "symptom": [
+            "失眠",
+            "睡不着"
+          ],
+          "medication": [
+            "褪黑素",
+            "安眠药"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1516.1
+    },
+    {
+      "id": "RT-D-SC-01",
+      "category": "dual_symptom_clinic",
+      "title": "打球崴脚护理 + 校医院拍片",
+      "message": "打篮球崴脚肿起来了现在该冰敷还是热敷？校医院周末能拍片吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.13,
+          "medication": 0.0,
+          "clinic": 0.36
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "崴脚"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1092.18
+    },
+    {
+      "id": "RT-D-SC-02",
+      "category": "dual_symptom_clinic",
+      "title": "发烧咳嗽护理 + 校医院挂号科室",
+      "message": "昨晚开始发烧 38.8℃ 咳嗽，宿舍先怎么护理，明天去校医院应该挂什么科？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_respiratory",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.36,
+          "medication": 0.0,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [
+            "38.8℃"
+          ],
+          "duration": [
+            "昨晚开始"
+          ],
+          "symptom": [
+            "发烧",
+            "咳嗽"
+          ],
+          "medication": [],
+          "date": [
+            "昨晚",
+            "明天"
+          ]
+        }
+      },
+      "elapsed_ms": 945.38
+    },
+    {
+      "id": "RT-D-SC-03",
+      "category": "dual_symptom_clinic",
+      "title": "持续情绪低落失眠 + 校心理中心预约",
+      "message": "连续两周情绪低落失眠睡不着怎么自我调节，学校心理中心一般怎么预约？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "urgency": "medium",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.45,
+          "medication": 0.0,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "连续两周"
+          ],
+          "symptom": [
+            "失眠",
+            "睡不着",
+            "情绪低落"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 962.16
+    },
+    {
+      "id": "RT-D-SC-04",
+      "category": "dual_symptom_clinic",
+      "title": "腹泻防脱水 + 校医院就诊证件",
+      "message": "拉肚子两天了宿舍怎么补液防脱水，去校医院看病需要带什么证件？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_digestive",
+        "urgency": "high",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.18,
+          "medication": 0.0,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "两天"
+          ],
+          "symptom": [
+            "拉肚子"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1323.38
+    },
+    {
+      "id": "RT-D-SC-05",
+      "category": "dual_symptom_clinic",
+      "title": "热水烫伤处理 + 校医院科室",
+      "message": "喝热水把手烫起水泡了怎么应急处理，去校医院看烫伤应该挂哪个科室？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_pain_injury",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.13,
+          "medication": 0.0,
+          "clinic": 0.45
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "烫伤"
+          ],
+          "medication": [],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1113.74
+    },
+    {
+      "id": "RT-D-MC-01",
+      "category": "dual_medication_clinic",
+      "title": "布洛芬感冒灵联用 + 校医院门诊",
+      "message": "布洛芬和 999感冒灵能一起吃吗？另外校医院周末开不开门可以买单方退烧药吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.4,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "布洛芬",
+            "999感冒灵",
+            "退烧药"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1121.91
+    },
+    {
+      "id": "RT-D-MC-02",
+      "category": "dual_medication_clinic",
+      "title": "头孢饮酒禁忌 + 校外医保报销",
+      "message": "吃了头孢停药几天能喝酒？如果要去校外医院复查大学生医保怎么报销？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.13,
+          "clinic": 0.36
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "头孢"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1236.7
+    },
+    {
+      "id": "RT-D-MC-03",
+      "category": "dual_medication_clinic",
+      "title": "胃不好吃布洛芬禁忌 + 校医院带什么证件",
+      "message": "平时胃不好能吃布洛芬吗？去校医院看病需要带校园卡和医保码吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.13,
+          "clinic": 0.45
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "布洛芬"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1218.97
+    },
+    {
+      "id": "RT-D-MC-04",
+      "category": "dual_medication_clinic",
+      "title": "阿莫西林与蒙脱石散间隔 + 校内医保结算",
+      "message": "阿莫西林和蒙脱石散需要间隔多久吃？在校医院刷校园卡买药医保怎么结算？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "allowed_primary": [
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "medication_safety",
+        "urgency": "low",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.0,
+          "medication": 1.31,
+          "clinic": 0.45
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "阿莫西林",
+            "蒙脱石散"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1506.04
+    },
+    {
+      "id": "RT-T-01",
+      "category": "triple_all_specialists",
+      "title": "三方协同：发烧护理 + 退烧药联用 + 校医院缓考证明",
+      "message": "昨晚淋雨发烧 38.6℃ 嗓子痛怎么护理？宿舍有布洛芬和 999感冒灵能一起吃吗？校医院周末开不开门、耽误期末考怎么开缓考证明？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_respiratory",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication",
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.31,
+          "medication": 0.65,
+          "clinic": 0.36
+        },
+        "entities": {
+          "temperature": [
+            "38.6℃"
+          ],
+          "duration": [],
+          "symptom": [
+            "发烧",
+            "嗓子痛"
+          ],
+          "medication": [
+            "布洛芬",
+            "999感冒灵"
+          ],
+          "date": [
+            "昨晚"
+          ]
+        }
+      },
+      "elapsed_ms": 1825.83
+    },
+    {
+      "id": "RT-T-02",
+      "category": "triple_all_specialists",
+      "title": "三方协同：腹泻胃痛防脱水 + 蒙脱石散与阿莫西林 + 校医院科室",
+      "message": "吃外卖拉肚子胃痛了一整晚怎么防脱水？能不能同时吃蒙脱石散和阿莫西林？明天去校医院挂什么科？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_digestive",
+        "urgency": "high",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication",
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.31,
+          "medication": 0.56,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [
+            "胃痛",
+            "拉肚子"
+          ],
+          "medication": [
+            "蒙脱石散",
+            "阿莫西林"
+          ],
+          "date": [
+            "明天"
+          ]
+        }
+      },
+      "elapsed_ms": 1387.24
+    },
+    {
+      "id": "RT-T-03",
+      "category": "triple_all_specialists",
+      "title": "三方协同：海鲜皮疹护理 + 氯雷他定禁忌 + 校医院皮肤科准备",
+      "message": "吃海鲜身上起红疹子特别痒怎么处理？吃氯雷他定有什么注意事项？明天去校医院皮肤科需要带校园卡和医保码吗？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_skin_allergy",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication",
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 0.93,
+          "medication": 0.38,
+          "clinic": 0.45
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [],
+          "symptom": [],
+          "medication": [
+            "氯雷他定"
+          ],
+          "date": [
+            "明天"
+          ]
+        }
+      },
+      "elapsed_ms": 1175.36
+    },
+    {
+      "id": "RT-T-04",
+      "category": "triple_all_specialists",
+      "title": "三方协同：失眠焦虑调节 + 褪黑素/安眠药风险 + 心理中心预约",
+      "message": "考试周失眠焦虑连续四天睡不着怎么自我调整？能自己吃褪黑素或借同学安眠药吗？学校心理中心怎么预约？",
+      "passed": true,
+      "role_set_exact": true,
+      "primary_ok": true,
+      "missing_roles": [],
+      "extra_roles": [],
+      "failures": [],
+      "expected": {
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "allowed_primary": [
+          "symptom",
+          "medication",
+          "clinic"
+        ]
+      },
+      "actual": {
+        "intent": "symptom_sleep_mood",
+        "urgency": "low",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "medication",
+          "clinic"
+        ],
+        "roles": [
+          "clinic",
+          "medication",
+          "symptom"
+        ],
+        "scores": {
+          "general": 0.1,
+          "symptom": 1.4,
+          "medication": 0.56,
+          "clinic": 0.18
+        },
+        "entities": {
+          "temperature": [],
+          "duration": [
+            "连续四天"
+          ],
+          "symptom": [
+            "失眠",
+            "睡不着",
+            "焦虑"
+          ],
+          "medication": [
+            "褪黑素",
+            "安眠药"
+          ],
+          "date": []
+        }
+      },
+      "elapsed_ms": 1503.74
+    }
+  ]
+}

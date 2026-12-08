@@ -1,4 +1,4 @@
-"""CampusCare（基于 EchoMind 架构）FastAPI 服务入口：提供健康咨询对话、会话管理、健康画像与运维接口。"""
+"""CampusCare FastAPI 服务入口：提供健康咨询对话、会话管理、健康画像与运维接口。"""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -11,15 +11,15 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from echomind.cache.redis_store import RateLimitExceededError
-from echomind.service import (
-    EchoMindService,
+from campuscare.cache.redis_store import RateLimitExceededError
+from campuscare.service import (
+    CampusCareService,
     LOCAL_USER_ID,
     SESSION_NAME_PATTERN,
     USER_ID_PATTERN,
 )
 
-AUTH_COOKIE_NAME = "echomind_token"
+AUTH_COOKIE_NAME = "campuscare_token"
 AUTH_COOKIE_MAX_AGE = 7 * 24 * 3600
 
 
@@ -61,14 +61,16 @@ class ChatResponse(BaseModel):
     partial_reason: str | None = None
     tools_used: list[str] = Field(default_factory=list)
     tool_trace: list[dict[str, Any]] = Field(default_factory=list)
+    citations: list[str] = Field(default_factory=list)
+    removed_invalid_citations: list[str] = Field(default_factory=list)
     composition_source: str | None = None
     elapsed_ms: float
     history_turns: int
 
 
-def create_app(service: EchoMindService | None = None) -> FastAPI:
-    """创建 FastAPI 应用实例，支持在测试中注入自定义 EchoMindService。"""
-    svc = service if service is not None else EchoMindService()
+def create_app(service: CampusCareService | None = None) -> FastAPI:
+    """创建 FastAPI 应用实例，支持在测试中注入自定义 CampusCareService。"""
+    svc = service if service is not None else CampusCareService()
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):

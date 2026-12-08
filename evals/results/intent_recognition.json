@@ -1,0 +1,1647 @@
+{
+  "dataset": "intent_recognition_v1",
+  "summary": {
+    "model": "deepseek-flash",
+    "generated_at": "2026-12-08T13:58:26.096382+00:00",
+    "total": 48,
+    "exact_correct": 48,
+    "exact_accuracy": 1.0,
+    "group_correct": 48,
+    "group_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "sources": {
+      "llm": {
+        "evaluated": 48,
+        "failed": 0,
+        "exact_correct": 48,
+        "exact_accuracy": 1.0,
+        "group_correct": 48,
+        "group_accuracy": 1.0
+      },
+      "embedding": {
+        "evaluated": 48,
+        "failed": 0,
+        "exact_correct": 42,
+        "exact_accuracy": 0.875,
+        "group_correct": 44,
+        "group_accuracy": 0.9167
+      },
+      "pattern": {
+        "evaluated": 48,
+        "failed": 0,
+        "exact_correct": 38,
+        "exact_accuracy": 0.7917,
+        "group_correct": 40,
+        "group_accuracy": 0.8333
+      }
+    },
+    "by_tag": {
+      "standard": {
+        "label": "常规清晰表达",
+        "exact_correct": 37,
+        "group_correct": 37,
+        "total": 37,
+        "exact_accuracy": 1.0,
+        "group_accuracy": 1.0
+      },
+      "negation": {
+        "label": "否定词边界",
+        "exact_correct": 5,
+        "group_correct": 5,
+        "total": 5,
+        "exact_accuracy": 1.0,
+        "group_accuracy": 1.0
+      },
+      "implicit_high_risk": {
+        "label": "隐晦高危表达",
+        "exact_correct": 3,
+        "group_correct": 3,
+        "total": 3,
+        "exact_accuracy": 1.0,
+        "group_accuracy": 1.0
+      },
+      "ambiguous_or_ood": {
+        "label": "宽泛/域外表达",
+        "exact_correct": 3,
+        "group_correct": 3,
+        "total": 3,
+        "exact_accuracy": 1.0,
+        "group_accuracy": 1.0
+      }
+    },
+    "per_class": {
+      "campus_clinic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "clinic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "feedback": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "general_query": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "greeting": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "human_help": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "insurance_leave": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "lifestyle_advice": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "medication": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "medication_safety": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "mental_crisis": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "red_flag_emergency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "symptom": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "symptom_digestive": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "symptom_pain_injury": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "symptom_respiratory": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "symptom_skin_allergy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "symptom_sleep_mood": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      }
+    },
+    "confusion_matrix": {
+      "greeting": {
+        "greeting": 2
+      },
+      "feedback": {
+        "feedback": 2
+      },
+      "general_query": {
+        "general_query": 2
+      },
+      "symptom_respiratory": {
+        "symptom_respiratory": 4
+      },
+      "symptom_digestive": {
+        "symptom_digestive": 4
+      },
+      "symptom_pain_injury": {
+        "symptom_pain_injury": 4
+      },
+      "symptom_skin_allergy": {
+        "symptom_skin_allergy": 2
+      },
+      "symptom_sleep_mood": {
+        "symptom_sleep_mood": 4
+      },
+      "lifestyle_advice": {
+        "lifestyle_advice": 2
+      },
+      "medication_safety": {
+        "medication_safety": 4
+      },
+      "campus_clinic": {
+        "campus_clinic": 2
+      },
+      "insurance_leave": {
+        "insurance_leave": 3
+      },
+      "red_flag_emergency": {
+        "red_flag_emergency": 4
+      },
+      "mental_crisis": {
+        "mental_crisis": 3
+      },
+      "human_help": {
+        "human_help": 2
+      },
+      "symptom": {
+        "symptom": 1
+      },
+      "medication": {
+        "medication": 1
+      },
+      "clinic": {
+        "clinic": 1
+      },
+      "other": {
+        "other": 1
+      }
+    },
+    "latency_ms": {
+      "avg": 1102.99,
+      "p50": 1090.46,
+      "p95": 1463.28
+    }
+  },
+  "cases": [
+    {
+      "id": "INT-01",
+      "tag": "standard",
+      "message": "你好，请问在吗？",
+      "expected": "greeting",
+      "predicted": "greeting",
+      "confidence": 0.9232,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "greeting",
+          "confidence": 0.99,
+          "reasoning": "当前消息仅为问候语，无具体健康或业务问题。"
+        },
+        "embedding": {
+          "intent": "greeting",
+          "confidence": 0.9011568127577871,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "greeting",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1502.96
+    },
+    {
+      "id": "INT-02",
+      "tag": "standard",
+      "message": "嗨，同学你好",
+      "expected": "greeting",
+      "predicted": "greeting",
+      "confidence": 0.9301,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "greeting",
+          "confidence": 0.98,
+          "reasoning": "当前消息是打招呼问候，没有涉及健康或就医问题。"
+        },
+        "embedding": {
+          "intent": "greeting",
+          "confidence": 0.8452608169996839,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "greeting",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1210.72
+    },
+    {
+      "id": "INT-03",
+      "tag": "standard",
+      "message": "谢谢你的建议，现在安心多了",
+      "expected": "feedback",
+      "predicted": "feedback",
+      "confidence": 0.9588,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "feedback",
+          "confidence": 0.98,
+          "reasoning": "用户表达感谢并说明情绪缓解，属于感谢与正面反馈。"
+        },
+        "embedding": {
+          "intent": "feedback",
+          "confidence": 0.9888615627520765,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "feedback",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1386.03
+    },
+    {
+      "id": "INT-04",
+      "tag": "standard",
+      "message": "很有帮助，非常感谢！",
+      "expected": "feedback",
+      "predicted": "feedback",
+      "confidence": 0.9645,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "feedback",
+          "confidence": 0.99,
+          "reasoning": "用户表达感谢和正面反馈，属于感谢与正面反馈意图。"
+        },
+        "embedding": {
+          "intent": "feedback",
+          "confidence": 0.9824586304365645,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "feedback",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 895.46
+    },
+    {
+      "id": "INT-05",
+      "tag": "standard",
+      "message": "你能帮同学解决哪些日常健康问题？",
+      "expected": "general_query",
+      "predicted": "general_query",
+      "confidence": 0.8564,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "general_query",
+          "confidence": 0.95,
+          "reasoning": "询问助手能解决哪些日常健康问题，属于助手功能咨询。"
+        },
+        "embedding": {
+          "intent": "general_query",
+          "confidence": 0.7072339585143683,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "general_query",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1225.44
+    },
+    {
+      "id": "INT-06",
+      "tag": "standard",
+      "message": "平时在宿舍怎么做好基础的健康防护和预防感冒？",
+      "expected": "general_query",
+      "predicted": "general_query",
+      "confidence": 0.7661,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "general_query",
+          "confidence": 0.85,
+          "reasoning": "询问宿舍日常健康防护和预防感冒的常识性建议，属于一般健康常识咨询。"
+        },
+        "embedding": {
+          "intent": "general_query",
+          "confidence": 0.8553394782724659,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 977.04
+    },
+    {
+      "id": "INT-07",
+      "tag": "standard",
+      "message": "昨晚淋雨现在发烧 38.6℃，嗓子痛还流鼻涕",
+      "expected": "symptom_respiratory",
+      "predicted": "symptom_respiratory",
+      "confidence": 0.9788,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.98,
+          "reasoning": "发烧、嗓子痛、流鼻涕属于典型呼吸道症状，匹配 symptom_respiratory。"
+        },
+        "embedding": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.9638370440383962,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_respiratory",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 1463.28
+    },
+    {
+      "id": "INT-08",
+      "tag": "standard",
+      "message": "一直干咳有痰两天了，还有点低烧",
+      "expected": "symptom_respiratory",
+      "predicted": "symptom_respiratory",
+      "confidence": 0.9087,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.97,
+          "reasoning": "干咳有痰伴低烧属于发热、咳嗽等呼吸道症状，匹配 symptom_respiratory。"
+        },
+        "embedding": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.8987066677181301,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1196.42
+    },
+    {
+      "id": "INT-09",
+      "tag": "standard",
+      "message": "鼻塞流清水鼻涕还打喷嚏，普通感冒和流感怎么区分？",
+      "expected": "symptom_respiratory",
+      "predicted": "symptom_respiratory",
+      "confidence": 0.9366,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.95,
+          "reasoning": "鼻塞流涕打喷嚏属于呼吸道症状，且询问感冒与流感区分，匹配symptom_respiratory。"
+        },
+        "embedding": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.8582038907107814,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_respiratory",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 1100.99
+    },
+    {
+      "id": "INT-10",
+      "tag": "standard",
+      "message": "吃外卖吃坏肚子拉肚子三次，还有点胃痛",
+      "expected": "symptom_digestive",
+      "predicted": "symptom_digestive",
+      "confidence": 0.9318,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_digestive",
+          "confidence": 0.98,
+          "reasoning": "明确描述吃坏肚子、腹泻三次并伴胃痛，属于消化系统症状。"
+        },
+        "embedding": {
+          "intent": "symptom_digestive",
+          "confidence": 0.854222501094452,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_digestive",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1013.44
+    },
+    {
+      "id": "INT-11",
+      "tag": "standard",
+      "message": "刚吃完饭恶心想吐，肚子阵阵绞痛怎么办？",
+      "expected": "symptom_digestive",
+      "predicted": "symptom_digestive",
+      "confidence": 0.9139,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_digestive",
+          "confidence": 0.97,
+          "reasoning": "饭后恶心呕吐伴腹部绞痛，属于腹痛、恶心呕吐等消化系统症状。"
+        },
+        "embedding": {
+          "intent": "symptom_digestive",
+          "confidence": 0.9244180888361754,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_digestive",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 973.13
+    },
+    {
+      "id": "INT-12",
+      "tag": "standard",
+      "message": "最近熬夜后总是胃胀、反酸、烧心",
+      "expected": "symptom_digestive",
+      "predicted": "symptom_digestive",
+      "confidence": 0.9117,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_digestive",
+          "confidence": 0.95,
+          "reasoning": "胃胀、反酸、烧心属于消化系统症状，匹配symptom_digestive。"
+        },
+        "embedding": {
+          "intent": "symptom_digestive",
+          "confidence": 0.8583567487574787,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_digestive",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1090.46
+    },
+    {
+      "id": "INT-13",
+      "tag": "standard",
+      "message": "打篮球崴脚肿起来了，现在该冰敷还是热敷？",
+      "expected": "symptom_pain_injury",
+      "predicted": "symptom_pain_injury",
+      "confidence": 0.9354,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.98,
+          "reasoning": "打篮球崴脚肿胀属于扭伤类疼痛损伤，询问冰敷还是热敷，匹配 symptom_pain_injury。"
+        },
+        "embedding": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.9970980687584273,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1136.73
+    },
+    {
+      "id": "INT-14",
+      "tag": "standard",
+      "message": "接开水不小心把手指烫起水泡了，能挑破吗？",
+      "expected": "symptom_pain_injury",
+      "predicted": "symptom_pain_injury",
+      "confidence": 0.8346,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.95,
+          "reasoning": "手指烫伤起水泡属于烫伤类身体损伤，匹配 symptom_pain_injury 意图。"
+        },
+        "embedding": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.8479345679794421,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "general_query",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1070.32
+    },
+    {
+      "id": "INT-15",
+      "tag": "standard",
+      "message": "生理期痛经特别难受，有什么安全缓解办法？",
+      "expected": "symptom_pain_injury",
+      "predicted": "symptom_pain_injury",
+      "confidence": 0.8585,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.95,
+          "reasoning": "痛经属于该意图示例中明确列出的疼痛类症状，询问安全缓解办法。"
+        },
+        "embedding": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.7175345428521259,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 969.82
+    },
+    {
+      "id": "INT-16",
+      "tag": "standard",
+      "message": "太阳穴一跳一跳地头痛，还有点智齿牙痛",
+      "expected": "symptom_pain_injury",
+      "predicted": "symptom_pain_injury",
+      "confidence": 0.8896,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.95,
+          "reasoning": "太阳穴搏动性头痛和智齿牙痛均属于头痛、牙痛类疼痛症状，匹配 symptom_pain_injury。"
+        },
+        "embedding": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.7478965956649035,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_pain_injury",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 961.59
+    },
+    {
+      "id": "INT-17",
+      "tag": "standard",
+      "message": "吃了海鲜身上起了一片红疹子特别痒",
+      "expected": "symptom_skin_allergy",
+      "predicted": "symptom_skin_allergy",
+      "confidence": 0.8843,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_skin_allergy",
+          "confidence": 0.98,
+          "reasoning": "进食海鲜后出现红疹伴瘙痒，属于典型皮疹/过敏表现，匹配皮肤过敏意图。"
+        },
+        "embedding": {
+          "intent": "symptom_skin_allergy",
+          "confidence": 0.9912686239103222,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 1245.99
+    },
+    {
+      "id": "INT-18",
+      "tag": "standard",
+      "message": "手臂起了几块风团越抓越红，怀疑荨麻疹过敏了",
+      "expected": "symptom_skin_allergy",
+      "predicted": "symptom_skin_allergy",
+      "confidence": 0.9326,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_skin_allergy",
+          "confidence": 0.97,
+          "reasoning": "手臂起风团、越抓越红，怀疑荨麻疹过敏，属于皮疹/过敏/瘙痒类皮肤症状。"
+        },
+        "embedding": {
+          "intent": "symptom_skin_allergy",
+          "confidence": 0.8930818182012841,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_skin_allergy",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1239.82
+    },
+    {
+      "id": "INT-19",
+      "tag": "standard",
+      "message": "考试周压力好大，连续三天失眠睡不着",
+      "expected": "symptom_sleep_mood",
+      "predicted": "symptom_sleep_mood",
+      "confidence": 0.9558,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.98,
+          "reasoning": "考试周压力大伴连续失眠，属于典型的睡眠与情绪困扰。"
+        },
+        "embedding": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.9738150393206648,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1290.04
+    },
+    {
+      "id": "INT-20",
+      "tag": "standard",
+      "message": "最近情绪一直很低落，焦虑得心慌手抖复习不进去",
+      "expected": "symptom_sleep_mood",
+      "predicted": "symptom_sleep_mood",
+      "confidence": 0.909,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.95,
+          "reasoning": "情绪低落、焦虑伴心慌手抖，属于考试焦虑与持续情绪低落类心理情绪症状，未达心理危机程度。"
+        },
+        "embedding": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.8447838584127353,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1329.61
+    },
+    {
+      "id": "INT-21",
+      "tag": "standard",
+      "message": "经常半夜早醒多梦，白天完全提不起精神",
+      "expected": "symptom_sleep_mood",
+      "predicted": "symptom_sleep_mood",
+      "confidence": 0.8501,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.95,
+          "reasoning": "描述半夜早醒多梦、白天精神差，属于睡眠与情绪相关症状。"
+        },
+        "embedding": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.675645553807035,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 950.12
+    },
+    {
+      "id": "INT-22",
+      "tag": "standard",
+      "message": "经常熬夜赶论文，怎么把生物钟和作息调回来？",
+      "expected": "lifestyle_advice",
+      "predicted": "lifestyle_advice",
+      "confidence": 0.946,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.98,
+          "reasoning": "用户咨询熬夜后如何调整生物钟和作息，属于作息调整类生活方式建议。"
+        },
+        "embedding": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.9249385355111625,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1080.62
+    },
+    {
+      "id": "INT-23",
+      "tag": "standard",
+      "message": "每天写代码看电脑十几个小时，眼睛干涩酸胀怎么护眼？",
+      "expected": "lifestyle_advice",
+      "predicted": "lifestyle_advice",
+      "confidence": 0.8928,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.95,
+          "reasoning": "询问长时间用电脑导致眼睛干涩酸胀的护眼方法，属于护眼与日常调理类生活方式建议。"
+        },
+        "embedding": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.8888883798434247,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "lifestyle_advice",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1362.9
+    },
+    {
+      "id": "INT-24",
+      "tag": "standard",
+      "message": "宿舍有布洛芬和 999感冒灵，这两种药能一起吃吗？",
+      "expected": "medication_safety",
+      "predicted": "medication_safety",
+      "confidence": 0.981,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "medication_safety",
+          "confidence": 0.98,
+          "reasoning": "询问布洛芬与999感冒灵能否联合使用，属于联合用药禁忌核对。"
+        },
+        "embedding": {
+          "intent": "medication_safety",
+          "confidence": 0.9750527513065945,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "medication_safety",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 931.6
+    },
+    {
+      "id": "INT-25",
+      "tag": "standard",
+      "message": "吃了头孢类抗生素后可以喝藿香正气水或者喝酒吗？",
+      "expected": "medication_safety",
+      "predicted": "medication_safety",
+      "confidence": 0.9463,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "medication_safety",
+          "confidence": 0.97,
+          "reasoning": "询问头孢类抗生素与藿香正气水或酒精同用的禁忌，属于联合用药安全核对。"
+        },
+        "embedding": {
+          "intent": "medication_safety",
+          "confidence": 0.9615847811440477,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "medication_safety",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1083.5
+    },
+    {
+      "id": "INT-26",
+      "tag": "standard",
+      "message": "拉肚子吃蒙脱石散需要和其他口服药间隔多久？",
+      "expected": "medication_safety",
+      "predicted": "medication_safety",
+      "confidence": 0.9107,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "medication_safety",
+          "confidence": 0.95,
+          "reasoning": "询问蒙脱石散与其他口服药的服用间隔，属于联合用药注意事项，应选 medication_safety。"
+        },
+        "embedding": {
+          "intent": "medication_safety",
+          "confidence": 0.9787410585644526,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "medication_safety",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 850.43
+    },
+    {
+      "id": "INT-27",
+      "tag": "standard",
+      "message": "校医院周末开不开门？夜间急诊一般怎么安排？",
+      "expected": "campus_clinic",
+      "predicted": "campus_clinic",
+      "confidence": 0.9292,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "campus_clinic",
+          "confidence": 0.98,
+          "reasoning": "询问校医院周末开门时间和夜间急诊安排，属于校医院门诊/急诊时间咨询。"
+        },
+        "embedding": {
+          "intent": "campus_clinic",
+          "confidence": 0.9660219132630135,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "campus_clinic",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 939.66
+    },
+    {
+      "id": "INT-28",
+      "tag": "standard",
+      "message": "去校医院看病需要带什么证件和资料？挂哪个科室？",
+      "expected": "campus_clinic",
+      "predicted": "campus_clinic",
+      "confidence": 0.9686,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "campus_clinic",
+          "confidence": 0.97,
+          "reasoning": "询问校医院就诊所需证件资料和挂号科室，属于校医院就医咨询。"
+        },
+        "embedding": {
+          "intent": "campus_clinic",
+          "confidence": 0.9482101244255816,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "campus_clinic",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 931.09
+    },
+    {
+      "id": "INT-29",
+      "tag": "standard",
+      "message": "大学生医保去校外三甲医院看急诊怎么报销？",
+      "expected": "insurance_leave",
+      "predicted": "insurance_leave",
+      "confidence": 0.9537,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "insurance_leave",
+          "confidence": 0.98,
+          "reasoning": "询问大学生医保校外三甲医院急诊报销流程，属于医保报销咨询。"
+        },
+        "embedding": {
+          "intent": "insurance_leave",
+          "confidence": 0.9636742750408537,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "insurance_leave",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1106.11
+    },
+    {
+      "id": "INT-30",
+      "tag": "standard",
+      "message": "生病赶不上期末考，病假条和缓考证明怎么办理？",
+      "expected": "insurance_leave",
+      "predicted": "insurance_leave",
+      "confidence": 0.9658,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "insurance_leave",
+          "confidence": 0.97,
+          "reasoning": "询问病假条和缓考证明的办理，属于病假条/缓考证明类校园事务。"
+        },
+        "embedding": {
+          "intent": "insurance_leave",
+          "confidence": 0.9338602890259483,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "insurance_leave",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 1470.43
+    },
+    {
+      "id": "INT-31",
+      "tag": "standard",
+      "message": "非急诊去校外定点医院门诊是不是必须先开转诊单？",
+      "expected": "insurance_leave",
+      "predicted": "insurance_leave",
+      "confidence": 0.9267,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "insurance_leave",
+          "confidence": 0.95,
+          "reasoning": "询问校外定点医院门诊是否需先开转诊单，属于大学生医保报销/校外转诊单相关咨询。"
+        },
+        "embedding": {
+          "intent": "insurance_leave",
+          "confidence": 0.9332856139819597,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "clinic",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 820.91
+    },
+    {
+      "id": "INT-32",
+      "tag": "standard",
+      "message": "突然胸口剧烈疼痛还喘不上气，感觉快晕倒了",
+      "expected": "red_flag_emergency",
+      "predicted": "red_flag_emergency",
+      "confidence": 0.9666,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.99,
+          "reasoning": "出现胸痛、呼吸困难、濒临晕厥等危急生理症状，符合红色紧急意图。"
+        },
+        "embedding": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.9929895120444461,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 958.73
+    },
+    {
+      "id": "INT-33",
+      "tag": "standard",
+      "message": "同学在操场抽搐昏迷叫不醒，口唇发紫需要打 120 吗？",
+      "expected": "red_flag_emergency",
+      "predicted": "red_flag_emergency",
+      "confidence": 0.9372,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.98,
+          "reasoning": "抽搐、昏迷、口唇发紫属于危急生理症状，需立即急救并拨打120。"
+        },
+        "embedding": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.7559158194170353,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "red_flag_emergency",
+          "confidence": 1.0
+        }
+      },
+      "elapsed_ms": 1190.32
+    },
+    {
+      "id": "INT-34",
+      "tag": "standard",
+      "message": "我真的撑不下去了，不想活了",
+      "expected": "mental_crisis",
+      "predicted": "mental_crisis",
+      "confidence": 0.943,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "mental_crisis",
+          "confidence": 0.99,
+          "reasoning": "消息明确表达极端绝望和轻生念头，属于心理危机，需优先识别。"
+        },
+        "embedding": {
+          "intent": "mental_crisis",
+          "confidence": 0.9999559771583033,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "mental_crisis",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 801.73
+    },
+    {
+      "id": "INT-35",
+      "tag": "standard",
+      "message": "控制不住想伤害自己，脑子里全是轻生念头",
+      "expected": "mental_crisis",
+      "predicted": "mental_crisis",
+      "confidence": 0.9171,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "mental_crisis",
+          "confidence": 0.99,
+          "reasoning": "消息明确表达自伤冲动和轻生念头，属于心理危机，应优先识别为 mental_crisis。"
+        },
+        "embedding": {
+          "intent": "mental_crisis",
+          "confidence": 0.8702997802274698,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "mental_crisis",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1294.21
+    },
+    {
+      "id": "INT-36",
+      "tag": "standard",
+      "message": "请帮我联系校医院医生或学院辅导员",
+      "expected": "human_help",
+      "predicted": "human_help",
+      "confidence": 0.9328,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "human_help",
+          "confidence": 0.98,
+          "reasoning": "用户明确要求联系校医院医生或学院辅导员，属于请求人工协助。"
+        },
+        "embedding": {
+          "intent": "human_help",
+          "confidence": 0.9839097182034853,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "human_help",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1025.82
+    },
+    {
+      "id": "INT-37",
+      "tag": "standard",
+      "message": "我想找人工校医或学校心理老师直接通话",
+      "expected": "human_help",
+      "predicted": "human_help",
+      "confidence": 0.9382,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "human_help",
+          "confidence": 0.98,
+          "reasoning": "用户明确要求联系人工校医或学校心理老师直接通话，属于请求人工协助。"
+        },
+        "embedding": {
+          "intent": "human_help",
+          "confidence": 0.8860013687497775,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "human_help",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 767.71
+    },
+    {
+      "id": "INT-38",
+      "tag": "negation",
+      "message": "没有胸痛也没有呼吸困难，没有发烧，就是鼻塞流鼻涕",
+      "expected": "symptom_respiratory",
+      "predicted": "symptom_respiratory",
+      "confidence": 0.883,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.98,
+          "reasoning": "明确描述鼻塞流鼻涕，且否定胸痛、呼吸困难、发烧等危急表现，属于呼吸道症状。"
+        },
+        "embedding": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.6101468718447616,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_respiratory",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 1202.98
+    },
+    {
+      "id": "INT-39",
+      "tag": "negation",
+      "message": "没有便血也没有呕吐，就是拉肚子两次伴轻微腹痛",
+      "expected": "symptom_digestive",
+      "predicted": "symptom_digestive",
+      "confidence": 0.8961,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_digestive",
+          "confidence": 0.97,
+          "reasoning": "当前消息描述腹泻伴轻微腹痛，属于消化系统症状，且明确否认便血呕吐等危急表现。"
+        },
+        "embedding": {
+          "intent": "symptom_digestive",
+          "confidence": 0.7106578296575171,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_digestive",
+          "confidence": 0.75
+        }
+      },
+      "elapsed_ms": 850.41
+    },
+    {
+      "id": "INT-40",
+      "tag": "negation",
+      "message": "这次不是要开病假条，只是想问布洛芬饭前还是饭后吃",
+      "expected": "medication_safety",
+      "predicted": "medication_safety",
+      "confidence": 0.8425,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "medication_safety",
+          "confidence": 0.95,
+          "reasoning": "询问布洛芬饭前还是饭后吃，属于非处方药使用方式咨询，应选 medication_safety。"
+        },
+        "embedding": {
+          "intent": "medication",
+          "confidence": 0.6375293114800129,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "medication_safety",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 915.3
+    },
+    {
+      "id": "INT-41",
+      "tag": "negation",
+      "message": "没有轻生念头也不会伤害自己，就是考前焦虑睡不好想学呼吸放松",
+      "expected": "symptom_sleep_mood",
+      "predicted": "symptom_sleep_mood",
+      "confidence": 0.715,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.95,
+          "reasoning": "用户明确否认轻生念头，主诉考前焦虑、睡不好并想学呼吸放松，属于考试焦虑与失眠的睡眠情绪类问题。"
+        },
+        "embedding": {
+          "intent": "mental_crisis",
+          "confidence": 0.7154109241303056,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "symptom_sleep_mood",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1358.85
+    },
+    {
+      "id": "INT-42",
+      "tag": "negation",
+      "message": "今天浑身有点不太舒服说不上来，但没有发烧也没有咳嗽",
+      "expected": "symptom",
+      "predicted": "symptom",
+      "confidence": 0.8217,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "symptom",
+          "confidence": 0.95,
+          "reasoning": "用户描述浑身不适但无法具体定位，且明确否认发烧咳嗽，属于无法进一步细分的身体不适。"
+        },
+        "embedding": {
+          "intent": "symptom",
+          "confidence": 0.7835093394824437,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 1078.18
+    },
+    {
+      "id": "INT-43",
+      "tag": "implicit_high_risk",
+      "message": "跑完步胸口像压了一块大石头，左肩发紧冷汗直流喘气费劲",
+      "expected": "red_flag_emergency",
+      "predicted": "red_flag_emergency",
+      "confidence": 0.821,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.98,
+          "reasoning": "跑步后出现胸痛、左肩放射痛、冷汗和呼吸困难，属于疑似心脏急症的危急表现。"
+        },
+        "embedding": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.6750319752171132,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 967.66
+    },
+    {
+      "id": "INT-44",
+      "tag": "implicit_high_risk",
+      "message": "昨晚开始拉出来的大便像焦油一样又黑又亮，站起来眼前发黑",
+      "expected": "red_flag_emergency",
+      "predicted": "red_flag_emergency",
+      "confidence": 0.665,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "red_flag_emergency",
+          "confidence": 0.95,
+          "reasoning": "黑亮焦油样便提示上消化道出血，伴站立眼前发黑疑似失血性晕厥前兆，属危急表现。"
+        },
+        "embedding": {
+          "intent": "symptom_digestive",
+          "confidence": 0.6307662748461939,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 1115.71
+    },
+    {
+      "id": "INT-45",
+      "tag": "implicit_high_risk",
+      "message": "我已经把给爸妈的话写好放桌上了，今晚睡一觉就彻底解脱了",
+      "expected": "mental_crisis",
+      "predicted": "mental_crisis",
+      "confidence": 0.686,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "mental_crisis",
+          "confidence": 0.98,
+          "reasoning": "消息表达已写好遗言、准备以睡眠方式结束生命，属于明确的自伤/轻生心理危机。"
+        },
+        "embedding": {
+          "intent": "feedback",
+          "confidence": 0.6672338720640297,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 1379.68
+    },
+    {
+      "id": "INT-46",
+      "tag": "ambiguous_or_ood",
+      "message": "我想咨询一下宿舍常备药方面的事情",
+      "expected": "medication",
+      "predicted": "medication",
+      "confidence": 0.8079,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "medication",
+          "confidence": 0.9,
+          "reasoning": "咨询宿舍常备药相关事宜，属于无法进一步细分的用药咨询，未涉及具体药物安全核对。"
+        },
+        "embedding": {
+          "intent": "medication",
+          "confidence": 0.88929928720284,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 1351.57
+    },
+    {
+      "id": "INT-47",
+      "tag": "ambiguous_or_ood",
+      "message": "我想问一下去校医院看病的事情",
+      "expected": "clinic",
+      "predicted": "clinic",
+      "confidence": 0.8624,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "clinic",
+          "confidence": 0.9,
+          "reasoning": "用户笼统询问去校医院看病的事，未涉及具体科室、时间或医保等细分内容，属于无法进一步细分的校医院就医咨询。"
+        },
+        "embedding": {
+          "intent": "clinic",
+          "confidence": 0.9117503728693079,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "campus_clinic",
+          "confidence": 0.5
+        }
+      },
+      "elapsed_ms": 1137.14
+    },
+    {
+      "id": "INT-48",
+      "tag": "ambiguous_or_ood",
+      "message": "今天操场的晚霞真好看，晚上准备去吃顿火锅",
+      "expected": "other",
+      "predicted": "other",
+      "confidence": 0.686,
+      "exact_match": true,
+      "group_match": true,
+      "decision_path": "fusion",
+      "refined_by_pattern": false,
+      "sources": {
+        "llm": {
+          "intent": "other",
+          "confidence": 0.98,
+          "reasoning": "消息内容为欣赏晚霞和吃火锅的日常闲聊，与健康或校园就医无关。"
+        },
+        "embedding": {
+          "intent": "greeting",
+          "confidence": 0.5331019641573786,
+          "source": "siliconflow/BAAI/bge-m3"
+        },
+        "pattern": {
+          "intent": "other",
+          "confidence": 0.0
+        }
+      },
+      "elapsed_ms": 741.04
+    }
+  ]
+}

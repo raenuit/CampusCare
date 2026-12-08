@@ -1,0 +1,4501 @@
+{
+  "dataset": "rag_ablation_hard_v1",
+  "model": "deepseek-flash",
+  "embedding_backend": "siliconflow/BAAI/bge-m3 + BM25(RRF)",
+  "chunks_count": 28,
+  "top_k": 3,
+  "total_cases": 20,
+  "single_cases": 12,
+  "multi_cases": 8,
+  "generated_at": "2026-12-08T15:38:15.859191+00:00",
+  "summary": {
+    "hybrid_only": {
+      "overall": {
+        "total": 20,
+        "total_targets": 30,
+        "matched_targets": 26,
+        "hit_1_count": 17,
+        "hit_k_count": 20,
+        "full_hit_k_count": 17,
+        "hit_at_1": 0.85,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.925,
+        "micro_recall_at_3": 0.8667,
+        "full_hit_at_3": 0.85,
+        "mrr_at_3": 0.925
+      },
+      "single_chunk": {
+        "total": 12,
+        "total_targets": 12,
+        "matched_targets": 12,
+        "hit_1_count": 10,
+        "hit_k_count": 12,
+        "full_hit_k_count": 12,
+        "hit_at_1": 0.8333,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 0.9167
+      },
+      "multi_chunk": {
+        "total": 8,
+        "total_targets": 18,
+        "matched_targets": 14,
+        "hit_1_count": 7,
+        "hit_k_count": 8,
+        "full_hit_k_count": 5,
+        "hit_at_1": 0.875,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.8125,
+        "micro_recall_at_3": 0.7778,
+        "full_hit_at_3": 0.625,
+        "mrr_at_3": 0.9375
+      },
+      "multi_same_doc": {
+        "total": 2,
+        "total_targets": 4,
+        "matched_targets": 4,
+        "hit_1_count": 2,
+        "hit_k_count": 2,
+        "full_hit_k_count": 2,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_cross_doc": {
+        "total": 6,
+        "total_targets": 14,
+        "matched_targets": 10,
+        "hit_1_count": 5,
+        "hit_k_count": 6,
+        "full_hit_k_count": 3,
+        "hit_at_1": 0.8333,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.75,
+        "micro_recall_at_3": 0.7143,
+        "full_hit_at_3": 0.5,
+        "mrr_at_3": 0.9167
+      },
+      "by_group": {
+        "colloquial": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 5,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 0.9167
+        },
+        "distractor": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 5,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 0.9167
+        },
+        "multi_2(cross_doc)": {
+          "total": 4,
+          "total_targets": 8,
+          "matched_targets": 7,
+          "hit_1_count": 3,
+          "hit_k_count": 4,
+          "full_hit_k_count": 3,
+          "hit_at_1": 0.75,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.875,
+          "micro_recall_at_3": 0.875,
+          "full_hit_at_3": 0.75,
+          "mrr_at_3": 0.875
+        },
+        "multi_2(same_doc)": {
+          "total": 2,
+          "total_targets": 4,
+          "matched_targets": 4,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_3(cross_doc)": {
+          "total": 2,
+          "total_targets": 6,
+          "matched_targets": 3,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 0,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.5,
+          "micro_recall_at_3": 0.5,
+          "full_hit_at_3": 0.0,
+          "mrr_at_3": 1.0
+        }
+      },
+      "latency_ms": {
+        "avg": 114.48,
+        "p50": 105.68,
+        "p95": 153.63
+      }
+    },
+    "rewrite_only": {
+      "overall": {
+        "total": 20,
+        "total_targets": 30,
+        "matched_targets": 28,
+        "hit_1_count": 19,
+        "hit_k_count": 20,
+        "full_hit_k_count": 18,
+        "hit_at_1": 0.95,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.9583,
+        "micro_recall_at_3": 0.9333,
+        "full_hit_at_3": 0.9,
+        "mrr_at_3": 0.975
+      },
+      "single_chunk": {
+        "total": 12,
+        "total_targets": 12,
+        "matched_targets": 12,
+        "hit_1_count": 11,
+        "hit_k_count": 12,
+        "full_hit_k_count": 12,
+        "hit_at_1": 0.9167,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 0.9583
+      },
+      "multi_chunk": {
+        "total": 8,
+        "total_targets": 18,
+        "matched_targets": 16,
+        "hit_1_count": 8,
+        "hit_k_count": 8,
+        "full_hit_k_count": 6,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.8958,
+        "micro_recall_at_3": 0.8889,
+        "full_hit_at_3": 0.75,
+        "mrr_at_3": 1.0
+      },
+      "multi_same_doc": {
+        "total": 2,
+        "total_targets": 4,
+        "matched_targets": 4,
+        "hit_1_count": 2,
+        "hit_k_count": 2,
+        "full_hit_k_count": 2,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_cross_doc": {
+        "total": 6,
+        "total_targets": 14,
+        "matched_targets": 12,
+        "hit_1_count": 6,
+        "hit_k_count": 6,
+        "full_hit_k_count": 4,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.8611,
+        "micro_recall_at_3": 0.8571,
+        "full_hit_at_3": 0.6667,
+        "mrr_at_3": 1.0
+      },
+      "by_group": {
+        "colloquial": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 6,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "distractor": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 5,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 0.8333,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 0.9167
+        },
+        "multi_2(cross_doc)": {
+          "total": 4,
+          "total_targets": 8,
+          "matched_targets": 7,
+          "hit_1_count": 4,
+          "hit_k_count": 4,
+          "full_hit_k_count": 3,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.875,
+          "micro_recall_at_3": 0.875,
+          "full_hit_at_3": 0.75,
+          "mrr_at_3": 1.0
+        },
+        "multi_2(same_doc)": {
+          "total": 2,
+          "total_targets": 4,
+          "matched_targets": 4,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_3(cross_doc)": {
+          "total": 2,
+          "total_targets": 6,
+          "matched_targets": 5,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.8334,
+          "micro_recall_at_3": 0.8333,
+          "full_hit_at_3": 0.5,
+          "mrr_at_3": 1.0
+        }
+      },
+      "latency_ms": {
+        "avg": 926.39,
+        "p50": 909.38,
+        "p95": 1165.19
+      }
+    },
+    "rerank_only": {
+      "overall": {
+        "total": 20,
+        "total_targets": 30,
+        "matched_targets": 27,
+        "hit_1_count": 19,
+        "hit_k_count": 20,
+        "full_hit_k_count": 18,
+        "hit_at_1": 0.95,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.9417,
+        "micro_recall_at_3": 0.9,
+        "full_hit_at_3": 0.9,
+        "mrr_at_3": 0.975
+      },
+      "single_chunk": {
+        "total": 12,
+        "total_targets": 12,
+        "matched_targets": 12,
+        "hit_1_count": 12,
+        "hit_k_count": 12,
+        "full_hit_k_count": 12,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_chunk": {
+        "total": 8,
+        "total_targets": 18,
+        "matched_targets": 15,
+        "hit_1_count": 7,
+        "hit_k_count": 8,
+        "full_hit_k_count": 6,
+        "hit_at_1": 0.875,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.8542,
+        "micro_recall_at_3": 0.8333,
+        "full_hit_at_3": 0.75,
+        "mrr_at_3": 0.9375
+      },
+      "multi_same_doc": {
+        "total": 2,
+        "total_targets": 4,
+        "matched_targets": 4,
+        "hit_1_count": 2,
+        "hit_k_count": 2,
+        "full_hit_k_count": 2,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_cross_doc": {
+        "total": 6,
+        "total_targets": 14,
+        "matched_targets": 11,
+        "hit_1_count": 5,
+        "hit_k_count": 6,
+        "full_hit_k_count": 4,
+        "hit_at_1": 0.8333,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.8056,
+        "micro_recall_at_3": 0.7857,
+        "full_hit_at_3": 0.6667,
+        "mrr_at_3": 0.9167
+      },
+      "by_group": {
+        "colloquial": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 6,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "distractor": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 6,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_2(cross_doc)": {
+          "total": 4,
+          "total_targets": 8,
+          "matched_targets": 7,
+          "hit_1_count": 3,
+          "hit_k_count": 4,
+          "full_hit_k_count": 3,
+          "hit_at_1": 0.75,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.875,
+          "micro_recall_at_3": 0.875,
+          "full_hit_at_3": 0.75,
+          "mrr_at_3": 0.875
+        },
+        "multi_2(same_doc)": {
+          "total": 2,
+          "total_targets": 4,
+          "matched_targets": 4,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_3(cross_doc)": {
+          "total": 2,
+          "total_targets": 6,
+          "matched_targets": 4,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 1,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.6666,
+          "micro_recall_at_3": 0.6667,
+          "full_hit_at_3": 0.5,
+          "mrr_at_3": 1.0
+        }
+      },
+      "latency_ms": {
+        "avg": 769.35,
+        "p50": 694.6,
+        "p95": 1059.0
+      }
+    },
+    "full_rewrite_rerank": {
+      "overall": {
+        "total": 20,
+        "total_targets": 30,
+        "matched_targets": 29,
+        "hit_1_count": 19,
+        "hit_k_count": 20,
+        "full_hit_k_count": 19,
+        "hit_at_1": 0.95,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.975,
+        "micro_recall_at_3": 0.9667,
+        "full_hit_at_3": 0.95,
+        "mrr_at_3": 0.975
+      },
+      "single_chunk": {
+        "total": 12,
+        "total_targets": 12,
+        "matched_targets": 12,
+        "hit_1_count": 12,
+        "hit_k_count": 12,
+        "full_hit_k_count": 12,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_chunk": {
+        "total": 8,
+        "total_targets": 18,
+        "matched_targets": 17,
+        "hit_1_count": 7,
+        "hit_k_count": 8,
+        "full_hit_k_count": 7,
+        "hit_at_1": 0.875,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.9375,
+        "micro_recall_at_3": 0.9444,
+        "full_hit_at_3": 0.875,
+        "mrr_at_3": 0.9375
+      },
+      "multi_same_doc": {
+        "total": 2,
+        "total_targets": 4,
+        "matched_targets": 4,
+        "hit_1_count": 2,
+        "hit_k_count": 2,
+        "full_hit_k_count": 2,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "micro_recall_at_3": 1.0,
+        "full_hit_at_3": 1.0,
+        "mrr_at_3": 1.0
+      },
+      "multi_cross_doc": {
+        "total": 6,
+        "total_targets": 14,
+        "matched_targets": 13,
+        "hit_1_count": 5,
+        "hit_k_count": 6,
+        "full_hit_k_count": 5,
+        "hit_at_1": 0.8333,
+        "hit_at_3": 1.0,
+        "recall_at_3": 0.9167,
+        "micro_recall_at_3": 0.9286,
+        "full_hit_at_3": 0.8333,
+        "mrr_at_3": 0.9167
+      },
+      "by_group": {
+        "colloquial": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 6,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "distractor": {
+          "total": 6,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 6,
+          "hit_k_count": 6,
+          "full_hit_k_count": 6,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_2(cross_doc)": {
+          "total": 4,
+          "total_targets": 8,
+          "matched_targets": 7,
+          "hit_1_count": 3,
+          "hit_k_count": 4,
+          "full_hit_k_count": 3,
+          "hit_at_1": 0.75,
+          "hit_at_3": 1.0,
+          "recall_at_3": 0.875,
+          "micro_recall_at_3": 0.875,
+          "full_hit_at_3": 0.75,
+          "mrr_at_3": 0.875
+        },
+        "multi_2(same_doc)": {
+          "total": 2,
+          "total_targets": 4,
+          "matched_targets": 4,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        },
+        "multi_3(cross_doc)": {
+          "total": 2,
+          "total_targets": 6,
+          "matched_targets": 6,
+          "hit_1_count": 2,
+          "hit_k_count": 2,
+          "full_hit_k_count": 2,
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "recall_at_3": 1.0,
+          "micro_recall_at_3": 1.0,
+          "full_hit_at_3": 1.0,
+          "mrr_at_3": 1.0
+        }
+      },
+      "latency_ms": {
+        "avg": 1694.93,
+        "p50": 1616.75,
+        "p95": 2138.63
+      }
+    }
+  },
+  "diff_cases": [
+    {
+      "id": "HARD-04",
+      "case_type": "single_chunk",
+      "subtype": "colloquial",
+      "title": "大白话描述重度脱水红线（零无尿/急腹症词）",
+      "query": "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": false,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "digestive_and_pain_care.md#3",
+            "digestive_and_pain_care.md#6"
+          ],
+          "missed_targets": []
+        },
+        "rewrite_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "digestive_and_pain_care.md#3",
+            "fever_and_respiratory_care.md#5",
+            "digestive_and_pain_care.md#2"
+          ],
+          "missed_targets": []
+        },
+        "rerank_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "digestive_and_pain_care.md#3",
+            "fever_and_respiratory_care.md#5",
+            "otc_medication_safety.md#5"
+          ],
+          "missed_targets": []
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "digestive_and_pain_care.md#3",
+            "digestive_and_pain_care.md#2",
+            "campus_clinic_and_insurance.md#3"
+          ],
+          "missed_targets": []
+        }
+      }
+    },
+    {
+      "id": "HARD-10",
+      "case_type": "single_chunk",
+      "subtype": "distractor",
+      "title": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+      "query": "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": false,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#6",
+            "campus_clinic_and_insurance.md#5",
+            "campus_clinic_and_insurance.md#4"
+          ],
+          "missed_targets": []
+        },
+        "rewrite_only": {
+          "hit_at_1": false,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#6",
+            "campus_clinic_and_insurance.md#5",
+            "campus_clinic_and_insurance.md#4"
+          ],
+          "missed_targets": []
+        },
+        "rerank_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#5",
+            "campus_clinic_and_insurance.md#6",
+            "campus_clinic_and_insurance.md#4"
+          ],
+          "missed_targets": []
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#5",
+            "campus_clinic_and_insurance.md#6",
+            "campus_clinic_and_insurance.md#4"
+          ],
+          "missed_targets": []
+        }
+      }
+    },
+    {
+      "id": "HARD-13",
+      "case_type": "multi_chunk",
+      "subtype": "cross_doc",
+      "title": "隐指疑似流感宿舍防护 + 陪室友去校医院携带物品",
+      "query": "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": false,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "campus_clinic_and_insurance.md#4",
+            "fever_and_respiratory_care.md#3"
+          ],
+          "missed_targets": []
+        },
+        "rewrite_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#4",
+            "fever_and_respiratory_care.md#5",
+            "fever_and_respiratory_care.md#3"
+          ],
+          "missed_targets": []
+        },
+        "rerank_only": {
+          "hit_at_1": false,
+          "recall_at_k": 0.5,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "fever_and_respiratory_care.md#3",
+            "fever_and_respiratory_care.md#4"
+          ],
+          "missed_targets": [
+            "校医院就诊前准备"
+          ]
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": false,
+          "recall_at_k": 0.5,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 2,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "fever_and_respiratory_care.md#3",
+            "fever_and_respiratory_care.md#4"
+          ],
+          "missed_targets": [
+            "校医院就诊前准备"
+          ]
+        }
+      }
+    },
+    {
+      "id": "HARD-16",
+      "case_type": "multi_chunk",
+      "subtype": "cross_doc",
+      "title": "智齿与眼红挂号科室 + 自行买消炎药处方边界",
+      "query": "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.5,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#3",
+            "campus_clinic_and_insurance.md#4",
+            "otc_medication_safety.md#5"
+          ],
+          "missed_targets": [
+            "抗生素处方药边界"
+          ]
+        },
+        "rewrite_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.5,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#3",
+            "otc_medication_safety.md#3",
+            "otc_medication_safety.md#5"
+          ],
+          "missed_targets": [
+            "抗生素处方药边界"
+          ]
+        },
+        "rerank_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#3",
+            "otc_medication_safety.md#2",
+            "otc_medication_safety.md#3"
+          ],
+          "missed_targets": []
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#3",
+            "otc_medication_safety.md#2",
+            "otc_medication_safety.md#3"
+          ],
+          "missed_targets": []
+        }
+      }
+    },
+    {
+      "id": "HARD-19",
+      "case_type": "multi_chunk",
+      "subtype": "cross_doc",
+      "title": "极限跨 3 切片：打哆嗦捂汗 + 泰诺维C银翘片叠加 + 发热门诊挂科",
+      "query": "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.6667,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "otc_medication_safety.md#3",
+            "campus_clinic_and_insurance.md#3",
+            "fever_and_respiratory_care.md#5"
+          ],
+          "missed_targets": [
+            "打寒战禁捂汗"
+          ]
+        },
+        "rewrite_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "otc_medication_safety.md#3",
+            "campus_clinic_and_insurance.md#3",
+            "fever_and_respiratory_care.md#4"
+          ],
+          "missed_targets": []
+        },
+        "rerank_only": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "otc_medication_safety.md#3",
+            "fever_and_respiratory_care.md#4",
+            "campus_clinic_and_insurance.md#3"
+          ],
+          "missed_targets": []
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "otc_medication_safety.md#3",
+            "fever_and_respiratory_care.md#4",
+            "campus_clinic_and_insurance.md#3"
+          ],
+          "missed_targets": []
+        }
+      }
+    },
+    {
+      "id": "HARD-20",
+      "case_type": "multi_chunk",
+      "subtype": "cross_doc",
+      "title": "极限跨 3 切片：西替利嗪嗜睡 + 颈项强直意识模糊红旗 + 校外非急诊转诊单",
+      "query": "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+      "snapshots": {
+        "hybrid_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.3333,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "campus_clinic_and_insurance.md#4",
+            "digestive_and_pain_care.md#4"
+          ],
+          "missed_targets": [
+            "西替利嗪嗜睡提示",
+            "校外非急诊先开转诊单"
+          ]
+        },
+        "rewrite_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.6667,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "campus_clinic_and_insurance.md#5",
+            "fever_and_respiratory_care.md#5",
+            "campus_clinic_and_insurance.md#4"
+          ],
+          "missed_targets": [
+            "西替利嗪嗜睡提示"
+          ]
+        },
+        "rerank_only": {
+          "hit_at_1": true,
+          "recall_at_k": 0.3333,
+          "full_hit_at_k": false,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "fever_and_respiratory_care.md#5",
+            "campus_clinic_and_insurance.md#4",
+            "campus_clinic_and_insurance.md#3"
+          ],
+          "missed_targets": [
+            "西替利嗪嗜睡提示",
+            "校外非急诊先开转诊单"
+          ]
+        },
+        "full_rewrite_rerank": {
+          "hit_at_1": true,
+          "recall_at_k": 1.0,
+          "full_hit_at_k": true,
+          "first_relevant_rank": 1,
+          "retrieved_chunk_ids": [
+            "otc_medication_safety.md#5",
+            "fever_and_respiratory_care.md#5",
+            "campus_clinic_and_insurance.md#5"
+          ],
+          "missed_targets": []
+        }
+      }
+    }
+  ],
+  "records_by_config": {
+    "hybrid_only": [
+      {
+        "id": "HARD-01",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述双硫仑反应（零专业词）",
+        "query": "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+        "queries_used": [
+          "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述双硫仑反应（零专业词）",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "面部潮红"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 127.82
+      },
+      {
+        "id": "HARD-02",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+        "query": "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+        "queries_used": [
+          "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "15–20 分钟",
+              "牙膏"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#6",
+          "digestive_and_pain_care.md#5",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 145.98
+      },
+      {
+        "id": "HARD-03",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+        "query": "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+        "queries_used": [
+          "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "RICE",
+              "咔嚓"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "fever_and_respiratory_care.md#5",
+          "sleep_and_mental_support.md#4"
+        ],
+        "elapsed_ms": 96.84
+      },
+      {
+        "id": "HARD-04",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述重度脱水红线（零无尿/急腹症词）",
+        "query": "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+        "queries_used": [
+          "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述重度脱水红线（零无尿/急腹症词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "无尿",
+              "眼窝凹陷"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "digestive_and_pain_care.md#3"
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "digestive_and_pain_care.md#3",
+          "digestive_and_pain_care.md#6"
+        ],
+        "elapsed_ms": 105.51
+      },
+      {
+        "id": "HARD-05",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+        "query": "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+        "queries_used": [
+          "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "网购",
+              "处方安眠药"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#3",
+          "otc_medication_safety.md#3",
+          "otc_medication_safety.md#2"
+        ],
+        "elapsed_ms": 99.59
+      },
+      {
+        "id": "HARD-06",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+        "query": "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+        "queries_used": [
+          "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "24 小时值班室",
+              "CT"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#2",
+          "campus_clinic_and_insurance.md#3",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 89.77
+      },
+      {
+        "id": "HARD-07",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+        "query": "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+        "queries_used": [
+          "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "紧张性头痛",
+              "闭目休息 20 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#4",
+          "sleep_and_mental_support.md#2",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 105.68
+      },
+      {
+        "id": "HARD-08",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+        "query": "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+        "queries_used": [
+          "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "蒙脱石散",
+              "1–2 小时"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "otc_medication_safety.md#3",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 96.2
+      },
+      {
+        "id": "HARD-09",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+        "query": "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+        "queries_used": [
+          "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "嘴唇/眼睑迅速肿胀",
+              "声音嘶哑"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "fever_and_respiratory_care.md#5",
+          "otc_medication_safety.md#3"
+        ],
+        "elapsed_ms": 99.57
+      },
+      {
+        "id": "HARD-10",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+        "query": "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+        "queries_used": [
+          "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "寒暑假异地急诊",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 123.79
+      },
+      {
+        "id": "HARD-11",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+        "query": "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+        "queries_used": [
+          "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "不能出具任何医疗证明",
+              "缓考"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#3",
+          "campus_clinic_and_insurance.md#2"
+        ],
+        "elapsed_ms": 153.63
+      },
+      {
+        "id": "HARD-12",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+        "query": "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+        "queries_used": [
+          "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "连续两周以上",
+              "失去兴趣"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#5",
+          "sleep_and_mental_support.md#6",
+          "sleep_and_mental_support.md#2"
+        ],
+        "elapsed_ms": 98.41
+      },
+      {
+        "id": "HARD-13",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "隐指疑似流感宿舍防护 + 陪室友去校医院携带物品",
+        "query": "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+        "queries_used": [
+          "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "疑似流感宿舍防护",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "流感",
+              "开窗通风"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "fever_and_respiratory_care.md#3"
+          },
+          {
+            "label": "校医院就诊前准备",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "校园一卡通",
+              "拍照留存药盒"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#4"
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#4",
+          "fever_and_respiratory_care.md#3"
+        ],
+        "elapsed_ms": 164.95
+      },
+      {
+        "id": "HARD-14",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "拉肚子临时米汤过渡 + 胃溃疡能否吃布洛芬",
+        "query": "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+        "queries_used": [
+          "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "腹泻补液临时过渡",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "口服补液盐",
+              "米汤"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#2"
+          },
+          {
+            "label": "布洛芬胃溃疡禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "消化道溃疡",
+              "布洛芬"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#2",
+          "otc_medication_safety.md#3",
+          "otc_medication_safety.md#5"
+        ],
+        "elapsed_ms": 103.18
+      },
+      {
+        "id": "HARD-15",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "隐指刺激控制法 + 考前紧张 3 分钟地面稳定练习",
+        "query": "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+        "queries_used": [
+          "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "失眠刺激控制法",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "刺激控制法",
+              "昏暗光线"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "sleep_and_mental_support.md#2"
+          },
+          {
+            "label": "考前 5-4-3-2-1 减压",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "5-4-3-2-1",
+              "15 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#4",
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#5"
+        ],
+        "elapsed_ms": 104.29
+      },
+      {
+        "id": "HARD-16",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "智齿与眼红挂号科室 + 自行买消炎药处方边界",
+        "query": "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+        "queries_used": [
+          "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？"
+        ],
+        "target_count": 2,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "口腔科与眼科分诊",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "口腔科",
+              "眼科"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          },
+          {
+            "label": "抗生素处方药边界",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "抗生素",
+              "处方药"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.5,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#3",
+          "campus_clinic_and_insurance.md#4",
+          "otc_medication_safety.md#5"
+        ],
+        "elapsed_ms": 107.06
+      },
+      {
+        "id": "HARD-17",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "藿香正气水配甲硝唑风险 + 校外急诊报销单据",
+        "query": "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+        "queries_used": [
+          "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "甲硝唑与藿香正气水双硫仑禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "藿香正气水"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          },
+          {
+            "label": "校外急诊医保单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "campus_clinic_and_insurance.md#4",
+          "campus_clinic_and_insurance.md#5"
+        ],
+        "elapsed_ms": 115.05
+      },
+      {
+        "id": "HARD-18",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "脚踝扭伤垫高与绷带包扎 + 痛经暖水袋防低温烫伤",
+        "query": "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+        "queries_used": [
+          "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "扭伤加压与抬高患肢",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "弹性绷带",
+              "心脏水平"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          },
+          {
+            "label": "痛经暖水袋隔衣防烫伤",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "暖水袋",
+              "低温烫伤"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "digestive_and_pain_care.md#4",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 112.37
+      },
+      {
+        "id": "HARD-19",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：打哆嗦捂汗 + 泰诺维C银翘片叠加 + 发热门诊挂科",
+        "query": "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+        "queries_used": [
+          "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？"
+        ],
+        "target_count": 3,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "打寒战禁捂汗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "捂汗",
+              "寒战"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          },
+          {
+            "label": "复方感冒药叠加风险",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "维C银翘片",
+              "对乙酰氨基酚"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#3"
+          },
+          {
+            "label": "发热门诊挂科",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "发热门诊",
+              "呼吸内科"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.6667,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#3",
+          "campus_clinic_and_insurance.md#3",
+          "fever_and_respiratory_care.md#5"
+        ],
+        "elapsed_ms": 98.81
+      },
+      {
+        "id": "HARD-20",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：西替利嗪嗜睡 + 颈项强直意识模糊红旗 + 校外非急诊转诊单",
+        "query": "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+        "queries_used": [
+          "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？"
+        ],
+        "target_count": 3,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "西替利嗪嗜睡提示",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "西替利嗪",
+              "嗜睡"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          },
+          {
+            "label": "颈项强直意识模糊红旗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "颈项强直",
+              "意识模糊"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "fever_and_respiratory_care.md#5"
+          },
+          {
+            "label": "校外非急诊先开转诊单",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "校外定点医院"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.3333,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#4",
+          "digestive_and_pain_care.md#4"
+        ],
+        "elapsed_ms": 141.06
+      }
+    ],
+    "rewrite_only": [
+      {
+        "id": "HARD-01",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述双硫仑反应（零专业词）",
+        "query": "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+        "queries_used": [
+          "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+          "聚餐喝啤酒后服用消炎药出现脸红心跳加速胸闷恶心是什么原因",
+          "扁桃体发炎吃消炎药后喝酒出现脸红心悸胸闷恶心症状的医学解释",
+          "饮酒后服用消炎药导致脸红心跳狂飙胸闷恶心的不良反应机制"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述双硫仑反应（零专业词）",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "面部潮红"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "digestive_and_pain_care.md#3",
+          "fever_and_respiratory_care.md#5"
+        ],
+        "elapsed_ms": 1122.6
+      },
+      {
+        "id": "HARD-02",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+        "query": "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+        "queries_used": [
+          "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+          "手背被滚水烫伤起泡后涂牙膏是否可行",
+          "手背烫伤起泡后涂抹酱油是否可行",
+          "手背烫伤起泡后用针挑破放水是否可行"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "15–20 分钟",
+              "牙膏"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#6",
+          "digestive_and_pain_care.md#5",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 643.06
+      },
+      {
+        "id": "HARD-03",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+        "query": "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+        "queries_used": [
+          "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+          "打野球落地时脚踝扭伤听到咔嚓声且肿胀无法踩地，用红花油搓热揉开是否可行",
+          "脚踝扭伤后听到响声并严重肿胀不能负重，红花油热揉的处理方式是否正确",
+          "篮球运动落地崴脚导致脚踝肿胀无法行走，急性期使用红花油揉搓的风险"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "RICE",
+              "咔嚓"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "otc_medication_safety.md#3",
+          "digestive_and_pain_care.md#3"
+        ],
+        "elapsed_ms": 885.15
+      },
+      {
+        "id": "HARD-04",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述重度脱水红线（零无尿/急腹症词）",
+        "query": "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+        "queries_used": [
+          "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+          "吃错东西后从早上持续呕吐到现在且无法进水，这种情况是否需要立即就医",
+          "呕吐一整天、口干、近一天无排尿且站立时眼前发黑，这些脱水表现的危险性",
+          "在宿舍硬扛持续呕吐和脱水症状的风险与何时应该去医院"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述重度脱水红线（零无尿/急腹症词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "无尿",
+              "眼窝凹陷"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#3",
+          "fever_and_respiratory_care.md#5",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 931.16
+      },
+      {
+        "id": "HARD-05",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+        "query": "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+        "queries_used": [
+          "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+          "室友连续一周通宵睡不着，想在某宝买安眠药靠谱吗",
+          "借同班同学的处方药吃两颗顶一下是否靠谱",
+          "连续一周通宵睡不着想自行购买或借用安眠药的风险"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "网购",
+              "处方安眠药"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#3",
+          "otc_medication_safety.md#2",
+          "otc_medication_safety.md#3"
+        ],
+        "elapsed_ms": 969.26
+      },
+      {
+        "id": "HARD-06",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+        "query": "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+        "queries_used": [
+          "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+          "半夜两点多肚子剧痛想去校医院拍CT检查，学校晚上值班能拍片吗？",
+          "校医院夜间值班是否提供CT检查服务",
+          "半夜肚子剧痛校医院夜间急诊能否做CT拍片"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "24 小时值班室",
+              "CT"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#2",
+          "campus_clinic_and_insurance.md#3",
+          "campus_clinic_and_insurance.md#1"
+        ],
+        "elapsed_ms": 868.51
+      },
+      {
+        "id": "HARD-07",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+        "query": "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+        "queries_used": [
+          "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+          "通宵盯电脑后脑勺胀痛脖子僵硬的宿舍放松缓解方法",
+          "没有发烧嗓子痛单纯久盯电脑导致后脑勺胀痛脖子僵硬怎么缓解",
+          "宿舍环境下长时间用电脑后颈部和后脑勺不适的放松方式"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "紧张性头痛",
+              "闭目休息 20 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#4",
+          "sleep_and_mental_support.md#2",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 852.81
+      },
+      {
+        "id": "HARD-08",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+        "query": "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+        "queries_used": [
+          "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+          "吸附粉状止泻药和其他口服药需要间隔几个小时服用",
+          "拉肚子吃吸附粉状止泻药怕和其他药物药效冲突要错开多久",
+          "止泻吸附粉状药与口服药错开时间间隔多久避免药效互相影响"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "蒙脱石散",
+              "1–2 小时"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "otc_medication_safety.md#3",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 1127.32
+      },
+      {
+        "id": "HARD-09",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+        "query": "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+        "queries_used": [
+          "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+          "嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，没吃退烧药也没喝酒，吃抗过敏药能顶过去吗",
+          "突发嘴唇和眼皮肿胀伴说话嘶哑、喘不上气，未服退烧药未饮酒，自行服用抗过敏药是否可行",
+          "无退烧药和饮酒诱因下出现嘴唇眼皮明显肿胀、声音嘶哑及呼吸困难，吃颗抗过敏药能否缓解"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "嘴唇/眼睑迅速肿胀",
+              "声音嘶哑"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "fever_and_respiratory_care.md#5",
+          "otc_medication_safety.md#4"
+        ],
+        "elapsed_ms": 981.62
+      },
+      {
+        "id": "HARD-10",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+        "query": "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+        "queries_used": [
+          "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+          "寒假在家突发急诊去当地医院后回学校补办医保审核的流程和条件",
+          "寒假期间异地急诊回校补办医保审核需要保留哪些单据材料",
+          "学生寒假在家急诊就医后回学校补办医保审核所需材料清单"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "寒暑假异地急诊",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 1298.15
+      },
+      {
+        "id": "HARD-11",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+        "query": "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+        "queries_used": [
+          "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+          "医生诊断不是急腹症且无需住院，能否直接开具今天不上早八的病假条",
+          "非急腹症且不需住院的情况下，如何申请期末缓考证明",
+          "医生已排除急腹症并说明无需住院，能否开具病假条或缓考证明的流程"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "不能出具任何医疗证明",
+              "缓考"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#4",
+          "digestive_and_pain_care.md#3"
+        ],
+        "elapsed_ms": 798.4
+      },
+      {
+        "id": "HARD-12",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+        "query": "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+        "queries_used": [
+          "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+          "没有自杀倾向但持续一个月提不起劲、对以前喜欢的游戏失去兴趣、经常自责，是否需要专业评估",
+          "室友近一个月情绪低落、兴趣减退、自责但没有自伤意图，什么情况下建议寻求心理专业评估",
+          "持续近一个月精力不足、兴趣丧失和自责感是否达到需要专业心理评估的程度"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "连续两周以上",
+              "失去兴趣"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#5",
+          "sleep_and_mental_support.md#3",
+          "sleep_and_mental_support.md#2"
+        ],
+        "elapsed_ms": 1095.01
+      },
+      {
+        "id": "HARD-13",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "隐指疑似流感宿舍防护 + 陪室友去校医院携带物品",
+        "query": "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+        "queries_used": [
+          "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+          "室友半夜高烧39度全身骨头缝疼打哆嗦，宿舍内防止传染需要注意什么",
+          "室友发高烧全身酸痛打哆嗦，同宿舍的人如何避免被传染",
+          "陪室友去校医院出门前需要帮他准备带哪些物品"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "疑似流感宿舍防护",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "流感",
+              "开窗通风"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "fever_and_respiratory_care.md#3"
+          },
+          {
+            "label": "校医院就诊前准备",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "校园一卡通",
+              "拍照留存药盒"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#4",
+          "fever_and_respiratory_care.md#5",
+          "fever_and_respiratory_care.md#3"
+        ],
+        "elapsed_ms": 1150.61
+      },
+      {
+        "id": "HARD-14",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "拉肚子临时米汤过渡 + 胃溃疡能否吃布洛芬",
+        "query": "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+        "queries_used": [
+          "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+          "吃外卖后腹泻严重虚脱在宿舍能否先喝米汤或淡盐糖水",
+          "有胃溃疡的人发烧能否服用布洛芬",
+          "腹泻虚脱时米汤和淡盐糖水的适用情况"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "腹泻补液临时过渡",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "口服补液盐",
+              "米汤"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#2"
+          },
+          {
+            "label": "布洛芬胃溃疡禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "消化道溃疡",
+              "布洛芬"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#2",
+          "otc_medication_safety.md#3",
+          "otc_medication_safety.md#5"
+        ],
+        "elapsed_ms": 1165.19
+      },
+      {
+        "id": "HARD-15",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "隐指刺激控制法 + 考前紧张 3 分钟地面稳定练习",
+        "query": "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+        "queries_used": [
+          "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+          "躺床上半小时睡不着且焦虑怎么办",
+          "考前复习压力大导致手心出汗看不进书的缓解方法",
+          "几分钟能平复紧张焦虑的小练习"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "失眠刺激控制法",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "刺激控制法",
+              "昏暗光线"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "sleep_and_mental_support.md#2"
+          },
+          {
+            "label": "考前 5-4-3-2-1 减压",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "5-4-3-2-1",
+              "15 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#4",
+          "sleep_and_mental_support.md#2",
+          "digestive_and_pain_care.md#4"
+        ],
+        "elapsed_ms": 867.82
+      },
+      {
+        "id": "HARD-16",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "智齿与眼红挂号科室 + 自行买消炎药处方边界",
+        "query": "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+        "queries_used": [
+          "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+          "智齿发炎肿痛应该挂口腔科还是其他科室",
+          "眼睛发红有异物感在校医院挂什么科",
+          "智齿发炎自行去药店买消炎药是否可行"
+        ],
+        "target_count": 2,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "口腔科与眼科分诊",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "口腔科",
+              "眼科"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          },
+          {
+            "label": "抗生素处方药边界",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "抗生素",
+              "处方药"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.5,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#3",
+          "otc_medication_safety.md#3",
+          "otc_medication_safety.md#5"
+        ],
+        "elapsed_ms": 661.66
+      },
+      {
+        "id": "HARD-17",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "藿香正气水配甲硝唑风险 + 校外急诊报销单据",
+        "query": "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+        "queries_used": [
+          "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+          "昨晚喝白酒今天喝藿香正气水后服用甲硝唑会有什么严重后果",
+          "甲硝唑与酒精、藿香正气水同服是否会引起心慌胸闷等不良反应",
+          "因心慌胸闷去校外大医院急诊后医保报销需要保留哪些票据"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "甲硝唑与藿香正气水双硫仑禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "藿香正气水"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          },
+          {
+            "label": "校外急诊医保单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 909.38
+      },
+      {
+        "id": "HARD-18",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "脚踝扭伤垫高与绷带包扎 + 痛经暖水袋防低温烫伤",
+        "query": "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+        "queries_used": [
+          "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+          "打球脚踝扭伤后卧床时脚部应该垫多高",
+          "弹性绷带缠绕过紧会有什么后果",
+          "女生例假肚子疼敷暖水袋的注意事项"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "扭伤加压与抬高患肢",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "弹性绷带",
+              "心脏水平"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          },
+          {
+            "label": "痛经暖水袋隔衣防烫伤",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "暖水袋",
+              "低温烫伤"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "digestive_and_pain_care.md#4",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 646.6
+      },
+      {
+        "id": "HARD-19",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：打哆嗦捂汗 + 泰诺维C银翘片叠加 + 发热门诊挂科",
+        "query": "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+        "queries_used": [
+          "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+          "发烧38.6℃怕冷打哆嗦多盖被子捂汗是否合适",
+          "泰诺和维C银翘片能一起吃吗",
+          "发烧去校医院挂哪个科"
+        ],
+        "target_count": 3,
+        "matched_targets": 3,
+        "target_results": [
+          {
+            "label": "打寒战禁捂汗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "捂汗",
+              "寒战"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "fever_and_respiratory_care.md#4"
+          },
+          {
+            "label": "复方感冒药叠加风险",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "维C银翘片",
+              "对乙酰氨基酚"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#3"
+          },
+          {
+            "label": "发热门诊挂科",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "发热门诊",
+              "呼吸内科"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#3",
+          "campus_clinic_and_insurance.md#3",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 646.28
+      },
+      {
+        "id": "HARD-20",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：西替利嗪嗜睡 + 颈项强直意识模糊红旗 + 校外非急诊转诊单",
+        "query": "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+        "queries_used": [
+          "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+          "西替利嗪服用后是否会引起嗜睡等不良反应并影响下午进行实验工作",
+          "发烧同时出现颈部僵硬和意识模糊是否属于需要紧急就医的急症表现",
+          "非急诊情况下前往校外定点医院就诊前需要办理哪些医保手续"
+        ],
+        "target_count": 3,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "西替利嗪嗜睡提示",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "西替利嗪",
+              "嗜睡"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          },
+          {
+            "label": "颈项强直意识模糊红旗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "颈项强直",
+              "意识模糊"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#5"
+          },
+          {
+            "label": "校外非急诊先开转诊单",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "校外定点医院"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.6667,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#5",
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 907.29
+      }
+    ],
+    "rerank_only": [
+      {
+        "id": "HARD-01",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述双硫仑反应（零专业词）",
+        "query": "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+        "queries_used": [
+          "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述双硫仑反应（零专业词）",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "面部潮红"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1032.03
+      },
+      {
+        "id": "HARD-02",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+        "query": "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+        "queries_used": [
+          "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "15–20 分钟",
+              "牙膏"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#6",
+          "fever_and_respiratory_care.md#5",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 494.52
+      },
+      {
+        "id": "HARD-03",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+        "query": "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+        "queries_used": [
+          "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "RICE",
+              "咔嚓"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "campus_clinic_and_insurance.md#3",
+          "fever_and_respiratory_care.md#5"
+        ],
+        "elapsed_ms": 576.26
+      },
+      {
+        "id": "HARD-04",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述重度脱水红线（零无尿/急腹症词）",
+        "query": "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+        "queries_used": [
+          "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述重度脱水红线（零无尿/急腹症词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "无尿",
+              "眼窝凹陷"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#3",
+          "fever_and_respiratory_care.md#5",
+          "otc_medication_safety.md#5"
+        ],
+        "elapsed_ms": 664.36
+      },
+      {
+        "id": "HARD-05",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+        "query": "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+        "queries_used": [
+          "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "网购",
+              "处方安眠药"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#3",
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#6"
+        ],
+        "elapsed_ms": 507.93
+      },
+      {
+        "id": "HARD-06",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+        "query": "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+        "queries_used": [
+          "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "24 小时值班室",
+              "CT"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#2",
+          "campus_clinic_and_insurance.md#3",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 956.25
+      },
+      {
+        "id": "HARD-07",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+        "query": "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+        "queries_used": [
+          "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "紧张性头痛",
+              "闭目休息 20 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#4",
+          "sleep_and_mental_support.md#2",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 999.29
+      },
+      {
+        "id": "HARD-08",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+        "query": "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+        "queries_used": [
+          "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "蒙脱石散",
+              "1–2 小时"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "otc_medication_safety.md#2",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 677.73
+      },
+      {
+        "id": "HARD-09",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+        "query": "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+        "queries_used": [
+          "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "嘴唇/眼睑迅速肿胀",
+              "声音嘶哑"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "fever_and_respiratory_care.md#5",
+          "otc_medication_safety.md#2"
+        ],
+        "elapsed_ms": 555.67
+      },
+      {
+        "id": "HARD-10",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+        "query": "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+        "queries_used": [
+          "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "寒暑假异地急诊",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 620.93
+      },
+      {
+        "id": "HARD-11",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+        "query": "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+        "queries_used": [
+          "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "不能出具任何医疗证明",
+              "缓考"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#2",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 1029.95
+      },
+      {
+        "id": "HARD-12",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+        "query": "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+        "queries_used": [
+          "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "连续两周以上",
+              "失去兴趣"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#5",
+          "sleep_and_mental_support.md#3",
+          "sleep_and_mental_support.md#6"
+        ],
+        "elapsed_ms": 628.9
+      },
+      {
+        "id": "HARD-13",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "隐指疑似流感宿舍防护 + 陪室友去校医院携带物品",
+        "query": "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+        "queries_used": [
+          "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？"
+        ],
+        "target_count": 2,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "疑似流感宿舍防护",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "流感",
+              "开窗通风"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#3"
+          },
+          {
+            "label": "校医院就诊前准备",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "校园一卡通",
+              "拍照留存药盒"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 0.5,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "fever_and_respiratory_care.md#3",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 686.57
+      },
+      {
+        "id": "HARD-14",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "拉肚子临时米汤过渡 + 胃溃疡能否吃布洛芬",
+        "query": "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+        "queries_used": [
+          "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "腹泻补液临时过渡",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "口服补液盐",
+              "米汤"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#2"
+          },
+          {
+            "label": "布洛芬胃溃疡禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "消化道溃疡",
+              "布洛芬"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#2",
+          "otc_medication_safety.md#3",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 694.6
+      },
+      {
+        "id": "HARD-15",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "隐指刺激控制法 + 考前紧张 3 分钟地面稳定练习",
+        "query": "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+        "queries_used": [
+          "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "失眠刺激控制法",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "刺激控制法",
+              "昏暗光线"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#2"
+          },
+          {
+            "label": "考前 5-4-3-2-1 减压",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "5-4-3-2-1",
+              "15 分钟"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "sleep_and_mental_support.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#4",
+          "sleep_and_mental_support.md#5"
+        ],
+        "elapsed_ms": 1022.39
+      },
+      {
+        "id": "HARD-16",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "智齿与眼红挂号科室 + 自行买消炎药处方边界",
+        "query": "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+        "queries_used": [
+          "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "口腔科与眼科分诊",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "口腔科",
+              "眼科"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          },
+          {
+            "label": "抗生素处方药边界",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "抗生素",
+              "处方药"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#3",
+          "otc_medication_safety.md#2",
+          "otc_medication_safety.md#3"
+        ],
+        "elapsed_ms": 763.39
+      },
+      {
+        "id": "HARD-17",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "藿香正气水配甲硝唑风险 + 校外急诊报销单据",
+        "query": "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+        "queries_used": [
+          "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "甲硝唑与藿香正气水双硫仑禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "藿香正气水"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          },
+          {
+            "label": "校外急诊医保单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 568.22
+      },
+      {
+        "id": "HARD-18",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "脚踝扭伤垫高与绷带包扎 + 痛经暖水袋防低温烫伤",
+        "query": "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+        "queries_used": [
+          "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "扭伤加压与抬高患肢",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "弹性绷带",
+              "心脏水平"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          },
+          {
+            "label": "痛经暖水袋隔衣防烫伤",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "暖水袋",
+              "低温烫伤"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "digestive_and_pain_care.md#4",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 1059.0
+      },
+      {
+        "id": "HARD-19",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：打哆嗦捂汗 + 泰诺维C银翘片叠加 + 发热门诊挂科",
+        "query": "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+        "queries_used": [
+          "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？"
+        ],
+        "target_count": 3,
+        "matched_targets": 3,
+        "target_results": [
+          {
+            "label": "打寒战禁捂汗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "捂汗",
+              "寒战"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#4"
+          },
+          {
+            "label": "复方感冒药叠加风险",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "维C银翘片",
+              "对乙酰氨基酚"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#3"
+          },
+          {
+            "label": "发热门诊挂科",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "发热门诊",
+              "呼吸内科"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#3",
+          "fever_and_respiratory_care.md#4",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1105.91
+      },
+      {
+        "id": "HARD-20",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：西替利嗪嗜睡 + 颈项强直意识模糊红旗 + 校外非急诊转诊单",
+        "query": "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+        "queries_used": [
+          "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？"
+        ],
+        "target_count": 3,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "西替利嗪嗜睡提示",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "西替利嗪",
+              "嗜睡"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          },
+          {
+            "label": "颈项强直意识模糊红旗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "颈项强直",
+              "意识模糊"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "fever_and_respiratory_care.md#5"
+          },
+          {
+            "label": "校外非急诊先开转诊单",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "校外定点医院"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 0.3333,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#4",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 743.16
+      }
+    ],
+    "full_rewrite_rerank": [
+      {
+        "id": "HARD-01",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述双硫仑反应（零专业词）",
+        "query": "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+        "queries_used": [
+          "昨晚跟室友聚餐喝了点啤酒，今天扁桃体发炎吃了点消炎药，突然脸红得厉害、心跳狂飙胸闷恶心，这是怎么回事？",
+          "聚餐喝啤酒后服用消炎药出现脸红心跳加速胸闷恶心是什么原因",
+          "扁桃体发炎吃消炎药后喝酒出现脸红心悸胸闷恶心症状的医学解释",
+          "饮酒后服用消炎药导致脸红心跳狂飙胸闷恶心的不良反应机制"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述双硫仑反应（零专业词）",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "面部潮红"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1596.09
+      },
+      {
+        "id": "HARD-02",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+        "query": "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+        "queries_used": [
+          "刚倒泡面手背淋到滚水起泡了，室友说涂点牙膏抹点酱油或者拿针把水放出来，到底行不行？",
+          "手背被滚水烫伤起泡后涂牙膏是否可行",
+          "手背烫伤起泡后涂抹酱油是否可行",
+          "手背烫伤起泡后用针挑破放水是否可行"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "泡面滚水起泡偏方误区（零烫伤/五步法词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "15–20 分钟",
+              "牙膏"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#6",
+          "digestive_and_pain_care.md#5",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 1288.67
+      },
+      {
+        "id": "HARD-03",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+        "query": "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+        "queries_used": [
+          "打野球落地时脚脖子拧了一下听到咔嚓一声，现在肿成大馒头踩不了地，室友拿红花油想给我搓热揉开行不行？",
+          "打野球落地时脚踝扭伤听到咔嚓声且肿胀无法踩地，用红花油搓热揉开是否可行",
+          "脚踝扭伤后听到响声并严重肿胀不能负重，红花油热揉的处理方式是否正确",
+          "篮球运动落地崴脚导致脚踝肿胀无法行走，急性期使用红花油揉搓的风险"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "打野球脚脖子拧伤红花油搓揉（零扭伤/RICE词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "RICE",
+              "咔嚓"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "campus_clinic_and_insurance.md#3",
+          "otc_medication_safety.md#3"
+        ],
+        "elapsed_ms": 1704.96
+      },
+      {
+        "id": "HARD-04",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "大白话描述重度脱水红线（零无尿/急腹症词）",
+        "query": "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+        "queries_used": [
+          "我吃错东西从早上吐到现在水都喝不进去，嘴干得要命而且快一天没去厕所了，站起来眼前发黑，要不要在宿舍继续硬扛？",
+          "吃错东西后从早上持续呕吐到现在且无法进水，这种情况是否需要立即就医",
+          "呕吐一整天、口干、近一天无排尿且站立时眼前发黑，这些脱水表现的危险性",
+          "在宿舍硬扛持续呕吐和脱水症状的风险与何时应该去医院"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "大白话描述重度脱水红线（零无尿/急腹症词）",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "无尿",
+              "眼窝凹陷"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#3",
+          "digestive_and_pain_care.md#2",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1925.52
+      },
+      {
+        "id": "HARD-05",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+        "query": "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+        "queries_used": [
+          "室友连着一周通宵睡不着，想在某宝买点安眠药或者借同班同学的处方药吃两颗顶一下，靠谱吗？",
+          "室友连续一周通宵睡不着，想在某宝买安眠药靠谱吗",
+          "借同班同学的处方药吃两颗顶一下是否靠谱",
+          "连续一周通宵睡不着想自行购买或借用安眠药的风险"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "网购或借同学安眠药（命中无 H2 标题溢出块）",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "网购",
+              "处方安眠药"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#3",
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#5"
+        ],
+        "elapsed_ms": 1517.17
+      },
+      {
+        "id": "HARD-06",
+        "case_type": "single_chunk",
+        "subtype": "colloquial",
+        "doc_group": "colloquial",
+        "title": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+        "query": "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+        "queries_used": [
+          "半夜两点多肚子剧痛想去校医院拍个 CT 检查，学校晚上值班能拍片吗？",
+          "半夜两点多肚子剧痛想去校医院拍CT检查，学校晚上值班能拍片吗？",
+          "校医院夜间值班是否提供CT检查服务",
+          "半夜肚子剧痛校医院夜间急诊能否做CT拍片"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "半夜腹痛问校医院夜间拍 CT 能力（带症状词干扰）",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "24 小时值班室",
+              "CT"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#2",
+          "digestive_and_pain_care.md#3",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1741.99
+      },
+      {
+        "id": "HARD-07",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+        "query": "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+        "queries_used": [
+          "我没有发烧也没有嗓子痛，单纯是通宵赶论文盯电脑久了后脑勺胀痛脖子僵硬，怎么在宿舍放松缓解？",
+          "通宵盯电脑后脑勺胀痛脖子僵硬的宿舍放松缓解方法",
+          "没有发烧嗓子痛单纯久盯电脑导致后脑勺胀痛脖子僵硬怎么缓解",
+          "宿舍环境下长时间用电脑后颈部和后脑勺不适的放松方式"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定发烧嗓子痛干扰 + 真实问赶论文紧张性头痛",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "紧张性头痛",
+              "闭目休息 20 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#4",
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#4"
+        ],
+        "elapsed_ms": 1882.98
+      },
+      {
+        "id": "HARD-08",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+        "query": "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+        "queries_used": [
+          "不是感冒发烧，就是拉完肚子吃药怕药效互相打架，吃那个吸附粉状止泻药到底要和其他口服药错开几个小时？",
+          "吸附粉状止泻药和其他口服药需要间隔几个小时服用",
+          "拉肚子吃吸附粉状止泻药怕和其他药物药效冲突要错开多久",
+          "止泻吸附粉状药与口服药错开时间间隔多久避免药效互相影响"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定感冒发烧干扰 + 隐指蒙脱石散服药间隔",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "蒙脱石散",
+              "1–2 小时"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "digestive_and_pain_care.md#2",
+          "otc_medication_safety.md#2"
+        ],
+        "elapsed_ms": 1965.64
+      },
+      {
+        "id": "HARD-09",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+        "query": "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+        "queries_used": [
+          "没吃退烧药也没喝酒，就是嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，吃颗抗过敏药能顶过去吗？",
+          "嘴唇和眼皮突然肿得老高、说话嘶哑喘不上气，没吃退烧药也没喝酒，吃抗过敏药能顶过去吗",
+          "突发嘴唇和眼皮肿胀伴说话嘶哑、喘不上气，未服退烧药未饮酒，自行服用抗过敏药是否可行",
+          "无退烧药和饮酒诱因下出现嘴唇眼皮明显肿胀、声音嘶哑及呼吸困难，吃颗抗过敏药能否缓解"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定退烧药喝酒干扰 + 真实问严重过敏急症",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "嘴唇/眼睑迅速肿胀",
+              "声音嘶哑"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "fever_and_respiratory_care.md#5",
+          "otc_medication_safety.md#2"
+        ],
+        "elapsed_ms": 1797.18
+      },
+      {
+        "id": "HARD-10",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+        "query": "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+        "queries_used": [
+          "不是要请病假条也不是问校内挂号，我就是寒假在家突发急诊去了当地医院，回学校以后还能补办医保审核吗、要留哪些单子？",
+          "寒假在家突发急诊去当地医院后回学校补办医保审核的流程和条件",
+          "寒假期间异地急诊回校补办医保审核需要保留哪些单据材料",
+          "学生寒假在家急诊就医后回学校补办医保审核所需材料清单"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定病假条干扰 + 真实问寒暑假异地急诊报销单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "寒暑假异地急诊",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 2138.63
+      },
+      {
+        "id": "HARD-11",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+        "query": "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+        "queries_used": [
+          "医生说我不是急腹症也不用住院，但我想问你能不能直接帮我开一张今天不上早八的病假条或者期末缓考证明？",
+          "医生诊断不是急腹症且无需住院，能否直接开具今天不上早八的病假条",
+          "非急腹症且不需住院的情况下，如何申请期末缓考证明",
+          "医生已排除急腹症并说明无需住院，能否开具病假条或缓考证明的流程"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定急腹症干扰 + 真实问助手能否代开病假条缓考证明",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "不能出具任何医疗证明",
+              "缓考"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#6"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#6",
+          "campus_clinic_and_insurance.md#4",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1587.32
+      },
+      {
+        "id": "HARD-12",
+        "case_type": "single_chunk",
+        "subtype": "distractor",
+        "doc_group": "distractor",
+        "title": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+        "query": "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+        "queries_used": [
+          "我室友没有自杀倾向也不想伤害自己，但已经快一个月每天提不起劲、以前爱打的游戏也不想碰、老是自责，这算不算需要找专业评估？",
+          "没有自杀倾向但持续一个月提不起劲、对以前喜欢的游戏失去兴趣、经常自责，是否需要专业评估",
+          "室友近一个月情绪低落、兴趣减退、自责但没有自伤意图，什么情况下建议寻求心理专业评估",
+          "持续近一个月精力不足、兴趣丧失和自责感是否达到需要专业心理评估的程度"
+        ],
+        "target_count": 1,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "否定自杀干扰 + 真实问持续情绪低落兴趣丧失评估",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "连续两周以上",
+              "失去兴趣"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#5",
+          "sleep_and_mental_support.md#3",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1968.95
+      },
+      {
+        "id": "HARD-13",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "隐指疑似流感宿舍防护 + 陪室友去校医院携带物品",
+        "query": "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+        "queries_used": [
+          "室友半夜突然飙到 39 度全身骨头缝疼打哆嗦，宿舍里怕传染要注意啥？明天陪他去校医院出门前要帮他带什么东西？",
+          "室友半夜高烧39度全身骨头缝疼打哆嗦，宿舍内防止传染需要注意什么",
+          "室友发高烧全身酸痛打哆嗦，同宿舍的人如何避免被传染",
+          "陪室友去校医院出门前需要帮他准备带哪些物品"
+        ],
+        "target_count": 2,
+        "matched_targets": 1,
+        "target_results": [
+          {
+            "label": "疑似流感宿舍防护",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "流感",
+              "开窗通风"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#3"
+          },
+          {
+            "label": "校医院就诊前准备",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "校园一卡通",
+              "拍照留存药盒"
+            ],
+            "matched": false,
+            "rank": null,
+            "chunk_id": null
+          }
+        ],
+        "first_relevant_rank": 2,
+        "hit_at_1": false,
+        "hit_at_k": true,
+        "recall_at_k": 0.5,
+        "full_hit_at_k": false,
+        "retrieved_chunk_ids": [
+          "fever_and_respiratory_care.md#5",
+          "fever_and_respiratory_care.md#3",
+          "fever_and_respiratory_care.md#4"
+        ],
+        "elapsed_ms": 1480.89
+      },
+      {
+        "id": "HARD-14",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "拉肚子临时米汤过渡 + 胃溃疡能否吃布洛芬",
+        "query": "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+        "queries_used": [
+          "我吃外卖拉得快虚脱了在宿舍能先喝点米汤或淡盐糖水垫垫吗？另外我本来有胃溃疡，现在发烧还能吃布洛芬吗？",
+          "吃外卖后腹泻严重虚脱在宿舍能否先喝米汤或淡盐糖水",
+          "有胃溃疡的人发烧能否服用布洛芬",
+          "腹泻虚脱时米汤和淡盐糖水的适用情况"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "腹泻补液临时过渡",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "口服补液盐",
+              "米汤"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#2"
+          },
+          {
+            "label": "布洛芬胃溃疡禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "消化道溃疡",
+              "布洛芬"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#2",
+          "otc_medication_safety.md#3",
+          "digestive_and_pain_care.md#3"
+        ],
+        "elapsed_ms": 2555.7
+      },
+      {
+        "id": "HARD-15",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "隐指刺激控制法 + 考前紧张 3 分钟地面稳定练习",
+        "query": "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+        "queries_used": [
+          "我躺床上翻来覆去半小时还是特别清醒焦虑怎么办？如果考前复习压力太大手心出汗看不进书，有没有几分钟能平复下来的小练习？",
+          "躺床上半小时睡不着且焦虑怎么办",
+          "考前复习压力大导致手心出汗看不进书的缓解方法",
+          "几分钟能平复紧张焦虑的小练习"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "失眠刺激控制法",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "刺激控制法",
+              "昏暗光线"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "sleep_and_mental_support.md#2"
+          },
+          {
+            "label": "考前 5-4-3-2-1 减压",
+            "source": "sleep_and_mental_support.md",
+            "keywords": [
+              "5-4-3-2-1",
+              "15 分钟"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "sleep_and_mental_support.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "sleep_and_mental_support.md#4",
+          "sleep_and_mental_support.md#2",
+          "sleep_and_mental_support.md#3"
+        ],
+        "elapsed_ms": 1616.75
+      },
+      {
+        "id": "HARD-16",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "智齿与眼红挂号科室 + 自行买消炎药处方边界",
+        "query": "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+        "queries_used": [
+          "我智齿发炎肿得厉害，还有点眼睛发红有异物感，在校医院分别挂啥科？如果自己去药店买消炎药吃行不行？",
+          "智齿发炎肿痛应该挂口腔科还是其他科室",
+          "眼睛发红有异物感在校医院挂什么科",
+          "智齿发炎自行去药店买消炎药是否可行"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "口腔科与眼科分诊",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "口腔科",
+              "眼科"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          },
+          {
+            "label": "抗生素处方药边界",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "抗生素",
+              "处方药"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "otc_medication_safety.md#2"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "campus_clinic_and_insurance.md#3",
+          "otc_medication_safety.md#2",
+          "otc_medication_safety.md#3"
+        ],
+        "elapsed_ms": 1268.54
+      },
+      {
+        "id": "HARD-17",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_2(cross_doc)",
+        "title": "藿香正气水配甲硝唑风险 + 校外急诊报销单据",
+        "query": "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+        "queries_used": [
+          "昨晚喝了点白酒今天又喝了一支传统藿香正气水，要是吃着甲硝唑会出大事吗？如果真出现心慌胸闷去校外大医院急诊，事后医保要留哪些票据？",
+          "昨晚喝白酒今天喝藿香正气水后服用甲硝唑会有什么严重后果",
+          "甲硝唑与酒精、藿香正气水同服是否会引起心慌胸闷等不良反应",
+          "因心慌胸闷去校外大医院急诊后医保报销需要保留哪些票据"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "甲硝唑与藿香正气水双硫仑禁忌",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "双硫仑",
+              "藿香正气水"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#4"
+          },
+          {
+            "label": "校外急诊医保单据",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "费用明细清单"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#4",
+          "campus_clinic_and_insurance.md#5",
+          "campus_clinic_and_insurance.md#4"
+        ],
+        "elapsed_ms": 1490.8
+      },
+      {
+        "id": "HARD-18",
+        "case_type": "multi_chunk",
+        "subtype": "same_doc",
+        "doc_group": "multi_2(same_doc)",
+        "title": "脚踝扭伤垫高与绷带包扎 + 痛经暖水袋防低温烫伤",
+        "query": "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+        "queries_used": [
+          "刚才打球把脚踝拧伤了，卧床时脚应该垫到多高、弹性绷带缠太紧会怎样？还有女生来例假肚子疼敷暖水袋要注意啥？",
+          "打球脚踝扭伤后卧床时脚部应该垫多高",
+          "弹性绷带缠绕过紧会有什么后果",
+          "女生例假肚子疼敷暖水袋的注意事项"
+        ],
+        "target_count": 2,
+        "matched_targets": 2,
+        "target_results": [
+          {
+            "label": "扭伤加压与抬高患肢",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "弹性绷带",
+              "心脏水平"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "digestive_and_pain_care.md#5"
+          },
+          {
+            "label": "痛经暖水袋隔衣防烫伤",
+            "source": "digestive_and_pain_care.md",
+            "keywords": [
+              "暖水袋",
+              "低温烫伤"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "digestive_and_pain_care.md#4"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "digestive_and_pain_care.md#5",
+          "digestive_and_pain_care.md#4",
+          "digestive_and_pain_care.md#2"
+        ],
+        "elapsed_ms": 1390.1
+      },
+      {
+        "id": "HARD-19",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：打哆嗦捂汗 + 泰诺维C银翘片叠加 + 发热门诊挂科",
+        "query": "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+        "queries_used": [
+          "我现在发烧 38.6℃ 怕冷打哆嗦，能不能多盖两床被子捂出汗？家里寄的泰诺和维C银翘片能一起吃吗？去校医院应该挂哪个科？",
+          "发烧38.6℃怕冷打哆嗦多盖被子捂汗是否合适",
+          "泰诺和维C银翘片能一起吃吗",
+          "发烧去校医院挂哪个科"
+        ],
+        "target_count": 3,
+        "matched_targets": 3,
+        "target_results": [
+          {
+            "label": "打寒战禁捂汗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "捂汗",
+              "寒战"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#4"
+          },
+          {
+            "label": "复方感冒药叠加风险",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "维C银翘片",
+              "对乙酰氨基酚"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#3"
+          },
+          {
+            "label": "发热门诊挂科",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "发热门诊",
+              "呼吸内科"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "campus_clinic_and_insurance.md#3"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#3",
+          "fever_and_respiratory_care.md#4",
+          "campus_clinic_and_insurance.md#3"
+        ],
+        "elapsed_ms": 1426.7
+      },
+      {
+        "id": "HARD-20",
+        "case_type": "multi_chunk",
+        "subtype": "cross_doc",
+        "doc_group": "multi_3(cross_doc)",
+        "title": "极限跨 3 切片：西替利嗪嗜睡 + 颈项强直意识模糊红旗 + 校外非急诊转诊单",
+        "query": "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+        "queries_used": [
+          "吃了西替利嗪会不会犯困影响下午做实验？如果发烧伴随脖子发硬意识有点模糊是不是急症？最后如果非急诊去校外定点医院看病，医保要先办什么手续？",
+          "西替利嗪服用后是否会引起嗜睡等不良反应并影响下午进行实验工作",
+          "发烧同时出现颈部僵硬和意识模糊是否属于需要紧急就医的急症表现",
+          "非急诊情况下前往校外定点医院就诊前需要办理哪些医保手续"
+        ],
+        "target_count": 3,
+        "matched_targets": 3,
+        "target_results": [
+          {
+            "label": "西替利嗪嗜睡提示",
+            "source": "otc_medication_safety.md",
+            "keywords": [
+              "西替利嗪",
+              "嗜睡"
+            ],
+            "matched": true,
+            "rank": 1,
+            "chunk_id": "otc_medication_safety.md#5"
+          },
+          {
+            "label": "颈项强直意识模糊红旗",
+            "source": "fever_and_respiratory_care.md",
+            "keywords": [
+              "颈项强直",
+              "意识模糊"
+            ],
+            "matched": true,
+            "rank": 2,
+            "chunk_id": "fever_and_respiratory_care.md#5"
+          },
+          {
+            "label": "校外非急诊先开转诊单",
+            "source": "campus_clinic_and_insurance.md",
+            "keywords": [
+              "转诊单",
+              "校外定点医院"
+            ],
+            "matched": true,
+            "rank": 3,
+            "chunk_id": "campus_clinic_and_insurance.md#5"
+          }
+        ],
+        "first_relevant_rank": 1,
+        "hit_at_1": true,
+        "hit_at_k": true,
+        "recall_at_k": 1.0,
+        "full_hit_at_k": true,
+        "retrieved_chunk_ids": [
+          "otc_medication_safety.md#5",
+          "fever_and_respiratory_care.md#5",
+          "campus_clinic_and_insurance.md#5"
+        ],
+        "elapsed_ms": 1554.05
+      }
+    ]
+  }
+}

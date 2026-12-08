@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from echomind.execution.executor import build_agent_messages
-from echomind.memory.user_profile import (
+from campuscare.execution.executor import build_agent_messages
+from campuscare.memory.user_profile import (
     apply_profile_operations,
     has_explicit_profile_preference,
     has_profile_preference_signal,
@@ -49,7 +49,7 @@ class ProfileStartupTests(unittest.IsolatedAsyncioTestCase):
                     patch.object(main, "AgentOrchestrator", return_value=SimpleNamespace(process_request=process)),
                     patch.object(main, "read_message", side_effect=["/forget-profile", "/profile", "ordinary question", "/quit"]),
                     patch.object(main, "monotonic", return_value=100.0),
-                    patch("echomind.memory.user_profile.monotonic", return_value=100.0),
+                    patch("campuscare.memory.user_profile.monotonic", return_value=100.0),
                     redirect_stdout(io.StringIO()),
                 ):
                     await main.run_chat()
@@ -101,7 +101,7 @@ class ProfileStartupTests(unittest.IsolatedAsyncioTestCase):
                     patch.object(main, "AgentOrchestrator", return_value=SimpleNamespace(process_request=process)),
                     patch.object(main, "read_message", side_effect=read_message),
                     patch.object(main, "monotonic", side_effect=[100.0, 120.0, 180.0]),
-                    patch("echomind.memory.user_profile.monotonic", side_effect=lambda: clock[0]),
+                    patch("campuscare.memory.user_profile.monotonic", side_effect=lambda: clock[0]),
                     redirect_stdout(io.StringIO()),
                 ):
                     await main.run_chat()
@@ -254,7 +254,7 @@ class ProfileStartupTests(unittest.IsolatedAsyncioTestCase):
             patch.object(main, "AgentOrchestrator", return_value=SimpleNamespace(process_request=process)),
             patch.object(main, "read_message", side_effect=read_message),
             patch.object(main, "monotonic", side_effect=[100.0, 115.0]),
-            patch("echomind.memory.user_profile.monotonic", side_effect=lambda: clock[0]),
+            patch("campuscare.memory.user_profile.monotonic", side_effect=lambda: clock[0]),
             redirect_stdout(io.StringIO()),
         ):
             await main.run_chat()

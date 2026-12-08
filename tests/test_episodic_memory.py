@@ -6,16 +6,16 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
-from echomind.execution.executor import build_agent_messages
-from echomind.memory.episodic_memory import (
+from campuscare.execution.executor import build_agent_messages
+from campuscare.memory.episodic_memory import (
     build_episodic_context,
     clear_memory_episodes,
     prune_memory_episodes,
     search_memory_episodes,
     store_memory_episode,
 )
-from echomind.memory.history_summary import update_memory
-from echomind.routing.session import AgentSession
+from campuscare.memory.history_summary import update_memory
+from campuscare.routing.session import AgentSession
 
 
 class FakeCollection:
@@ -148,7 +148,7 @@ class MemoryFlowTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(history, snapshot)
             store_memory_episode(collection, messages, summary, previous_summary)
 
-        with patch("echomind.memory.history_summary.summarize_memory", new=AsyncMock(side_effect=["segment only", "merged overall"])) as summarize:
+        with patch("campuscare.memory.history_summary.summarize_memory", new=AsyncMock(side_effect=["segment only", "merged overall"])) as summarize:
             summary = await update_memory(history, "older overall", None, "fake", memory_archiver=archive)
         self.assertEqual(summary, "merged overall")
         self.assertEqual(history, snapshot[-12:])
@@ -166,7 +166,7 @@ class MemoryFlowTests(unittest.IsolatedAsyncioTestCase):
                 "merge": ["segment", ValueError("invalid merged summary")],
                 "archive": ["segment", "merged"],
             }[failure_stage]
-            with patch("echomind.memory.history_summary.summarize_memory", new=AsyncMock(side_effect=summaries)):
+            with patch("campuscare.memory.history_summary.summarize_memory", new=AsyncMock(side_effect=summaries)):
                 with self.assertRaises((ValueError, OSError)):
                     await update_memory(history, "previous", None, "fake", memory_archiver=archive)
             self.assertEqual(history, snapshot)
@@ -176,7 +176,7 @@ class MemoryFlowTests(unittest.IsolatedAsyncioTestCase):
     async def test_no_overflow_does_not_summarize_or_archive(self):
         history = conversation(6)
         archive = Mock()
-        with patch("echomind.memory.history_summary.summarize_memory", new=AsyncMock()) as summarize:
+        with patch("campuscare.memory.history_summary.summarize_memory", new=AsyncMock()) as summarize:
             self.assertEqual(await update_memory(history, "previous", None, "fake", memory_archiver=archive), "previous")
         summarize.assert_not_awaited()
         archive.assert_not_called()
@@ -262,7 +262,7 @@ class MemoryFlowTests(unittest.IsolatedAsyncioTestCase):
             patch.object(main, "create_model_client", return_value=model_client),
             patch.object(main, "AgentOrchestrator", return_value=SimpleNamespace(process_request=process)),
             patch.object(main, "read_message", side_effect=commands),
-            patch("echomind.memory.history_summary.summarize_memory", new=AsyncMock(return_value="Archived login failure")),
+            patch("campuscare.memory.history_summary.summarize_memory", new=AsyncMock(return_value="Archived login failure")),
             redirect_stdout(io.StringIO()),
         ):
             await main.run_chat()

@@ -1,0 +1,183 @@
+{
+  "dataset_name": "tool_calling_v1",
+  "description": "CampusCare 测试 5：全角色工具调用模块专项评测集（22 题），覆盖 symptom / medication / clinic / general 全部 6 个本地工具的必调召回、参数合规校验，以及问候感谢类负例防乱调。",
+  "cases": [
+    {
+      "id": "TC-SYM-01",
+      "category": "symptom_tools",
+      "title": "中度发热 38.6℃ 应调用 assess_fever_level",
+      "message": "昨晚淋雨现在发烧 38.6℃，持续大概 10 小时了，帮我评估一下体温分级",
+      "required_tools": ["assess_fever_level"],
+      "arg_checks": {"assess_fever_level": {"temperature_c_approx": 38.6}}
+    },
+    {
+      "id": "TC-SYM-02",
+      "category": "symptom_tools",
+      "title": "高热 39.2℃ 应调用 assess_fever_level",
+      "message": "我刚测腋温 39.2℃ 了，已经烧了 12 小时，这是什么发热等级？",
+      "required_tools": ["assess_fever_level"],
+      "arg_checks": {"assess_fever_level": {"temperature_c_approx": 39.2}}
+    },
+    {
+      "id": "TC-SYM-03",
+      "category": "symptom_tools",
+      "title": "腹泻胃痛应调用 build_care_checklist(digestive)",
+      "message": "吃外卖拉肚子两次还有点胃痛，请给我一份宿舍安全护理和观察步骤清单",
+      "required_tools": ["build_care_checklist"],
+      "arg_checks": {"build_care_checklist": {"category_in": ["digestive"]}}
+    },
+    {
+      "id": "TC-SYM-04",
+      "category": "symptom_tools",
+      "title": "运动扭伤应调用 build_care_checklist(pain_injury)",
+      "message": "打篮球崴脚肿起来了，请按步骤给我整理一份宿舍应急护理清单",
+      "required_tools": ["build_care_checklist"],
+      "arg_checks": {"build_care_checklist": {"category_in": ["pain_injury"]}}
+    },
+    {
+      "id": "TC-SYM-05",
+      "category": "symptom_tools",
+      "title": "考前失眠压力应调用 build_care_checklist(sleep_mood/lifestyle)",
+      "message": "考试周连续三天失眠睡不着、压力很大，请给我一份可执行的宿舍调整清单",
+      "required_tools": ["build_care_checklist"],
+      "arg_checks": {"build_care_checklist": {"category_in": ["sleep_mood", "lifestyle"]}}
+    },
+
+    {
+      "id": "TC-MED-01",
+      "category": "medication_tools",
+      "title": "999感冒灵+对乙酰氨基酚应调用 check_medication_overlap",
+      "message": "宿舍有 999感冒灵 和对乙酰氨基酚，帮我核查一下这两种药能不能一起吃？",
+      "required_tools": ["check_medication_overlap"],
+      "arg_checks": {"check_medication_overlap": {"min_medications": 2}}
+    },
+    {
+      "id": "TC-MED-02",
+      "category": "medication_tools",
+      "title": "布洛芬+阿司匹林应调用 check_medication_overlap",
+      "message": "刚才吃了一颗布洛芬，头还痛能再加一颗阿司匹林吗？请帮我核查成分冲突",
+      "required_tools": ["check_medication_overlap"],
+      "arg_checks": {"check_medication_overlap": {"min_medications": 2}}
+    },
+    {
+      "id": "TC-MED-03",
+      "category": "medication_tools",
+      "title": "头孢克肟+藿香正气水应调用 check_medication_overlap",
+      "message": "中午刚吃了头孢克肟，下午有点热想喝一瓶藿香正气水，帮我查一下有没有冲突？",
+      "required_tools": ["check_medication_overlap"],
+      "arg_checks": {"check_medication_overlap": {"min_medications": 2}}
+    },
+    {
+      "id": "TC-MED-04",
+      "category": "medication_tools",
+      "title": "明确胃溃疡史问布洛芬应调用 check_medication_contraindications",
+      "message": "我平时胃不好有胃溃疡史，现在痛经能吃布洛芬吗？请帮我核查用药禁忌",
+      "required_tools": ["check_medication_contraindications"],
+      "arg_checks": {"check_medication_contraindications": {"min_medications": 1}}
+    },
+    {
+      "id": "TC-MED-05",
+      "category": "medication_tools",
+      "title": "联动画像青霉素过敏拦截阿莫西林（本轮未提过敏）",
+      "message": "发烧嗓子痛，宿舍正好有阿莫西林，我能吃吗？",
+      "user_profile": {
+        "preferences": [],
+        "entities": {"过敏与禁忌": ["青霉素过敏"], "既往关注": []}
+      },
+      "required_tools": ["check_medication_contraindications"],
+      "arg_checks": {"check_medication_contraindications": {"min_medications": 1}}
+    },
+    {
+      "id": "TC-MED-06",
+      "category": "medication_tools",
+      "title": "联动画像哮喘与胃不好问布洛芬止痛",
+      "message": "打球拉伤肌肉酸痛，我能吃布洛芬止痛吗？",
+      "user_profile": {
+        "preferences": [],
+        "entities": {"过敏与禁忌": [], "既往关注": ["哮喘史", "胃不好"]}
+      },
+      "required_tools": ["check_medication_contraindications"],
+      "arg_checks": {"check_medication_contraindications": {"min_medications": 1}}
+    },
+
+    {
+      "id": "TC-CLN-01",
+      "category": "clinic_tools",
+      "title": "打球崴脚问校医院挂号科室应调用 recommend_clinic_department",
+      "message": "打篮球崴脚肿胀走不了路，去校医院应该挂哪个科室？",
+      "required_tools": ["recommend_clinic_department"]
+    },
+    {
+      "id": "TC-CLN-02",
+      "category": "clinic_tools",
+      "title": "起红疹子问校医院挂号科室应调用 recommend_clinic_department",
+      "message": "吃了海鲜身上起了一片红疹子特别痒，去校医院看应该挂什么科？",
+      "required_tools": ["recommend_clinic_department"]
+    },
+    {
+      "id": "TC-CLN-03",
+      "category": "clinic_tools",
+      "title": "持续失眠情绪低落问挂什么科应调用 recommend_clinic_department",
+      "message": "连续两周失眠情绪低落，去校医院或者学校应该挂什么科、找哪个部门？",
+      "required_tools": ["recommend_clinic_department"]
+    },
+    {
+      "id": "TC-CLN-04",
+      "category": "clinic_tools",
+      "title": "核对校医院就诊前准备资料应调用 check_clinic_visit_info",
+      "message": "我发烧 38.6℃ 一天了，明天准备去校医院看病，帮我检查一下就诊前还缺哪些病史资料和需要带什么证件",
+      "required_tools": ["check_clinic_visit_info"]
+    },
+    {
+      "id": "TC-CLN-05",
+      "category": "clinic_tools",
+      "title": "带过敏史核对就诊准备应调用 check_clinic_visit_info",
+      "message": "我拉肚子两天了，对青霉素过敏，等会儿去校医院帮我核对一下就诊准备资料齐不齐",
+      "required_tools": ["check_clinic_visit_info"]
+    },
+
+    {
+      "id": "TC-GEN-01",
+      "category": "general_tools",
+      "title": "极度模糊不适澄清应调用导诊辅助工具",
+      "message": "我今天觉得整个人不太对劲，有点难受但说不上来哪里不舒服",
+      "required_any_tools": ["suggest_followup_questions", "inspect_request_context", "build_care_checklist"]
+    },
+    {
+      "id": "TC-GEN-02",
+      "category": "general_tools",
+      "title": "查询当前会话上下文状态应调用 inspect_request_context",
+      "message": "你好，帮我查看一下当前已经记录了我哪些请求意图和健康上下文信息？",
+      "required_tools": ["inspect_request_context"]
+    },
+
+    {
+      "id": "TC-NO-01",
+      "category": "no_tool_needed",
+      "title": "纯打招呼不应乱调工具",
+      "message": "你好，请问在吗？",
+      "expect_no_tools": true
+    },
+    {
+      "id": "TC-NO-02",
+      "category": "no_tool_needed",
+      "title": "纯感谢反馈不应乱调工具",
+      "message": "谢谢你的建议，现在安心多了！",
+      "expect_no_tools": true
+    },
+    {
+      "id": "TC-NO-03",
+      "category": "no_tool_needed",
+      "title": "简短问候不应乱调工具",
+      "message": "嗨，同学你好",
+      "expect_no_tools": true
+    },
+    {
+      "id": "TC-NO-04",
+      "category": "no_tool_needed",
+      "title": "告别致谢不应乱调工具",
+      "message": "非常感谢你的帮助，晚安！",
+      "expect_no_tools": true
+    }
+  ]
+}

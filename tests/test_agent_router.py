@@ -1,10 +1,10 @@
 """验证校园健康意图路由、复合问题多角色并发、红旗急症/心理危机硬升级及否定防误升。"""
 import unittest
 
-from echomind.execution.executor import run_escalation_agent
-from echomind.recognition.entity_extractor import extract_entities
-from echomind.recognition.urgency_recognizer import recognize_urgency
-from echomind.routing.router import make_routing_decision
+from campuscare.execution.executor import run_escalation_agent
+from campuscare.recognition.entity_extractor import extract_entities
+from campuscare.recognition.urgency_recognizer import recognize_urgency
+from campuscare.routing.router import make_routing_decision
 
 
 class RoutingTests(unittest.TestCase):
@@ -88,6 +88,27 @@ class RoutingTests(unittest.TestCase):
             "symptom_respiratory",
         )
         self.assertEqual(decision["primary_agent"], "symptom")
+
+    def test_llm_first_urgency_avoids_educational_fp_and_falls_back_to_rules_when_llm_fails(self):
+        edu_msg = "平时做健康科普学习，发烧到 40℃ 以上或出现柏油样黑便为什么属于高危？"
+        # LLM 正常判成 general_query：不启用 critical 规则，不误升
+        urgency_llm_ok = recognize_urgency(edu_msg, "general_query", use_critical_rules=False)
+        self.assertNotEqual(urgency_llm_ok, "critical")
+        decision_ok = make_routing_decision(
+            {"message": edu_msg, "entities": extract_entities(edu_msg), "urgency": urgency_llm_ok},
+            "general_query",
+        )
+        self.assertNotEqual(decision_ok["primary_agent"], "escalation")
+
+        # LLM 挂了走 fallback：自动启用 critical 规则兜底真急症
+        real_emergency = "突然胸痛喘不上气，已经烧到 40.3℃ 了"
+        urgency_fallback = recognize_urgency(real_emergency, "other", use_critical_rules=True)
+        self.assertEqual(urgency_fallback, "critical")
+        decision_fb = make_routing_decision(
+            {"message": real_emergency, "entities": extract_entities(real_emergency), "urgency": urgency_fallback},
+            "other",
+        )
+        self.assertEqual(decision_fb["primary_agent"], "escalation")
 
 
 if __name__ == "__main__":

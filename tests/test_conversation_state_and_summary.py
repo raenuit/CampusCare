@@ -5,9 +5,9 @@ from unittest.mock import AsyncMock
 
 from anthropic.types import TextBlock
 
-from echomind.memory.conversation_state import merge_conversation_state
-from echomind.memory.history_summary import ensure_summary_key_entities, summarize_memory
-from echomind.recognition.entity_extractor import extract_entities
+from campuscare.memory.conversation_state import merge_conversation_state
+from campuscare.memory.history_summary import ensure_summary_key_entities, summarize_memory
+from campuscare.recognition.entity_extractor import extract_entities
 
 
 class ConversationStateAndSummaryTests(unittest.IsolatedAsyncioTestCase):

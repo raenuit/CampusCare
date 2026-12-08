@@ -1,8 +1,8 @@
 """验证意图关键词规则与紧急度分级的否定词过滤，防止误细化为急症或错误症状子类。"""
 import unittest
 
-from echomind.recognition.intent_recognizer import fuse_intents, recognize_by_pattern
-from echomind.recognition.urgency_recognizer import recognize_urgency
+from campuscare.recognition.intent_recognizer import fuse_intents, recognize_by_pattern
+from campuscare.recognition.urgency_recognizer import recognize_urgency
 
 
 class IntentNegationTests(unittest.TestCase):

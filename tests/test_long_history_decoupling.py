@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from echomind.routing.session import AgentSession
+from campuscare.routing.session import AgentSession
 import main
 
 

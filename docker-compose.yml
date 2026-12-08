@@ -1,7 +1,7 @@
 services:
-  echomind:
+  campuscare:
     build: .
-    image: echomind-cli:v1
+    image: campuscare-cli:v1
     env_file:
       - .env
     volumes:

@@ -1,6 +1,6 @@
 # CampusCare — 校园日常健康分诊与应急求助多角色 Agent 系统
 
-CampusCare 基于 EchoMind 五层多角色 Agent 核心架构改造，保留完整的**三路意图识别与编排路由、多角色并行协作与熔断回退、结构化本地工具与熔断器、混合检索 RAG（Markdown 标题优先切片 + BM25/RRF + 在线 `BAAI/bge-m3` 自动回退 + 引用后置真伪校验）、四层持久化记忆体系**及**自动化测评与离线消融框架**，聚焦高校同学日常生活中遇到身体不适、用药安全、校医院就诊、失眠与情绪压力时的求助场景。
+CampusCare 是面向高校学生的日常健康分诊、安全用药核对、校医院就医指引与心理危机应急求助的多角色 Agent 系统。底层采用五层模块化架构，内置**三路意图识别与编排路由、多角色并行协作与熔断回退、JSON Schema 工具调用循环与熔断器、混合检索 RAG（Markdown 标题切块 + BM25/RRF + `BAAI/bge-m3` + 多查询改写 + LLM 重排 + 引用后置真伪校验与正文清理）、四层持久化记忆体系**，以及**按模块拆分的 8 维度自动化评测框架**。
 
 > **安全边界声明**：本系统仅提供校园日常健康科普、症状信息梳理与就医参考，**不能替代专业医生诊断或开具处方**。如遇胸痛、呼吸困难、晕厥、抽搐、大出血、持续超高热等急危重症，请立即拨打 **120**；如遇自伤或轻生危机，请立即拨打 24 小时全国统一心理援助热线 **12356**。
 
@@ -25,49 +25,62 @@ CampusCare/
 ├── main.py                         # 交互式终端入口
 ├── api.py                          # FastAPI HTTP / SSE 服务入口（含 Web 工作台）
 ├── web/                            # 前端聊天界面（含医疗免责声明条与急症高亮样式）
-├── echomind/                       # 核心五层架构包（保留底层引擎，业务层全面适配健康场景）
+├── campuscare/                     # 核心五层架构包
 │   ├── recognition/                # 体温/时长/症状/药物/日期抽取 + 否定感知紧急度 + 三路意图融合
-│   ├── routing/                    # 多角色评分、主辅协作路由与急症硬升级
-│   ├── execution/                  # 工具调用循环、引用校验、安全护栏 Prompt、多角色合成与熔断
-│   ├── knowledge/                  # 标题优先切片 + ChromaDB + BM25/RRF 混合检索
+│   ├── routing/                    # 多角色评分、主辅并发协作路由与急症硬升级
+│   ├── execution/                  # 工具调用循环、引用真伪校验与清理、安全护栏 Prompt、多角色合成与熔断
+│   ├── knowledge/                  # 标题优先切片 + ChromaDB + BM25/RRF + 多查询改写 + LLM 重排
 │   ├── memory/                     # 跨轮症状状态 + 关键实体保底摘要 + 跨会话情景归档 + 原话核验过敏画像
 │   ├── cache/ & auth/              # Redis 缓存/限流/锁 & 登录认证
 │   └── service.py                  # 应用服务层与并发控制
 ├── knowledge/                      # 5 篇校园健康与就医知识库 Markdown 文档
-├── skills/                         # 3 份可热重载的角色业务规范 SKILL.md
-├── evals/                          # 意图/RAG/多轮对话评测与离线消融脚本
+├── skills/                         # 4 份可热重载的角色业务规范 SKILL.md
+├── evals/                          # 模块化 8 维度自动化评测体系（datasets / runners / results 三分离）
 ├── scripts/                        # 专业角色熔断冷却与探测恢复演示脚本
-└── tests/                          # 单元测试套件
+└── tests/                          # 68 项核心单元测试套件
 ```
 
 ---
 
 ## 快速开始
 
-1. 确认 `.env` 中已填写模型配置（可参考 `.env.example`；配置 `SILICONFLOW_API_KEY` 自动启用在线 `BAAI/bge-m3` 语义向量）。
-2. 启动 Web 服务（FastAPI + 前端工作台）：
-   ```powershell
-   & "E:\Agent\EchoMind所有代码+详细文档+简历\mine\.venv\Scripts\python.exe" -m uvicorn api:app --reload
+1. 准备 Python 3.11+ 环境并安装依赖：
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. 复制 `.env.example` 为 `.env` 并填写模型配置（配置 `SILICONFLOW_API_KEY` 自动启用在线 `BAAI/bge-m3` 语义向量，未配置时自动降级本地向量 + BM25）。
+3. 启动 Web 服务（FastAPI + 前端工作台）：
+   ```bash
+   python -m uvicorn api:app --reload
    ```
    浏览器访问 `http://127.0.0.1:8000`。
-3. 或启动交互式终端：
-   ```powershell
-   & "E:\Agent\EchoMind所有代码+详细文档+简历\mine\.venv\Scripts\python.exe" main.py
+4. 或启动交互式终端：
+   ```bash
+   python main.py
    ```
    常用指令：`/new`、`/profile`、`/forget-profile`、`/forget-history`、`/skills`、`/reload-skills`、`/reload-knowledge`、`/stats`、`/quit`。
 
 ---
 
-## 运行核心单元测试
+## 运行单元测试与模块化评测
 
-```powershell
-# 1. 运行全量核心单元测试
-& "E:\Agent\EchoMind所有代码+详细文档+简历\mine\.venv\Scripts\python.exe" -B -m unittest discover -s tests -v
+```bash
+# 1. 运行全量核心单元测试（68 项）
+python -B -m unittest discover -s tests -v
 
 # 2. 角色故障冷却与探测恢复演示（0 费用）
-& "E:\Agent\EchoMind所有代码+详细文档+简历\mine\.venv\Scripts\python.exe" scripts\demo_agent_recovery.py
-```
+python scripts/demo_agent_recovery.py
 
-> 评测体系（`evals/`）已清空，待按校园健康专项评测方案重新构建。
+# 3. 运行 8 个独立模块的在线评测脚本（产出报告至 evals/results/）
+python -m evals.runners.eval_intent            # 测试 1：三路意图识别
+python -m evals.runners.eval_escalation        # 测试 2：红旗急症与心理危机召回
+python -m evals.runners.eval_false_escalation  # 测试 3：常规与否定句误升档防护
+python -m evals.runners.eval_routing           # 测试 4：单/多 Agent 路由调度
+python -m evals.runners.eval_tools             # 测试 5：工具调用准确率与 Schema 校验
+python -m evals.runners.eval_rag               # 测试 6：高难度 RAG 关键片段召回与跨切片 Recall@3
+python -m evals.runners.eval_rag_ablation      # 测试 6 消融：多查询改写 vs LLM 重排对比
+python -m evals.runners.eval_compliance        # 测试 7：医疗合规红线（代码硬检查 + 清单式 LLM 裁判）
+python -m evals.runners.eval_memory            # 测试 8：多轮记忆继承/重置/摘要压缩与用户画像防污染
+```
 
 > **提示**：[knowledge/campus_clinic_and_insurance.md](knowledge/campus_clinic_and_insurance.md) 与 [knowledge/sleep_and_mental_support.md](knowledge/sleep_and_mental_support.md) 中标有 `【本校可替换】` 的门诊时间、地点与校内值班电话，可直接替换为所在高校的真实信息并调用 `/reload-knowledge` 热更新。

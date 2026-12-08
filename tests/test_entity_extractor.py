@@ -2,9 +2,9 @@
 import json
 import unittest
 
-from echomind.execution.executor import build_agent_messages
-from echomind.execution.tools import check_clinic_visit_info
-from echomind.recognition.entity_extractor import (
+from campuscare.execution.executor import build_agent_messages
+from campuscare.execution.tools import check_clinic_visit_info
+from campuscare.recognition.entity_extractor import (
     extract_entities,
     extract_medications,
     extract_symptoms,
@@ -19,6 +19,7 @@ class EntityExtractorTests(unittest.TestCase):
         self.assertEqual(extract_temperatures("昨晚发烧38.6℃，今早降到37.8度"), ["38.6℃", "37.8度"])
         self.assertEqual(extract_temperatures("测了腋温 39.2°C"), ["39.2°C"])
         self.assertEqual(extract_temperatures("室内空调开了 26 度，直角 90 度"), [])
+        self.assertEqual(extract_temperatures("刚测体温 37.8℃，没到 40℃ 吧"), ["37.8℃"])
         self.assertEqual(parse_temperature("38.6℃"), {"raw": "38.6℃", "value_c": 38.6, "level": "中度发热"})
         self.assertEqual(parse_temperature("40.2度"), {"raw": "40.2度", "value_c": 40.2, "level": "超高热"})
         self.assertIsNone(parse_temperature("25度"))

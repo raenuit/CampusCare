@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from echomind.knowledge import vector_store
-from echomind.knowledge.rag_pipeline import load_knowledge_documents, split_knowledge_documents
+from campuscare.knowledge import vector_store
+from campuscare.knowledge.rag_pipeline import load_knowledge_documents, split_knowledge_documents
 
 
 class RagCoreTests(unittest.TestCase):

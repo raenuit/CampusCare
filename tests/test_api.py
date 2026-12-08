@@ -1,4 +1,4 @@
-"""验证 FastAPI 接口层、EchoMindService 生命周期与按会话维度的并发锁隔离。"""
+"""验证 FastAPI 接口层、CampusCareService 生命周期与按会话维度的并发锁隔离。"""
 import asyncio
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ from anthropic.types import TextBlock
 from fastapi.testclient import TestClient
 
 from api import create_app
-from echomind.service import EchoMindService
+from campuscare.service import CampusCareService
 
 
 def _make_mock_client(answer: str = "38.6℃ 属于中度发热，建议多喝温水休息并留意就医红线。"):
@@ -31,7 +31,7 @@ class FastAPITests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             client = _make_mock_client()
-            service = EchoMindService(
+            service = CampusCareService(
                 project_root=root,
                 client=client,
                 model="test-model",
@@ -43,7 +43,7 @@ class FastAPITests(unittest.TestCase):
 
             with (
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "symptom_respiratory",
@@ -109,7 +109,7 @@ class FastAPITests(unittest.TestCase):
 
     def test_validation_rejects_invalid_user_and_blank_message(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            service = EchoMindService(
+            service = CampusCareService(
                 project_root=Path(tmpdir),
                 client=_make_mock_client(),
                 model="test-model",
@@ -134,7 +134,7 @@ class FastAPITests(unittest.TestCase):
 
     def test_chat_stream_returns_sse_status_delta_and_done(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            service = EchoMindService(
+            service = CampusCareService(
                 project_root=Path(tmpdir),
                 client=_make_mock_client("38.6℃ 属于中度发热，请多喝温水休息。"),
                 model="test-model",
@@ -146,7 +146,7 @@ class FastAPITests(unittest.TestCase):
 
             with (
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "symptom_respiratory",
@@ -194,7 +194,7 @@ class SessionConcurrencyLockTests(unittest.IsolatedAsyncioTestCase):
     async def test_same_session_is_serialized_and_different_sessions_run_concurrently(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
-            service = EchoMindService(
+            service = CampusCareService(
                 project_root=root,
                 client=_make_mock_client(),
                 model="test-model",

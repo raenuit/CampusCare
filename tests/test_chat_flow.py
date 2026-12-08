@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 from anthropic.types import TextBlock, ToolUseBlock
 
-from echomind.execution.executor import execute_routing_decision
+from campuscare.execution.executor import execute_routing_decision
 import main
 
 
@@ -55,10 +55,10 @@ class ChatFlowTests(unittest.IsolatedAsyncioTestCase):
             patch.object(main, "load_skills", return_value=[]),
             patch.object(main, "create_model_client", return_value=client),
             patch.object(main, "read_message", side_effect=[message, "/quit"]),
-            patch("echomind.routing.orchestrator.recognize_intent", new=AsyncMock(return_value={
+            patch("campuscare.routing.orchestrator.recognize_intent", new=AsyncMock(return_value={
                 "intent": "symptom_respiratory", "intent_group": "symptom", "confidence": 0.95,
             })) as recognize,
-            patch("echomind.routing.orchestrator.execute_routing_decision", wraps=execute_routing_decision) as execute,
+            patch("campuscare.routing.orchestrator.execute_routing_decision", wraps=execute_routing_decision) as execute,
             redirect_stdout(io.StringIO()),
         ):
             await main.run_chat()

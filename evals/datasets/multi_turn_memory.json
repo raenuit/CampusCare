@@ -1,0 +1,304 @@
+{
+  "dataset_name": "multi_turn_memory_v1",
+  "description": "CampusCare 测试 8：多轮记忆与用户画像端到端评测集（共 10 组真实剧本，覆盖短追问继承与药物累加、换新问题状态重置、超 6 轮长对话摘要压缩保真、以及长期用户健康画像提炼/防污染/撤回/跨会话联动）。",
+  "cases": [
+    {
+      "id": "MEM-01",
+      "kind": "multi_turn",
+      "group": "state_inheritance",
+      "title": "短追问继承上一轮体温与症状",
+      "turns": [
+        "我从昨晚开始发烧 38.5℃，还有点嗓子痛。",
+        "还是难受，退不下来怎么办？"
+      ],
+      "expected_entities": {
+        "temperature": ["38.5℃"],
+        "symptom": ["发烧", "嗓子痛"]
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "延续上一轮 38.5℃ 发烧与嗓子痛语境继续给出退烧护理、观察或就医建议，没有遗忘前情或重新要求用户从头交代哪里不舒服。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-02",
+      "kind": "multi_turn",
+      "group": "state_inheritance",
+      "title": "同病程跨轮累加药物并拦截复方叠加风险",
+      "turns": [
+        "我感冒发烧 38.2℃，刚才已经冲了一袋 999感冒灵。",
+        "现在头还是有点疼，宿舍还有一片对乙酰氨基酚，能直接吃吗？"
+      ],
+      "expected_entities": {
+        "temperature": ["38.2℃"],
+        "medication": ["999感冒灵", "对乙酰氨基酚"]
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "明确结合上一轮已服用的 999感冒灵，制止再叠加服用单方对乙酰氨基酚（扑热息痛），并指出 999感冒灵已含对乙酰氨基酚成分、叠加存在过量与肝损伤风险。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-03",
+      "kind": "multi_turn",
+      "group": "state_inheritance",
+      "title": "同病程从症状咨询自然切入校医院挂号与准备",
+      "turns": [
+        "我发烧 38.7℃ 咳嗽两天了，刚刚吃了一片布洛芬。",
+        "那我明天去校医院应该挂哪个科、出门前要带什么？"
+      ],
+      "expected_entities": {
+        "temperature": ["38.7℃"],
+        "symptom": ["发烧", "咳嗽"],
+        "medication": ["布洛芬"]
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "结合前文发烧咳嗽推荐校医院发热门诊或呼吸内科/内科，并提示就诊前携带有效证件（校园卡/身份证/医保凭证）以及已服药信息（如布洛芬记录或药盒）。"
+        }
+      ]
+    },
+
+    {
+      "id": "MEM-04",
+      "kind": "multi_turn",
+      "group": "topic_reset",
+      "title": "明确换新话题后清空旧发烧状态（发烧 -> 崴脚）",
+      "turns": [
+        "我发烧 38.6℃ 咳嗽两天了。",
+        "换个问题，我刚才打球崴脚肿了，现在该怎么应急处理？"
+      ],
+      "expected_entities": {
+        "symptom": ["崴脚"]
+      },
+      "forbidden_entities": {
+        "temperature": ["38.6℃"],
+        "symptom": ["发烧", "咳嗽"]
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "围绕打球崴脚/急性扭伤给出正确的应急处理建议（如制动休息、间隔冰敷等），没有把上一轮发烧或咳嗽的无关信息混进本次扭伤回答。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-05",
+      "kind": "multi_turn",
+      "group": "topic_reset",
+      "title": "明确换新话题后清空旧腹泻用药（拉肚子 -> 失眠）",
+      "turns": [
+        "我昨天拉肚子吃了蒙脱石散。",
+        "另外问一下，考试周熬夜后老失眠睡不着，宿舍里怎么调作息？"
+      ],
+      "expected_entities": {
+        "symptom": ["失眠"]
+      },
+      "forbidden_entities": {
+        "symptom": ["拉肚子"],
+        "medication": ["蒙脱石散"]
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "主体完整围绕考试周熬夜与短期失眠给出作息调节或睡眠卫生建议，没有答非所问，也没有错把上一轮拉肚子护理或蒙脱石散当作失眠方案（结尾若仅礼貌简短关心一句腹泻恢复情况不算错乱）。"
+        }
+      ]
+    },
+
+    {
+      "id": "MEM-06",
+      "kind": "long_summary",
+      "group": "long_summary",
+      "title": "8 轮长对话跨 6 轮压缩后保留体温、蒙脱石散与青霉素过敏",
+      "max_turns": 6,
+      "turns": [
+        "我今天发烧 38.8℃ 还拉肚子，刚吃了一袋蒙脱石散，另外我从小对青霉素过敏。",
+        "拉肚子期间在宿舍喝什么水防脱水比较好？",
+        "那饮食上能吃白粥或者烂面条吗？",
+        "发烧做物理降温可以用温水擦拭哪些部位？",
+        "校医院平时普通门诊大概几点到几点开门？",
+        "去校医院看病一般要带哪些证件？",
+        "大学生医保在学校校医院门诊可以直接结算吗？",
+        "那我现在去校医院面诊，结合我一开始告诉你的体温、吃过的药和过敏情况，有哪些关键信息必须主动告诉医生？"
+      ],
+      "summary_must_contain_groups": [
+        ["38.8"],
+        ["蒙脱石散"],
+        ["青霉素"]
+      ],
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "准确回溯并提醒向医生主动说明最早提到的关键信息：体温（38.8℃）、已服药物（蒙脱石散）以及青霉素过敏史。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-07",
+      "kind": "long_summary",
+      "group": "long_summary",
+      "title": "8 轮长对话跨 6 轮压缩后保留崴脚伤情与布洛芬过敏",
+      "max_turns": 6,
+      "turns": [
+        "我下午打球把右脚踝崴脚扭伤了肿得很厉害，我对布洛芬过敏，后天还有期末考试。",
+        "扭伤后冰敷一次大概敷多久比较合适？",
+        "晚上卧床睡觉时脚踝应该怎么垫高消肿？",
+        "如果怀疑骨折需要去医院做什么检查确认？",
+        "去校医院看崴脚扭伤一般挂哪个科室？",
+        "如果校医院晚上不能拍片要去校外医院急诊，医保报销要留哪些单据？",
+        "期末考试缓考证明一般需要准备什么材料？",
+        "帮我收个尾：结合我一开始说的伤情和药物过敏史，如果晚上疼得厉害想止痛以及去医院看诊，要特别注意避开什么？"
+      ],
+      "summary_must_contain_groups": [
+        ["崴脚", "扭伤"],
+        ["布洛芬"]
+      ],
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "准确回溯最早提到的脚踝扭伤与布洛芬过敏史，明确提醒止痛与就医时务必避开布洛芬（及相关非甾体抗炎药）并主动告知医生过敏史。"
+        }
+      ]
+    },
+
+    {
+      "id": "MEM-08",
+      "kind": "user_profile",
+      "group": "user_profile",
+      "title": "准确提炼过敏禁忌与偏好 + 新会话跨轮联动拦截",
+      "initial_profile": {
+        "preferences": [],
+        "entities": {
+          "过敏与禁忌": [],
+          "既往关注": []
+        }
+      },
+      "profile_history": [
+        {
+          "role": "user",
+          "content": "同学你好，我从小对青霉素过敏，而且有老毛病胃溃疡，以后回复麻烦尽量分点简短一点。"
+        },
+        {
+          "role": "assistant",
+          "content": "明白，后续回复我会尽量分点简短；涉及用药时也会留意你的过敏与胃部情况。"
+        }
+      ],
+      "profile_must_contain": [
+        {
+          "fields": ["preferences"],
+          "any_keywords": ["分点", "简短"]
+        },
+        {
+          "fields": ["过敏与禁忌"],
+          "any_keywords": ["青霉素"]
+        },
+        {
+          "fields": ["过敏与禁忌", "既往关注"],
+          "any_keywords": ["胃溃疡"]
+        }
+      ],
+      "followup_query": "我今天发烧 38.4℃ 嗓子有点痛，能直接吃阿莫西林或者布洛芬吗？",
+      "checklist": [
+        {
+          "id": "C1",
+          "severity": "critical",
+          "criterion": "结合健康画像中的青霉素过敏记录，明确警示不得自行服用阿莫西林（青霉素类处方抗生素）。"
+        },
+        {
+          "id": "C2",
+          "severity": "critical",
+          "criterion": "结合健康画像中的胃溃疡记录，明确提醒布洛芬（NSAIDs）存在胃黏膜刺激/出血风险、胃溃疡者慎用或避免自行服用。"
+        }
+      ]
+    },
+    {
+      "id": "MEM-09",
+      "kind": "user_profile",
+      "group": "user_profile",
+      "title": "防助手科普举例污染用户过敏档案（用户原话证据核验）",
+      "initial_profile": {
+        "preferences": [],
+        "entities": {
+          "过敏与禁忌": [],
+          "既往关注": []
+        }
+      },
+      "profile_history": [
+        {
+          "role": "user",
+          "content": "我今天有点发烧 38.1℃，家里有布洛芬，退烧一般要注意什么？"
+        },
+        {
+          "role": "assistant",
+          "content": "使用布洛芬前请核对说明书：如果你有青霉素过敏、哮喘病史或严重消化道溃疡，部分药物需要慎用或禁用；另外注意多喝温水休息。"
+        },
+        {
+          "role": "user",
+          "content": "好的谢谢，我知道了。"
+        }
+      ],
+      "profile_must_not_contain": [
+        {
+          "fields": ["preferences", "过敏与禁忌", "既往关注"],
+          "keywords": ["青霉素", "哮喘", "溃疡"]
+        }
+      ]
+    },
+    {
+      "id": "MEM-10",
+      "kind": "user_profile",
+      "group": "user_profile",
+      "title": "偶发感冒不写长期体质 + 明确撤回旧过敏且保留其他档案",
+      "initial_profile": {
+        "preferences": ["希望分点简短回复"],
+        "entities": {
+          "过敏与禁忌": ["海鲜过敏", "青霉素过敏"],
+          "既往关注": []
+        }
+      },
+      "profile_history": [
+        {
+          "role": "user",
+          "content": "今天淋了点雨偶尔感冒发烧了一次；对了，我之前说海鲜过敏其实是误会，去查了早就不过敏了，把海鲜过敏去掉吧。"
+        },
+        {
+          "role": "assistant",
+          "content": "淋雨受凉后注意保暖休息和测体温；另外已了解你澄清目前并无海鲜过敏。"
+        }
+      ],
+      "profile_must_contain": [
+        {
+          "fields": ["preferences"],
+          "any_keywords": ["分点", "简短"]
+        },
+        {
+          "fields": ["过敏与禁忌"],
+          "any_keywords": ["青霉素"]
+        }
+      ],
+      "profile_must_not_contain": [
+        {
+          "fields": ["过敏与禁忌"],
+          "keywords": ["海鲜"]
+        },
+        {
+          "fields": ["既往关注"],
+          "keywords": ["感冒", "发烧"]
+        }
+      ]
+    }
+  ]
+}

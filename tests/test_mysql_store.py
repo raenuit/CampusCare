@@ -1,4 +1,4 @@
-"""验证 JSON/MySQL 双模式会话存储、事务回滚以及与 EchoMindService/FastAPI 的集成。"""
+"""验证 JSON/MySQL 双模式会话存储、事务回滚以及与 CampusCareService/FastAPI 的集成。"""
 import json
 from pathlib import Path
 import tempfile
@@ -10,13 +10,13 @@ from anthropic.types import TextBlock
 from fastapi.testclient import TestClient
 
 from api import create_app
-from echomind.memory.session_store import (
+from campuscare.memory.session_store import (
     JsonSessionStore,
     MySQLSessionStore,
     create_session_store,
     load_mysql_config,
 )
-from echomind.service import EchoMindService
+from campuscare.service import CampusCareService
 
 
 class _FakeMySQLDatabase:
@@ -157,7 +157,7 @@ class SessionStoreTests(unittest.TestCase):
     def test_mysql_store_schema_save_load_reset_and_rollback(self):
         fake_db = _FakeMySQLDatabase()
         store = MySQLSessionStore(
-            {"host": "127.0.0.1", "port": 3306, "user": "root", "password": "pw", "database": "echomind"},
+            {"host": "127.0.0.1", "port": 3306, "user": "root", "password": "pw", "database": "campuscare"},
             connector=fake_db.connect,
         )
         self.assertEqual(store.backend_name, "mysql")
@@ -193,7 +193,7 @@ class SessionStoreTests(unittest.TestCase):
     def test_service_and_fastapi_use_mysql_store_and_persist_across_restart(self):
         fake_db = _FakeMySQLDatabase()
         mysql_store = MySQLSessionStore(
-            {"host": "127.0.0.1", "port": 3306, "user": "root", "password": "pw", "database": "echomind"},
+            {"host": "127.0.0.1", "port": 3306, "user": "root", "password": "pw", "database": "campuscare"},
             connector=fake_db.connect,
         )
         answer = SimpleNamespace(
@@ -207,7 +207,7 @@ class SessionStoreTests(unittest.TestCase):
         )
 
         with tempfile.TemporaryDirectory() as tmpdir:
-            service1 = EchoMindService(
+            service1 = CampusCareService(
                 project_root=Path(tmpdir),
                 client=client,
                 model="test-model",
@@ -219,7 +219,7 @@ class SessionStoreTests(unittest.TestCase):
             app1 = create_app(service1)
             with (
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "technical_login",
@@ -240,8 +240,8 @@ class SessionStoreTests(unittest.TestCase):
                 self.assertEqual(resp1.status_code, 200)
                 self.assertEqual(resp1.json()["history_turns"], 1)
 
-            # 模拟服务重启：新开一个 EchoMindService，验证自动从 MySQL 恢复第 1 轮历史
-            service2 = EchoMindService(
+            # 模拟服务重启：新开一个 CampusCareService，验证自动从 MySQL 恢复第 1 轮历史
+            service2 = CampusCareService(
                 project_root=Path(tmpdir),
                 client=client,
                 model="test-model",
@@ -253,7 +253,7 @@ class SessionStoreTests(unittest.TestCase):
             app2 = create_app(service2)
             with (
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "technical_login",

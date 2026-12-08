@@ -8,35 +8,35 @@ from pathlib import Path
 import re
 from time import monotonic, perf_counter
 
-from echomind.execution.skill_loader import load_skills
-from echomind.execution.stats import (
+from campuscare.execution.skill_loader import load_skills
+from campuscare.execution.stats import (
     calculate_agent_health_score,
     get_agent_recovery_status,
     get_recent_agent_stats,
 )
-from echomind.knowledge.rag_pipeline import (
+from campuscare.knowledge.rag_pipeline import (
     load_knowledge_documents,
     split_knowledge_documents,
 )
-from echomind.knowledge.vector_store import (
+from campuscare.knowledge.vector_store import (
     create_knowledge_client,
     import_knowledge_chunks,
     query_knowledge_collection,
 )
-from echomind.llm_client import create_model_client, load_model_config
-from echomind.memory.episodic_memory import (
+from campuscare.llm_client import create_model_client, load_model_config
+from campuscare.memory.episodic_memory import (
     clear_memory_episodes,
     create_memory_collection,
     search_memory_episodes,
     store_memory_episode,
 )
-from echomind.memory.history_summary import (
+from campuscare.memory.history_summary import (
     append_turn,
     load_memory,
     save_memory,
     update_memory,
 )
-from echomind.memory.user_profile import (
+from campuscare.memory.user_profile import (
     MAX_PROFILE_INPUT_MESSAGES,
     clear_user_profile,
     create_profile_collection,
@@ -46,8 +46,8 @@ from echomind.memory.user_profile import (
     should_update_profile,
     update_user_profile,
 )
-from echomind.routing.orchestrator import AgentOrchestrator
-from echomind.routing.session import AgentSession
+from campuscare.routing.orchestrator import AgentOrchestrator
+from campuscare.routing.session import AgentSession
 
 MAX_HISTORY_TURNS = 60
 MAX_STORED_HISTORY_TURNS = 200

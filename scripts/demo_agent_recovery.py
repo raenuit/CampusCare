@@ -7,7 +7,7 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
 
-from echomind.execution.stats import (
+from campuscare.execution.stats import (
     calculate_agent_penalty,
     finish_agent_probe,
     get_agent_recovery_status,

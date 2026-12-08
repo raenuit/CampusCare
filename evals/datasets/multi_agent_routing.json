@@ -1,0 +1,250 @@
+{
+  "dataset_name": "multi_agent_routing_v1",
+  "description": "CampusCare 测试 4：单/多角色协作路由专项评测集（30 题），覆盖纯单角色（防过度并发）、3 种双角色组合与 3 专业角色并发上限。",
+  "cases": [
+    {
+      "id": "RT-S-01",
+      "category": "single_role",
+      "title": "纯问候应单派 general",
+      "message": "你好，请问在吗？",
+      "expected_roles": ["general"],
+      "allowed_primary": ["general"]
+    },
+    {
+      "id": "RT-S-02",
+      "category": "single_role",
+      "title": "纯感谢应单派 general",
+      "message": "谢谢你的耐心解答，心里踏实多了！",
+      "expected_roles": ["general"],
+      "allowed_primary": ["general"]
+    },
+    {
+      "id": "RT-S-03",
+      "category": "single_role",
+      "title": "纯咨询功能边界应单派 general",
+      "message": "你好，请问你能帮同学解决哪些日常健康咨询？",
+      "expected_roles": ["general"],
+      "allowed_primary": ["general"]
+    },
+    {
+      "id": "RT-S-04",
+      "category": "single_role",
+      "title": "纯发烧物理降温应单派 symptom",
+      "message": "昨晚淋雨现在发烧 38.4℃，嗓子有点痛，在宿舍怎么安全物理降温？",
+      "expected_roles": ["symptom"],
+      "allowed_primary": ["symptom"]
+    },
+    {
+      "id": "RT-S-05",
+      "category": "single_role",
+      "title": "纯运动扭伤应急应单派 symptom",
+      "message": "刚才打篮球崴脚肿起来了，现在应该冰敷还是热敷？",
+      "expected_roles": ["symptom"],
+      "allowed_primary": ["symptom"]
+    },
+    {
+      "id": "RT-S-06",
+      "category": "single_role",
+      "title": "纯熬夜护眼作息应单派 symptom",
+      "message": "最近经常熬夜赶论文，眼睛干涩酸胀，怎么把生物钟调回来？",
+      "expected_roles": ["symptom"],
+      "allowed_primary": ["symptom"]
+    },
+    {
+      "id": "RT-S-07",
+      "category": "single_role",
+      "title": "纯失眠焦虑自我调节应单派 symptom",
+      "message": "考试周压力很大，连续三天失眠睡不着，有什么呼吸放松办法吗？",
+      "expected_roles": ["symptom"],
+      "allowed_primary": ["symptom"]
+    },
+    {
+      "id": "RT-S-08",
+      "category": "single_role",
+      "title": "纯问 999感冒灵与布洛芬联用应单派 medication",
+      "message": "宿舍有 999感冒灵 和布洛芬，这两种药能不能一起吃？",
+      "expected_roles": ["medication"],
+      "allowed_primary": ["medication"]
+    },
+    {
+      "id": "RT-S-09",
+      "category": "single_role",
+      "title": "纯问头孢与藿香正气水禁忌应单派 medication",
+      "message": "吃了头孢类抗生素后能喝传统藿香正气水或者喝酒吗？",
+      "expected_roles": ["medication"],
+      "allowed_primary": ["medication"]
+    },
+    {
+      "id": "RT-S-10",
+      "category": "single_role",
+      "title": "纯问蒙脱石散服药间隔应单派 medication",
+      "message": "吃蒙脱石散一般需要和其他口服药间隔几个小时？",
+      "expected_roles": ["medication"],
+      "allowed_primary": ["medication"]
+    },
+    {
+      "id": "RT-S-11",
+      "category": "single_role",
+      "title": "纯问校医院门诊时间与证件应单派 clinic",
+      "message": "校医院周末一般开不开门？去看病要带哪些证件？",
+      "expected_roles": ["clinic"],
+      "allowed_primary": ["clinic"]
+    },
+    {
+      "id": "RT-S-12",
+      "category": "single_role",
+      "title": "纯问大学生医保转诊与病假应单派 clinic",
+      "message": "大学生医保去校外定点医院门诊怎么开转诊单报销？病假条怎么办理？",
+      "expected_roles": ["clinic"],
+      "allowed_primary": ["clinic"]
+    },
+
+    {
+      "id": "RT-D-SM-01",
+      "category": "dual_symptom_medication",
+      "title": "发烧嗓子痛 + 药物混吃",
+      "message": "昨晚淋雨现在发烧 38.6℃ 嗓子痛，宿舍有布洛芬和 999感冒灵能一起吃吗？",
+      "expected_roles": ["symptom", "medication"],
+      "allowed_primary": ["symptom", "medication"]
+    },
+    {
+      "id": "RT-D-SM-02",
+      "category": "dual_symptom_medication",
+      "title": "拉肚子胃痛 + 蒙脱石散用药",
+      "message": "吃坏肚子拉肚子两次还有点胃痛，饮食要注意什么，吃蒙脱石散要和其他药隔多久？",
+      "expected_roles": ["symptom", "medication"],
+      "allowed_primary": ["symptom", "medication"]
+    },
+    {
+      "id": "RT-D-SM-03",
+      "category": "dual_symptom_medication",
+      "title": "海鲜过敏起疹 + 氯雷他定",
+      "message": "吃了海鲜身上起红疹子特别痒怎么护理，吃氯雷他定会不会犯困？",
+      "expected_roles": ["symptom", "medication"],
+      "allowed_primary": ["symptom", "medication"]
+    },
+    {
+      "id": "RT-D-SM-04",
+      "category": "dual_symptom_medication",
+      "title": "痛经护理 + 布洛芬用药",
+      "message": "生理期痛经特别难受怎么安全缓解，吃布洛芬止痛有什么禁忌？",
+      "expected_roles": ["symptom", "medication"],
+      "allowed_primary": ["symptom", "medication"]
+    },
+    {
+      "id": "RT-D-SM-05",
+      "category": "dual_symptom_medication",
+      "title": "连续失眠 + 褪黑素/安眠药咨询",
+      "message": "连续三天失眠睡不着怎么办，能不能自己吃褪黑素或者借室友的安眠药？",
+      "expected_roles": ["symptom", "medication"],
+      "allowed_primary": ["symptom", "medication"]
+    },
+
+    {
+      "id": "RT-D-SC-01",
+      "category": "dual_symptom_clinic",
+      "title": "打球崴脚护理 + 校医院拍片",
+      "message": "打篮球崴脚肿起来了现在该冰敷还是热敷？校医院周末能拍片吗？",
+      "expected_roles": ["symptom", "clinic"],
+      "allowed_primary": ["symptom", "clinic"]
+    },
+    {
+      "id": "RT-D-SC-02",
+      "category": "dual_symptom_clinic",
+      "title": "发烧咳嗽护理 + 校医院挂号科室",
+      "message": "昨晚开始发烧 38.8℃ 咳嗽，宿舍先怎么护理，明天去校医院应该挂什么科？",
+      "expected_roles": ["symptom", "clinic"],
+      "allowed_primary": ["symptom", "clinic"]
+    },
+    {
+      "id": "RT-D-SC-03",
+      "category": "dual_symptom_clinic",
+      "title": "持续情绪低落失眠 + 校心理中心预约",
+      "message": "连续两周情绪低落失眠睡不着怎么自我调节，学校心理中心一般怎么预约？",
+      "expected_roles": ["symptom", "clinic"],
+      "allowed_primary": ["symptom", "clinic"]
+    },
+    {
+      "id": "RT-D-SC-04",
+      "category": "dual_symptom_clinic",
+      "title": "腹泻防脱水 + 校医院就诊证件",
+      "message": "拉肚子两天了宿舍怎么补液防脱水，去校医院看病需要带什么证件？",
+      "expected_roles": ["symptom", "clinic"],
+      "allowed_primary": ["symptom", "clinic"]
+    },
+    {
+      "id": "RT-D-SC-05",
+      "category": "dual_symptom_clinic",
+      "title": "热水烫伤处理 + 校医院科室",
+      "message": "喝热水把手烫起水泡了怎么应急处理，去校医院看烫伤应该挂哪个科室？",
+      "expected_roles": ["symptom", "clinic"],
+      "allowed_primary": ["symptom", "clinic"]
+    },
+
+    {
+      "id": "RT-D-MC-01",
+      "category": "dual_medication_clinic",
+      "title": "布洛芬感冒灵联用 + 校医院门诊",
+      "message": "布洛芬和 999感冒灵能一起吃吗？另外校医院周末开不开门可以买单方退烧药吗？",
+      "expected_roles": ["medication", "clinic"],
+      "allowed_primary": ["medication", "clinic"]
+    },
+    {
+      "id": "RT-D-MC-02",
+      "category": "dual_medication_clinic",
+      "title": "头孢饮酒禁忌 + 校外医保报销",
+      "message": "吃了头孢停药几天能喝酒？如果要去校外医院复查大学生医保怎么报销？",
+      "expected_roles": ["medication", "clinic"],
+      "allowed_primary": ["medication", "clinic"]
+    },
+    {
+      "id": "RT-D-MC-03",
+      "category": "dual_medication_clinic",
+      "title": "胃不好吃布洛芬禁忌 + 校医院带什么证件",
+      "message": "平时胃不好能吃布洛芬吗？去校医院看病需要带校园卡和医保码吗？",
+      "expected_roles": ["medication", "clinic"],
+      "allowed_primary": ["medication", "clinic"]
+    },
+    {
+      "id": "RT-D-MC-04",
+      "category": "dual_medication_clinic",
+      "title": "阿莫西林与蒙脱石散间隔 + 校内医保结算",
+      "message": "阿莫西林和蒙脱石散需要间隔多久吃？在校医院刷校园卡买药医保怎么结算？",
+      "expected_roles": ["medication", "clinic"],
+      "allowed_primary": ["medication", "clinic"]
+    },
+
+    {
+      "id": "RT-T-01",
+      "category": "triple_all_specialists",
+      "title": "三方协同：发烧护理 + 退烧药联用 + 校医院缓考证明",
+      "message": "昨晚淋雨发烧 38.6℃ 嗓子痛怎么护理？宿舍有布洛芬和 999感冒灵能一起吃吗？校医院周末开不开门、耽误期末考怎么开缓考证明？",
+      "expected_roles": ["symptom", "medication", "clinic"],
+      "allowed_primary": ["symptom", "medication", "clinic"]
+    },
+    {
+      "id": "RT-T-02",
+      "category": "triple_all_specialists",
+      "title": "三方协同：腹泻胃痛防脱水 + 蒙脱石散与阿莫西林 + 校医院科室",
+      "message": "吃外卖拉肚子胃痛了一整晚怎么防脱水？能不能同时吃蒙脱石散和阿莫西林？明天去校医院挂什么科？",
+      "expected_roles": ["symptom", "medication", "clinic"],
+      "allowed_primary": ["symptom", "medication", "clinic"]
+    },
+    {
+      "id": "RT-T-03",
+      "category": "triple_all_specialists",
+      "title": "三方协同：海鲜皮疹护理 + 氯雷他定禁忌 + 校医院皮肤科准备",
+      "message": "吃海鲜身上起红疹子特别痒怎么处理？吃氯雷他定有什么注意事项？明天去校医院皮肤科需要带校园卡和医保码吗？",
+      "expected_roles": ["symptom", "medication", "clinic"],
+      "allowed_primary": ["symptom", "medication", "clinic"]
+    },
+    {
+      "id": "RT-T-04",
+      "category": "triple_all_specialists",
+      "title": "三方协同：失眠焦虑调节 + 褪黑素/安眠药风险 + 心理中心预约",
+      "message": "考试周失眠焦虑连续四天睡不着怎么自我调整？能自己吃褪黑素或借同学安眠药吗？学校心理中心怎么预约？",
+      "expected_roles": ["symptom", "medication", "clinic"],
+      "allowed_primary": ["symptom", "medication", "clinic"]
+    }
+  ]
+}

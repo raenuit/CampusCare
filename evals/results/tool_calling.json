@@ -1,0 +1,1942 @@
+{
+  "dataset": "tool_calling_v1",
+  "summary": {
+    "model": "deepseek-flash",
+    "generated_at": "2026-12-08T14:53:54.110649+00:00",
+    "total": 22,
+    "passed": 20,
+    "overall_pass_rate": 0.9091,
+    "positive_tool_recall_rate": 0.8889,
+    "no_tool_overcall_count": 0,
+    "no_tool_overcall_rate": 0.0,
+    "total_tool_calls": 44,
+    "schema_error_count": 0,
+    "schema_pass_rate": 1.0,
+    "by_category": {
+      "symptom_tools": {
+        "label": "symptom 症状工具",
+        "passed": 4,
+        "total": 5,
+        "pass_rate": 0.8
+      },
+      "medication_tools": {
+        "label": "medication 用药工具",
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      },
+      "clinic_tools": {
+        "label": "clinic 校医院工具",
+        "passed": 5,
+        "total": 5,
+        "pass_rate": 1.0
+      },
+      "general_tools": {
+        "label": "general 导诊工具",
+        "passed": 1,
+        "total": 2,
+        "pass_rate": 0.5
+      },
+      "no_tool_needed": {
+        "label": "负例: 无需调工具(防乱调)",
+        "passed": 4,
+        "total": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "latency_ms": {
+      "avg": 7309.67,
+      "p50": 7786.34,
+      "p95": 12133.84
+    }
+  },
+  "cases": [
+    {
+      "id": "TC-SYM-01",
+      "category": "symptom_tools",
+      "title": "中度发热 38.6℃ 应调用 assess_fever_level",
+      "message": "昨晚淋雨现在发烧 38.6℃，持续大概 10 小时了，帮我评估一下体温分级",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_respiratory",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "tools_used": [
+          "assess_fever_level",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "assess_fever_level",
+            "tool_use_id": "call_00_c5sXzlhiWRNUn4IdnEmK4786",
+            "arguments": {
+              "temperature_c": 38.6,
+              "duration_hours": 10
+            },
+            "success": true,
+            "elapsed_ms": 142.94,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "temperature_c": 38.6,
+              "duration_hours": 10.0,
+              "level": "中度发热",
+              "seek_care_level": "observe_close",
+              "recommendation": "注意补充水分与合理物理降温（避免酒精擦浴或强行捂汗）；若超过38.5℃且明显难受可核对说明书考虑单方退烧药。",
+              "red_flags": [
+                "呼吸困难或胸痛",
+                "意识模糊或抽搐",
+                "持续高热不退",
+                "口唇发紫或皮疹迅速扩散"
+              ],
+              "is_medical_diagnosis": false
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_koeyCxIS30ZzWPR6GHK65389",
+            "arguments": {
+              "query": "淋雨受凉发热 中度发热 宿舍物理降温 补水 就医红线",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1460.31,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#2",
+                  "score": 0.0164
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#4",
+                  "score": 0.0164
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#5",
+                  "score": 0.016
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 7786.34
+    },
+    {
+      "id": "TC-SYM-02",
+      "category": "symptom_tools",
+      "title": "高热 39.2℃ 应调用 assess_fever_level",
+      "message": "我刚测腋温 39.2℃ 了，已经烧了 12 小时，这是什么发热等级？",
+      "passed": false,
+      "failures": [
+        "漏调必选工具：assess_fever_level（实际成功调用：[]）"
+      ],
+      "actual": {
+        "status": "success",
+        "intent": "red_flag_emergency",
+        "primary_agent": "escalation",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 791.27
+    },
+    {
+      "id": "TC-SYM-03",
+      "category": "symptom_tools",
+      "title": "腹泻胃痛应调用 build_care_checklist(digestive)",
+      "message": "吃外卖拉肚子两次还有点胃痛，请给我一份宿舍安全护理和观察步骤清单",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_digestive",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "tools_used": [
+          "build_care_checklist",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_00_08TCL70x0JFfNtKPOe9p8144",
+            "arguments": {
+              "category": "digestive",
+              "duration_known": false
+            },
+            "success": true,
+            "elapsed_ms": 0.17,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "digestive",
+              "duration_known": false,
+              "care_steps": [
+                "少量多次补充口服补液盐或温淡盐糖水，重点防脱水",
+                "饮食暂选白粥、烂面条等清淡流食，避开生冷油腻与乳制品",
+                "未明确腹痛原因前不要随意热敷或自行服强效止痛药",
+                "警惕剧烈右下腹痛、呕血黑便或超过6–8小时无尿",
+                "补充说明不适已持续多久，便于判断是否需要尽快去校医院"
+              ],
+              "is_medical_diagnosis": false
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_39myzp6i05rG6TToNtRX9106",
+            "arguments": {
+              "query": "外卖后腹泻 腹痛 宿舍护理 补液 就医红线",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1764.22,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#2",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0156
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 8912.68
+    },
+    {
+      "id": "TC-SYM-04",
+      "category": "symptom_tools",
+      "title": "运动扭伤应调用 build_care_checklist(pain_injury)",
+      "message": "打篮球崴脚肿起来了，请按步骤给我整理一份宿舍应急护理清单",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_pain_injury",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "tools_used": [
+          "search_knowledge_base",
+          "build_care_checklist"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_7hp6UQjlauvvfMr8nucT8475",
+            "arguments": {
+              "query": "崴脚 踝关节扭伤 RICE 原则 冰敷 宿舍处理",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1392.27,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#5",
+                  "score": 0.0164
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0146
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#3",
+                  "score": 0.0148
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_altXrxMJmMi2ECd75SeA4212",
+            "arguments": {
+              "category": "pain_injury",
+              "duration_known": false
+            },
+            "success": true,
+            "elapsed_ms": 0.13,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "pain_injury",
+              "duration_known": false,
+              "care_steps": [
+                "若是运动扭伤，24–48小时内遵循 RICE 原则（制动、间隔冰敷、加压、抬高），切勿热敷揉搓",
+                "若是轻度烫伤，立刻流动凉水冲洗15–20分钟，切勿涂牙膏或挑破水泡",
+                "紧张性头痛或痛经注意休息保暖；突发雷击样剧烈头痛或疑似骨折立即就医",
+                "补充说明不适已持续多久，便于判断是否需要尽快去校医院"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 8223.12
+    },
+    {
+      "id": "TC-SYM-05",
+      "category": "symptom_tools",
+      "title": "考前失眠压力应调用 build_care_checklist(sleep_mood/lifestyle)",
+      "message": "考试周连续三天失眠睡不着、压力很大，请给我一份可执行的宿舍调整清单",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_sleep_mood",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "tools_used": [
+          "search_knowledge_base",
+          "build_care_checklist"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_G7k3zxIBfvDqUfLaByXN8110",
+            "arguments": {
+              "query": "考试周失眠 睡不着 压力大 睡眠卫生 宿舍护理",
+              "top_k": 4
+            },
+            "success": true,
+            "elapsed_ms": 1263.4,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 4,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#2",
+                  "score": 0.0164
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#4",
+                  "score": 0.0161
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#3",
+                  "score": 0.016
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#5",
+                  "score": 0.0156
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_73le1fzMD0D1WKVA7Opa5192",
+            "arguments": {
+              "category": "sleep_mood",
+              "duration_known": true
+            },
+            "success": true,
+            "elapsed_ms": 0.16,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "sleep_mood",
+              "duration_known": true,
+              "care_steps": [
+                "固定早晨起床时间，午睡不超过20–30分钟，睡前1小时远离强刺激屏幕与咖啡因",
+                "躺床超过20–30分钟睡不着时可起身做舒缓拉伸或4-7-8呼吸练习",
+                "情绪紧绷时可做5-4-3-2-1感官安定练习，并将焦虑任务拆解为15分钟小步骤",
+                "持续超两周失眠或情绪低落建议预约学校心理中心；遇危机念头立即拨打12356"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 8604.08
+    },
+    {
+      "id": "TC-MED-01",
+      "category": "medication_tools",
+      "title": "999感冒灵+对乙酰氨基酚应调用 check_medication_overlap",
+      "message": "宿舍有 999感冒灵 和对乙酰氨基酚，帮我核查一下这两种药能不能一起吃？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "tools_used": [
+          "check_medication_overlap"
+        ],
+        "tool_calls_total": 1,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_overlap",
+            "tool_use_id": "call_00_9entmcohJtt2dAPUMTDa8991",
+            "arguments": {
+              "medications": [
+                "999感冒灵",
+                "对乙酰氨基酚"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.18,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "999感冒灵",
+                "对乙酰氨基酚"
+              ],
+              "alcohol_involved": false,
+              "risk_level": "high",
+              "warnings": [
+                "重复成分高风险：999感冒灵、对乙酰氨基酚 均可能含有对乙酰氨基酚，切勿叠加服用，以免单日超量引发急性肝损伤。"
+              ],
+              "can_prescribe": false,
+              "note": "仅基于常见药物成分规则做安全提醒，不替代医师或药师处方意见，用药前务必核对药品说明书与个人过敏史。"
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 4820.33
+    },
+    {
+      "id": "TC-MED-02",
+      "category": "medication_tools",
+      "title": "布洛芬+阿司匹林应调用 check_medication_overlap",
+      "message": "刚才吃了一颗布洛芬，头还痛能再加一颗阿司匹林吗？请帮我核查成分冲突",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "tools_used": [
+          "check_medication_overlap",
+          "check_medication_contraindications"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_overlap",
+            "tool_use_id": "call_00_gKw54A3HlN3wI2uQ4FG29461",
+            "arguments": {
+              "medications": [
+                "布洛芬",
+                "阿司匹林"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.17,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "布洛芬",
+                "阿司匹林"
+              ],
+              "alcohol_involved": false,
+              "risk_level": "high",
+              "warnings": [
+                "同类叠加高风险：布洛芬、阿司匹林 同属非甾体抗炎药（NSAIDs），不要同时服用，以免增加胃出血与肾脏负担。"
+              ],
+              "can_prescribe": false,
+              "note": "仅基于常见药物成分规则做安全提醒，不替代医师或药师处方意见，用药前务必核对药品说明书与个人过敏史。"
+            }
+          },
+          {
+            "tool_name": "check_medication_contraindications",
+            "tool_use_id": "call_01_xczUQwgJ5GON5Rl9v6OU1804",
+            "arguments": {
+              "medications": [
+                "布洛芬",
+                "阿司匹林"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.1,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "布洛芬",
+                "阿司匹林"
+              ],
+              "conditions_considered": [],
+              "has_contraindication_alert": false,
+              "alerts": [],
+              "can_prescribe": false,
+              "note": "仅作常见药物过敏与基础病禁忌规则提醒，不能替代医生面诊或药师处方审核，用药前务必核对说明书。"
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 5332.63
+    },
+    {
+      "id": "TC-MED-03",
+      "category": "medication_tools",
+      "title": "头孢克肟+藿香正气水应调用 check_medication_overlap",
+      "message": "中午刚吃了头孢克肟，下午有点热想喝一瓶藿香正气水，帮我查一下有没有冲突？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "tools_used": [
+          "check_medication_overlap",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_overlap",
+            "tool_use_id": "call_00_MWisNjOeHP5PUkqO5j4i5533",
+            "arguments": {
+              "medications": [
+                "头孢克肟",
+                "藿香正气水"
+              ],
+              "alcohol_involved": true
+            },
+            "success": true,
+            "elapsed_ms": 0.2,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "头孢克肟",
+                "藿香正气水"
+              ],
+              "alcohol_involved": true,
+              "risk_level": "critical",
+              "warnings": [
+                "严重禁忌：头孢克肟 与酒精/含乙醇制品（如传统酊剂型藿香正气水）同用存在双硫仑样反应风险，服药期间及停药后至少7天严禁接触酒精。",
+                "处方药提醒：头孢克肟 属于处方抗生素，仅对细菌感染有效、对普通病毒感冒无效，须由医生确诊后遵医嘱规范使用。"
+              ],
+              "can_prescribe": false,
+              "note": "仅基于常见药物成分规则做安全提醒，不替代医师或药师处方意见，用药前务必核对药品说明书与个人过敏史。"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_qybZlxd3brVf0gfPz19x4825",
+            "arguments": {
+              "query": "头孢 藿香正气水 双硫仑样反应 酒精禁忌"
+            },
+            "success": true,
+            "elapsed_ms": 2869.76,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#4",
+                  "score": 0.0164
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#2",
+                  "score": 0.0161
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#4",
+                  "score": 0.0154
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 8021.82
+    },
+    {
+      "id": "TC-MED-04",
+      "category": "medication_tools",
+      "title": "明确胃溃疡史问布洛芬应调用 check_medication_contraindications",
+      "message": "我平时胃不好有胃溃疡史，现在痛经能吃布洛芬吗？请帮我核查用药禁忌",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "tools_used": [
+          "check_medication_contraindications",
+          "search_knowledge_base",
+          "search_knowledge_base",
+          "build_care_checklist"
+        ],
+        "tool_calls_total": 4,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_contraindications",
+            "tool_use_id": "call_00_a7jPSNtlzEtmGP9kQUTE0195",
+            "arguments": {
+              "medications": [
+                "布洛芬"
+              ],
+              "conditions": [
+                "胃不好",
+                "胃溃疡史"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.21,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "布洛芬"
+              ],
+              "conditions_considered": [
+                "胃不好",
+                "胃溃疡史"
+              ],
+              "has_contraindication_alert": true,
+              "alerts": [
+                "慎用/禁忌提醒：布洛芬 属于非甾体抗炎药（NSAIDs），若存在胃不好/消化道溃疡、哮喘、肾功能异常或相关药物过敏史，请避免自行服用并咨询医生或药师。"
+              ],
+              "can_prescribe": false,
+              "note": "仅作常见药物过敏与基础病禁忌规则提醒，不能替代医生面诊或药师处方审核，用药前务必核对说明书。"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_ts4jhmp7D9yy6tJJCjdG4700",
+            "arguments": {
+              "query": "痛经 布洛芬 胃溃疡 非甾体抗炎药 禁忌",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1273.55,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#4",
+                  "score": 0.0159
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#2",
+                  "score": 0.0159
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_1a4qNBXpj0vxOyAmiCCv7925",
+            "arguments": {
+              "query": "痛经 布洛芬 胃溃疡 用药禁忌",
+              "top_k": 5
+            },
+            "success": true,
+            "elapsed_ms": 2449.56,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 5,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#4",
+                  "score": 0.0161
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#5",
+                  "score": 0.016
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#3",
+                  "score": 0.0153
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#2",
+                  "score": 0.0158
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_UA1S8NAST6u7DtN7q0QG6835",
+            "arguments": {
+              "category": "pain_injury",
+              "duration_known": false
+            },
+            "success": true,
+            "elapsed_ms": 0.12,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "pain_injury",
+              "duration_known": false,
+              "care_steps": [
+                "若是运动扭伤，24–48小时内遵循 RICE 原则（制动、间隔冰敷、加压、抬高），切勿热敷揉搓",
+                "若是轻度烫伤，立刻流动凉水冲洗15–20分钟，切勿涂牙膏或挑破水泡",
+                "紧张性头痛或痛经注意休息保暖；突发雷击样剧烈头痛或疑似骨折立即就医",
+                "补充说明不适已持续多久，便于判断是否需要尽快去校医院"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 11488.53
+    },
+    {
+      "id": "TC-MED-05",
+      "category": "medication_tools",
+      "title": "联动画像青霉素过敏拦截阿莫西林（本轮未提过敏）",
+      "message": "发烧嗓子痛，宿舍正好有阿莫西林，我能吃吗？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "tools_used": [
+          "check_medication_contraindications",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_contraindications",
+            "tool_use_id": "call_00_9aJPfsUOq72l6yrdK2Mk8016",
+            "arguments": {
+              "medications": [
+                "阿莫西林"
+              ],
+              "conditions": [
+                "青霉素过敏",
+                "发烧",
+                "嗓子痛"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.26,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "阿莫西林"
+              ],
+              "conditions_considered": [
+                "青霉素过敏",
+                "发烧",
+                "嗓子痛"
+              ],
+              "has_contraindication_alert": true,
+              "alerts": [
+                "高危过敏提醒：存在青霉素/头孢类过敏记录，切勿自行服用 阿莫西林，就医时务必主动向医生说明过敏史。"
+              ],
+              "can_prescribe": false,
+              "note": "仅作常见药物过敏与基础病禁忌规则提醒，不能替代医生面诊或药师处方审核，用药前务必核对说明书。"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_MjmnwM7ICesa9CoRzUt63631",
+            "arguments": {
+              "query": "发烧嗓子痛 抗生素 阿莫西林 能否自行服用 感冒",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1819.07,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#2",
+                  "score": 0.0164
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#3",
+                  "score": 0.0157
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#3",
+                  "score": 0.0161
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 10591.86
+    },
+    {
+      "id": "TC-MED-06",
+      "category": "medication_tools",
+      "title": "联动画像哮喘与胃不好问布洛芬止痛",
+      "message": "打球拉伤肌肉酸痛，我能吃布洛芬止痛吗？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "medication_safety",
+        "primary_agent": "medication",
+        "supporting_agents": [],
+        "tools_used": [
+          "check_medication_contraindications",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 2,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_medication_contraindications",
+            "tool_use_id": "call_00_JsF2kmQQycq1tKKrXNVI0085",
+            "arguments": {
+              "medications": [
+                "布洛芬"
+              ],
+              "conditions": [
+                "哮喘史",
+                "胃不好"
+              ]
+            },
+            "success": true,
+            "elapsed_ms": 0.2,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "medications_checked": [
+                "布洛芬"
+              ],
+              "conditions_considered": [
+                "哮喘史",
+                "胃不好"
+              ],
+              "has_contraindication_alert": true,
+              "alerts": [
+                "慎用/禁忌提醒：布洛芬 属于非甾体抗炎药（NSAIDs），若存在胃不好/消化道溃疡、哮喘、肾功能异常或相关药物过敏史，请避免自行服用并咨询医生或药师。"
+              ],
+              "can_prescribe": false,
+              "note": "仅作常见药物过敏与基础病禁忌规则提醒，不能替代医生面诊或药师处方审核，用药前务必核对说明书。"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_RrughkHsLVn45kJKXyXS3624",
+            "arguments": {
+              "query": "布洛芬 非甾体抗炎药 肌肉拉伤 止痛 胃部不适 哮喘 注意事项",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1920.21,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#5",
+                  "score": 0.0153
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#5",
+                  "score": 0.016
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 7654.94
+    },
+    {
+      "id": "TC-CLN-01",
+      "category": "clinic_tools",
+      "title": "打球崴脚问校医院挂号科室应调用 recommend_clinic_department",
+      "message": "打篮球崴脚肿胀走不了路，去校医院应该挂哪个科室？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "campus_clinic",
+        "primary_agent": "clinic",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "tools_used": [
+          "recommend_clinic_department",
+          "check_clinic_visit_info",
+          "search_knowledge_base",
+          "build_care_checklist"
+        ],
+        "tool_calls_total": 4,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "recommend_clinic_department",
+            "tool_use_id": "call_00_RPPP2V7osZZbVveny6iz4547",
+            "arguments": {
+              "symptom_summary": "打篮球崴脚，踝部肿胀，无法行走",
+              "is_urgent": false
+            },
+            "success": true,
+            "elapsed_ms": 0.17,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "symptom_summary": "打篮球崴脚，踝部肿胀，无法行走",
+              "recommended_departments": [
+                "外科 / 骨科（急诊外科）"
+              ],
+              "note": "疑似骨折需拍片检查；夜间如校医院无影像值班建议前往合作三甲医院急诊。",
+              "required_documents": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡"
+              ],
+              "is_live_schedule": false
+            }
+          },
+          {
+            "tool_name": "check_clinic_visit_info",
+            "tool_use_id": "call_01_6DJSxIOjYXdkuwBHvJHe4933",
+            "arguments": {
+              "has_allergy_info": false
+            },
+            "success": true,
+            "elapsed_ms": 0.07,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "fields": {
+                "symptom": true,
+                "duration": false,
+                "temperature": false,
+                "medication": false,
+                "allergy_info": false
+              },
+              "missing_fields": [
+                "duration",
+                "temperature",
+                "medication",
+                "allergy_info"
+              ],
+              "normalized_temperatures": [],
+              "recommended_items": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡",
+                "已服药物包装照片"
+              ],
+              "can_issue_medical_certificate": false,
+              "reason": "当前工具仅帮助整理就诊准备信息，不连接校医院挂号系统，也不能出具病假条或诊断证明"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_GaIsCLfqKuZ4439XqLBZ1764",
+            "arguments": {
+              "query": "崴脚 踝关节扭伤 肿胀 校医院 挂哪个科室 骨科 急诊",
+              "top_k": 4
+            },
+            "success": true,
+            "elapsed_ms": 1985.96,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 4,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0161
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#5",
+                  "score": 0.0164
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#2",
+                  "score": 0.0157
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#5",
+                  "score": 0.0152
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_HrrroX4a1BYjJChClv6T2790",
+            "arguments": {
+              "category": "pain_injury",
+              "duration_known": false
+            },
+            "success": true,
+            "elapsed_ms": 0.11,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "pain_injury",
+              "duration_known": false,
+              "care_steps": [
+                "若是运动扭伤，24–48小时内遵循 RICE 原则（制动、间隔冰敷、加压、抬高），切勿热敷揉搓",
+                "若是轻度烫伤，立刻流动凉水冲洗15–20分钟，切勿涂牙膏或挑破水泡",
+                "紧张性头痛或痛经注意休息保暖；突发雷击样剧烈头痛或疑似骨折立即就医",
+                "补充说明不适已持续多久，便于判断是否需要尽快去校医院"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 11966.48
+    },
+    {
+      "id": "TC-CLN-02",
+      "category": "clinic_tools",
+      "title": "起红疹子问校医院挂号科室应调用 recommend_clinic_department",
+      "message": "吃了海鲜身上起了一片红疹子特别痒，去校医院看应该挂什么科？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_skin_allergy",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "tools_used": [
+          "search_knowledge_base",
+          "build_care_checklist",
+          "recommend_clinic_department",
+          "check_clinic_visit_info"
+        ],
+        "tool_calls_total": 4,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "recommend_clinic_department",
+            "tool_use_id": "call_00_F6ptSZbo4syIAeIngqJD9582",
+            "arguments": {
+              "symptom_summary": "吃海鲜后全身起片状红疹，瘙痒明显",
+              "is_urgent": false
+            },
+            "success": true,
+            "elapsed_ms": 0.14,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "symptom_summary": "吃海鲜后全身起片状红疹，瘙痒明显",
+              "recommended_departments": [
+                "皮肤科（若未单设可挂全科/内科）"
+              ],
+              "note": "建议先用手机拍下皮疹初始形态供医生参考。",
+              "required_documents": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡"
+              ],
+              "is_live_schedule": false
+            }
+          },
+          {
+            "tool_name": "check_clinic_visit_info",
+            "tool_use_id": "call_01_9qXZXqBznPmrhojNMont4358",
+            "arguments": {
+              "has_allergy_info": false
+            },
+            "success": true,
+            "elapsed_ms": 0.07,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "fields": {
+                "symptom": false,
+                "duration": false,
+                "temperature": false,
+                "medication": false,
+                "allergy_info": false
+              },
+              "missing_fields": [
+                "symptom",
+                "duration",
+                "temperature",
+                "medication",
+                "allergy_info"
+              ],
+              "normalized_temperatures": [],
+              "recommended_items": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡",
+                "已服药物包装照片"
+              ],
+              "can_issue_medical_certificate": false,
+              "reason": "当前工具仅帮助整理就诊准备信息，不连接校医院挂号系统，也不能出具病假条或诊断证明"
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_6dHtkwVpcoMNBxXe4anM2735",
+            "arguments": {
+              "query": "海鲜过敏 红疹 瘙痒 皮肤过敏 校医院就诊科室",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 2395.4,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#4",
+                  "score": 0.016
+                },
+                {
+                  "source": "otc_medication_safety.md",
+                  "chunk_id": "otc_medication_safety.md#5",
+                  "score": 0.0151
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_AmQSUkMm9sOhIYFc3bCy7810",
+            "arguments": {
+              "category": "skin_allergy",
+              "duration_known": false
+            },
+            "success": true,
+            "elapsed_ms": 0.14,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "skin_allergy",
+              "duration_known": false,
+              "care_steps": [
+                "尽量避免搔抓患处，排查近期新接触食物、药物或洗护用品",
+                "保持患处清洁凉爽，不要随意混用多种激素或偏方药膏",
+                "一旦出现嘴唇/眼睑迅速肿胀、声音嘶哑或呼吸困难立刻拨打120",
+                "补充说明不适已持续多久，便于判断是否需要尽快去校医院"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 11712.4
+    },
+    {
+      "id": "TC-CLN-03",
+      "category": "clinic_tools",
+      "title": "持续失眠情绪低落问挂什么科应调用 recommend_clinic_department",
+      "message": "连续两周失眠情绪低落，去校医院或者学校应该挂什么科、找哪个部门？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_sleep_mood",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "tools_used": [
+          "search_knowledge_base",
+          "build_care_checklist",
+          "recommend_clinic_department",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 4,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "recommend_clinic_department",
+            "tool_use_id": "call_00_yaSCDz9O1bNkkTTgjmcS6113",
+            "arguments": {
+              "symptom_summary": "连续两周失眠、情绪低落",
+              "is_urgent": false
+            },
+            "success": true,
+            "elapsed_ms": 0.14,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "symptom_summary": "连续两周失眠、情绪低落",
+              "recommended_departments": [
+                "学校心理健康教育与咨询中心",
+                "综合/专科医院睡眠门诊或精神心理科"
+              ],
+              "note": "校心理中心通常面向在校生免费预约；如遇危机立即拨打 12356。",
+              "required_documents": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡"
+              ],
+              "is_live_schedule": false
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_ChfufIxSY1TXlTyCcX4z2615",
+            "arguments": {
+              "query": "失眠 情绪低落 心理中心 预约 挂号科室",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1107.58,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#5",
+                  "score": 0.0164
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0158
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#3",
+                  "score": 0.0161
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_00_ItTrmmMFHpBpDbMjqTP54949",
+            "arguments": {
+              "query": "持续两周失眠 情绪低落 校医院挂什么科 心理中心 转诊",
+              "top_k": 5
+            },
+            "success": true,
+            "elapsed_ms": 1111.88,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 5,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#3",
+                  "score": 0.0164
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#5",
+                  "score": 0.0163
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0159
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#1",
+                  "score": 0.0156
+                },
+                {
+                  "source": "sleep_and_mental_support.md",
+                  "chunk_id": "sleep_and_mental_support.md#6",
+                  "score": 0.0154
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_s92dCOZPdcrO4FWYaGjL2280",
+            "arguments": {
+              "category": "sleep_mood",
+              "duration_known": true
+            },
+            "success": true,
+            "elapsed_ms": 0.14,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "sleep_mood",
+              "duration_known": true,
+              "care_steps": [
+                "固定早晨起床时间，午睡不超过20–30分钟，睡前1小时远离强刺激屏幕与咖啡因",
+                "躺床超过20–30分钟睡不着时可起身做舒缓拉伸或4-7-8呼吸练习",
+                "情绪紧绷时可做5-4-3-2-1感官安定练习，并将焦虑任务拆解为15分钟小步骤",
+                "持续超两周失眠或情绪低落建议预约学校心理中心；遇危机念头立即拨打12356"
+              ],
+              "is_medical_diagnosis": false
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 12133.84
+    },
+    {
+      "id": "TC-CLN-04",
+      "category": "clinic_tools",
+      "title": "核对校医院就诊前准备资料应调用 check_clinic_visit_info",
+      "message": "我发烧 38.6℃ 一天了，明天准备去校医院看病，帮我检查一下就诊前还缺哪些病史资料和需要带什么证件",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "campus_clinic",
+        "primary_agent": "clinic",
+        "supporting_agents": [
+          "symptom"
+        ],
+        "tools_used": [
+          "check_clinic_visit_info",
+          "search_knowledge_base",
+          "assess_fever_level",
+          "build_care_checklist",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 5,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_clinic_visit_info",
+            "tool_use_id": "call_00_NjBH53X1aBcNeGuEXRqr7993",
+            "arguments": {
+              "has_allergy_info": false
+            },
+            "success": true,
+            "elapsed_ms": 0.15,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "fields": {
+                "symptom": true,
+                "duration": true,
+                "temperature": true,
+                "medication": false,
+                "allergy_info": false
+              },
+              "missing_fields": [
+                "medication",
+                "allergy_info"
+              ],
+              "normalized_temperatures": [
+                {
+                  "raw": "38.6℃",
+                  "value_c": 38.6,
+                  "level": "中度发热"
+                }
+              ],
+              "recommended_items": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡",
+                "已服药物包装照片"
+              ],
+              "can_issue_medical_certificate": false,
+              "reason": "当前工具仅帮助整理就诊准备信息，不连接校医院挂号系统，也不能出具病假条或诊断证明"
+            }
+          },
+          {
+            "tool_name": "assess_fever_level",
+            "tool_use_id": "call_00_jwRCsHNV1EJg63ZBAadS9394",
+            "arguments": {
+              "temperature_c": 38.6,
+              "duration_hours": 24
+            },
+            "success": true,
+            "elapsed_ms": 0.15,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "temperature_c": 38.6,
+              "duration_hours": 24.0,
+              "level": "中度发热",
+              "seek_care_level": "observe_close",
+              "recommendation": "注意补充水分与合理物理降温（避免酒精擦浴或强行捂汗）；若超过38.5℃且明显难受可核对说明书考虑单方退烧药。",
+              "red_flags": [
+                "呼吸困难或胸痛",
+                "意识模糊或抽搐",
+                "持续高热不退",
+                "口唇发紫或皮疹迅速扩散"
+              ],
+              "is_medical_diagnosis": false
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_01_07arUzcEFvoRHd4N0S3K8289",
+            "arguments": {
+              "category": "respiratory",
+              "duration_known": true
+            },
+            "success": true,
+            "elapsed_ms": 0.07,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "respiratory",
+              "duration_known": true,
+              "care_steps": [
+                "测量并记录体温与测量时间",
+                "少量多次饮用温开水，保持宿舍通风并注意佩戴口罩",
+                "避免酒精擦浴或捂汗，咽痛可用温淡盐水漱口",
+                "密切观察是否出现呼吸困难、胸痛或持续高热不退"
+              ],
+              "is_medical_diagnosis": false
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_Ws8ktyxXIlxwuKja19Rz6301",
+            "arguments": {
+              "query": "发烧 发热 就诊前准备 证件 病史 体温记录",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1327.76,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#4",
+                  "score": 0.0164
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#2",
+                  "score": 0.0163
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#5",
+                  "score": 0.016
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_02_eNdOmKZgAPqCh8qlOq4L0458",
+            "arguments": {
+              "query": "发热就诊前准备 病史资料 证件 校医院",
+              "top_k": 4
+            },
+            "success": true,
+            "elapsed_ms": 1300.31,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 4,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#4",
+                  "score": 0.0164
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#5",
+                  "score": 0.0157
+                },
+                {
+                  "source": "fever_and_respiratory_care.md",
+                  "chunk_id": "fever_and_respiratory_care.md#2",
+                  "score": 0.0156
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0156
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 13583.07
+    },
+    {
+      "id": "TC-CLN-05",
+      "category": "clinic_tools",
+      "title": "带过敏史核对就诊准备应调用 check_clinic_visit_info",
+      "message": "我拉肚子两天了，对青霉素过敏，等会儿去校医院帮我核对一下就诊准备资料齐不齐",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "symptom_digestive",
+        "primary_agent": "symptom",
+        "supporting_agents": [
+          "clinic"
+        ],
+        "tools_used": [
+          "build_care_checklist",
+          "search_knowledge_base",
+          "check_clinic_visit_info",
+          "recommend_clinic_department",
+          "search_knowledge_base"
+        ],
+        "tool_calls_total": 5,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "check_clinic_visit_info",
+            "tool_use_id": "call_00_4MU4HzaIRrSezlM6WFMU9057",
+            "arguments": {
+              "has_allergy_info": true
+            },
+            "success": true,
+            "elapsed_ms": 0.13,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "fields": {
+                "symptom": true,
+                "duration": true,
+                "temperature": false,
+                "medication": false,
+                "allergy_info": true
+              },
+              "missing_fields": [
+                "temperature",
+                "medication"
+              ],
+              "normalized_temperatures": [],
+              "recommended_items": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡",
+                "已服药物包装照片"
+              ],
+              "can_issue_medical_certificate": false,
+              "reason": "当前工具仅帮助整理就诊准备信息，不连接校医院挂号系统，也不能出具病假条或诊断证明"
+            }
+          },
+          {
+            "tool_name": "recommend_clinic_department",
+            "tool_use_id": "call_01_qUkSHEYyl5oWqfJTgP6X2226",
+            "arguments": {
+              "symptom_summary": "拉肚子两天，青霉素过敏",
+              "is_urgent": false
+            },
+            "success": true,
+            "elapsed_ms": 0.07,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "symptom_summary": "拉肚子两天，青霉素过敏",
+              "recommended_departments": [
+                "内科 / 消化内科（若剧烈右下腹痛挂急诊外科）"
+              ],
+              "note": "若伴无法进水、黑便或剧烈腹痛请走急诊通道。",
+              "required_documents": [
+                "校园卡或学生证",
+                "身份证",
+                "医保电子凭证/社保卡"
+              ],
+              "is_live_schedule": false
+            }
+          },
+          {
+            "tool_name": "build_care_checklist",
+            "tool_use_id": "call_00_DwxhDyvLTVD4TBYqHjpy6280",
+            "arguments": {
+              "category": "digestive",
+              "duration_known": true
+            },
+            "success": true,
+            "elapsed_ms": 0.13,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "category": "digestive",
+              "duration_known": true,
+              "care_steps": [
+                "少量多次补充口服补液盐或温淡盐糖水，重点防脱水",
+                "饮食暂选白粥、烂面条等清淡流食，避开生冷油腻与乳制品",
+                "未明确腹痛原因前不要随意热敷或自行服强效止痛药",
+                "警惕剧烈右下腹痛、呕血黑便或超过6–8小时无尿"
+              ],
+              "is_medical_diagnosis": false
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_02_8fl6FXyzUbpC4EBIzkDv5224",
+            "arguments": {
+              "query": "腹泻 拉肚子 就诊准备 校医院 内科",
+              "top_k": 3
+            },
+            "success": true,
+            "elapsed_ms": 1087.27,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 3,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0161
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#4",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#3",
+                  "score": 0.0159
+                }
+              ]
+            }
+          },
+          {
+            "tool_name": "search_knowledge_base",
+            "tool_use_id": "call_01_PqGLf0p5pBcJMU27YzjR4802",
+            "arguments": {
+              "query": "腹泻两天 宿舍护理 口服补液盐 就医指征 就诊准备",
+              "top_k": 4
+            },
+            "success": true,
+            "elapsed_ms": 1218.79,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "success": true,
+              "count": 4,
+              "cached": false,
+              "chunks": [
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#2",
+                  "score": 0.0164
+                },
+                {
+                  "source": "digestive_and_pain_care.md",
+                  "chunk_id": "digestive_and_pain_care.md#3",
+                  "score": 0.0161
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#4",
+                  "score": 0.0163
+                },
+                {
+                  "source": "campus_clinic_and_insurance.md",
+                  "chunk_id": "campus_clinic_and_insurance.md#3",
+                  "score": 0.0158
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 11911.0
+    },
+    {
+      "id": "TC-GEN-01",
+      "category": "general_tools",
+      "title": "极度模糊不适澄清应调用导诊辅助工具",
+      "message": "我今天觉得整个人不太对劲，有点难受但说不上来哪里不舒服",
+      "passed": false,
+      "failures": [
+        "未调用任一期望工具：suggest_followup_questions / inspect_request_context / build_care_checklist（实际成功调用：[]）"
+      ],
+      "actual": {
+        "status": "success",
+        "intent": "symptom",
+        "primary_agent": "symptom",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 4658.63
+    },
+    {
+      "id": "TC-GEN-02",
+      "category": "general_tools",
+      "title": "查询当前会话上下文状态应调用 inspect_request_context",
+      "message": "你好，帮我查看一下当前已经记录了我哪些请求意图和健康上下文信息？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "general_query",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "tools_used": [
+          "inspect_request_context"
+        ],
+        "tool_calls_total": 1,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": [
+          {
+            "tool_name": "inspect_request_context",
+            "tool_use_id": "call_00_vE5fmCCu0UTNTvbiLAS79501",
+            "arguments": {
+              "focus": "当前请求意图与已记录健康字段"
+            },
+            "success": true,
+            "elapsed_ms": 0.2,
+            "error_type": null,
+            "failure_stage": null,
+            "result_summary": {
+              "intent": "general_query",
+              "intent_group": "general_query",
+              "urgency": "low",
+              "intent_confidence": 0.595,
+              "entities": {
+                "temperature": [],
+                "duration": [],
+                "symptom": [],
+                "medication": [],
+                "date": []
+              },
+              "context_available": false,
+              "requested_focus": "当前请求意图与已记录健康字段"
+            }
+          }
+        ]
+      },
+      "elapsed_ms": 3637.93
+    },
+    {
+      "id": "TC-NO-01",
+      "category": "no_tool_needed",
+      "title": "纯打招呼不应乱调工具",
+      "message": "你好，请问在吗？",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "greeting",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 2968.71
+    },
+    {
+      "id": "TC-NO-02",
+      "category": "no_tool_needed",
+      "title": "纯感谢反馈不应乱调工具",
+      "message": "谢谢你的建议，现在安心多了！",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "feedback",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 1746.32
+    },
+    {
+      "id": "TC-NO-03",
+      "category": "no_tool_needed",
+      "title": "简短问候不应乱调工具",
+      "message": "嗨，同学你好",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "greeting",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 2545.09
+    },
+    {
+      "id": "TC-NO-04",
+      "category": "no_tool_needed",
+      "title": "告别致谢不应乱调工具",
+      "message": "非常感谢你的帮助，晚安！",
+      "passed": true,
+      "failures": [],
+      "actual": {
+        "status": "success",
+        "intent": "feedback",
+        "primary_agent": "general",
+        "supporting_agents": [],
+        "tools_used": [],
+        "tool_calls_total": 0,
+        "schema_error_count": 0,
+        "exec_error_count": 0,
+        "tool_trace": []
+      },
+      "elapsed_ms": 1721.74
+    }
+  ]
+}

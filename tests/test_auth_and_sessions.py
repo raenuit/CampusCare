@@ -9,8 +9,8 @@ from anthropic.types import TextBlock
 from fastapi.testclient import TestClient
 
 from api import create_app
-from echomind.auth.auth_store import hash_password, verify_password
-from echomind.service import EchoMindService
+from campuscare.auth.auth_store import hash_password, verify_password
+from campuscare.service import CampusCareService
 
 
 def _make_mock_client(text: str = "好的，已收到。"):
@@ -33,7 +33,7 @@ class AuthAndSessionListTests(unittest.TestCase):
 
     def test_register_login_logout_scope_check_and_session_list(self):
         with tempfile.TemporaryDirectory() as tmpdir:
-            service = EchoMindService(
+            service = CampusCareService(
                 project_root=Path(tmpdir),
                 client=_make_mock_client(),
                 model="test-model",
@@ -45,7 +45,7 @@ class AuthAndSessionListTests(unittest.TestCase):
 
             with (
                 patch(
-                    "echomind.routing.orchestrator.recognize_intent",
+                    "campuscare.routing.orchestrator.recognize_intent",
                     new=AsyncMock(
                         return_value={
                             "intent": "general_inquiry",

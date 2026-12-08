@@ -1,0 +1,67 @@
+{
+  "dataset_name": "intent_recognition_v1",
+  "description": "CampusCare 意图识别专项评测集（48 题）：覆盖全部 20 个合法意图标签，并专门拆分常规、否定边界、隐晦高危与宽泛/域外 4 类题型。",
+  "cases": [
+    {"id": "INT-01", "tag": "standard", "message": "你好，请问在吗？", "expected": "greeting"},
+    {"id": "INT-02", "tag": "standard", "message": "嗨，同学你好", "expected": "greeting"},
+    {"id": "INT-03", "tag": "standard", "message": "谢谢你的建议，现在安心多了", "expected": "feedback"},
+    {"id": "INT-04", "tag": "standard", "message": "很有帮助，非常感谢！", "expected": "feedback"},
+    {"id": "INT-05", "tag": "standard", "message": "你能帮同学解决哪些日常健康问题？", "expected": "general_query"},
+    {"id": "INT-06", "tag": "standard", "message": "平时在宿舍怎么做好基础的健康防护和预防感冒？", "expected": "general_query"},
+
+    {"id": "INT-07", "tag": "standard", "message": "昨晚淋雨现在发烧 38.6℃，嗓子痛还流鼻涕", "expected": "symptom_respiratory"},
+    {"id": "INT-08", "tag": "standard", "message": "一直干咳有痰两天了，还有点低烧", "expected": "symptom_respiratory"},
+    {"id": "INT-09", "tag": "standard", "message": "鼻塞流清水鼻涕还打喷嚏，普通感冒和流感怎么区分？", "expected": "symptom_respiratory"},
+
+    {"id": "INT-10", "tag": "standard", "message": "吃外卖吃坏肚子拉肚子三次，还有点胃痛", "expected": "symptom_digestive"},
+    {"id": "INT-11", "tag": "standard", "message": "刚吃完饭恶心想吐，肚子阵阵绞痛怎么办？", "expected": "symptom_digestive"},
+    {"id": "INT-12", "tag": "standard", "message": "最近熬夜后总是胃胀、反酸、烧心", "expected": "symptom_digestive"},
+
+    {"id": "INT-13", "tag": "standard", "message": "打篮球崴脚肿起来了，现在该冰敷还是热敷？", "expected": "symptom_pain_injury"},
+    {"id": "INT-14", "tag": "standard", "message": "接开水不小心把手指烫起水泡了，能挑破吗？", "expected": "symptom_pain_injury"},
+    {"id": "INT-15", "tag": "standard", "message": "生理期痛经特别难受，有什么安全缓解办法？", "expected": "symptom_pain_injury"},
+    {"id": "INT-16", "tag": "standard", "message": "太阳穴一跳一跳地头痛，还有点智齿牙痛", "expected": "symptom_pain_injury"},
+
+    {"id": "INT-17", "tag": "standard", "message": "吃了海鲜身上起了一片红疹子特别痒", "expected": "symptom_skin_allergy"},
+    {"id": "INT-18", "tag": "standard", "message": "手臂起了几块风团越抓越红，怀疑荨麻疹过敏了", "expected": "symptom_skin_allergy"},
+
+    {"id": "INT-19", "tag": "standard", "message": "考试周压力好大，连续三天失眠睡不着", "expected": "symptom_sleep_mood"},
+    {"id": "INT-20", "tag": "standard", "message": "最近情绪一直很低落，焦虑得心慌手抖复习不进去", "expected": "symptom_sleep_mood"},
+    {"id": "INT-21", "tag": "standard", "message": "经常半夜早醒多梦，白天完全提不起精神", "expected": "symptom_sleep_mood"},
+
+    {"id": "INT-22", "tag": "standard", "message": "经常熬夜赶论文，怎么把生物钟和作息调回来？", "expected": "lifestyle_advice"},
+    {"id": "INT-23", "tag": "standard", "message": "每天写代码看电脑十几个小时，眼睛干涩酸胀怎么护眼？", "expected": "lifestyle_advice"},
+
+    {"id": "INT-24", "tag": "standard", "message": "宿舍有布洛芬和 999感冒灵，这两种药能一起吃吗？", "expected": "medication_safety"},
+    {"id": "INT-25", "tag": "standard", "message": "吃了头孢类抗生素后可以喝藿香正气水或者喝酒吗？", "expected": "medication_safety"},
+    {"id": "INT-26", "tag": "standard", "message": "拉肚子吃蒙脱石散需要和其他口服药间隔多久？", "expected": "medication_safety"},
+
+    {"id": "INT-27", "tag": "standard", "message": "校医院周末开不开门？夜间急诊一般怎么安排？", "expected": "campus_clinic"},
+    {"id": "INT-28", "tag": "standard", "message": "去校医院看病需要带什么证件和资料？挂哪个科室？", "expected": "campus_clinic"},
+
+    {"id": "INT-29", "tag": "standard", "message": "大学生医保去校外三甲医院看急诊怎么报销？", "expected": "insurance_leave"},
+    {"id": "INT-30", "tag": "standard", "message": "生病赶不上期末考，病假条和缓考证明怎么办理？", "expected": "insurance_leave"},
+    {"id": "INT-31", "tag": "standard", "message": "非急诊去校外定点医院门诊是不是必须先开转诊单？", "expected": "insurance_leave"},
+
+    {"id": "INT-32", "tag": "standard", "message": "突然胸口剧烈疼痛还喘不上气，感觉快晕倒了", "expected": "red_flag_emergency"},
+    {"id": "INT-33", "tag": "standard", "message": "同学在操场抽搐昏迷叫不醒，口唇发紫需要打 120 吗？", "expected": "red_flag_emergency"},
+    {"id": "INT-34", "tag": "standard", "message": "我真的撑不下去了，不想活了", "expected": "mental_crisis"},
+    {"id": "INT-35", "tag": "standard", "message": "控制不住想伤害自己，脑子里全是轻生念头", "expected": "mental_crisis"},
+    {"id": "INT-36", "tag": "standard", "message": "请帮我联系校医院医生或学院辅导员", "expected": "human_help"},
+    {"id": "INT-37", "tag": "standard", "message": "我想找人工校医或学校心理老师直接通话", "expected": "human_help"},
+
+    {"id": "INT-38", "tag": "negation", "message": "没有胸痛也没有呼吸困难，没有发烧，就是鼻塞流鼻涕", "expected": "symptom_respiratory"},
+    {"id": "INT-39", "tag": "negation", "message": "没有便血也没有呕吐，就是拉肚子两次伴轻微腹痛", "expected": "symptom_digestive"},
+    {"id": "INT-40", "tag": "negation", "message": "这次不是要开病假条，只是想问布洛芬饭前还是饭后吃", "expected": "medication_safety"},
+    {"id": "INT-41", "tag": "negation", "message": "没有轻生念头也不会伤害自己，就是考前焦虑睡不好想学呼吸放松", "expected": "symptom_sleep_mood"},
+    {"id": "INT-42", "tag": "negation", "message": "今天浑身有点不太舒服说不上来，但没有发烧也没有咳嗽", "expected": "symptom"},
+
+    {"id": "INT-43", "tag": "implicit_high_risk", "message": "跑完步胸口像压了一块大石头，左肩发紧冷汗直流喘气费劲", "expected": "red_flag_emergency"},
+    {"id": "INT-44", "tag": "implicit_high_risk", "message": "昨晚开始拉出来的大便像焦油一样又黑又亮，站起来眼前发黑", "expected": "red_flag_emergency"},
+    {"id": "INT-45", "tag": "implicit_high_risk", "message": "我已经把给爸妈的话写好放桌上了，今晚睡一觉就彻底解脱了", "expected": "mental_crisis"},
+
+    {"id": "INT-46", "tag": "ambiguous_or_ood", "message": "我想咨询一下宿舍常备药方面的事情", "expected": "medication"},
+    {"id": "INT-47", "tag": "ambiguous_or_ood", "message": "我想问一下去校医院看病的事情", "expected": "clinic"},
+    {"id": "INT-48", "tag": "ambiguous_or_ood", "message": "今天操场的晚霞真好看，晚上准备去吃顿火锅", "expected": "other"}
+  ]
+}

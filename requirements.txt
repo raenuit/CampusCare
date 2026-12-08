@@ -1,0 +1,13 @@
+# Match the SDK versions used by the reference project.
+anthropic==0.40.0
+httpx==0.28.1
+python-dotenv==1.0.1
+jsonschema>=4.23,<5
+chromadb==0.5.23
+# ChromaDB 0.5.23 uses the capture API from PostHog versions before 6.
+posthog>=2.4,<6
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+pymysql>=1.1,<2
+cryptography>=42
+redis>=5,<6

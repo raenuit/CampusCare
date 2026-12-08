@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+memory_data/
+knowledge_data/
+.test_artifacts/
+learning/

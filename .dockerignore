@@ -1,0 +1,9 @@
+.venv/
+.env
+.git/
+.test_artifacts/
+__pycache__/
+*.pyc
+memory_data/
+knowledge_data/
+learning/

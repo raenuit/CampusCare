@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCare 校园健康求助助手</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- 未登录时显示：登录 / 注册门户 -->
+  <div id="authView" class="auth-view">
+    <div class="auth-card">
+      <div class="brand auth-brand">
+        <div class="brand-logo">CC</div>
+        <div>
+          <h1>CampusCare</h1>
+          <p class="brand-sub">校园日常健康分诊与应急求助助手</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" type="button">登录</button>
+        <button id="tabRegister" class="auth-tab" type="button">注册新账号</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <label class="field">
+          <span>用户名（字母、数字、下划线或连字符）</span>
+          <input id="authUsername" type="text" required placeholder="例如 alice" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>密码（至少 4 位）</span>
+          <input id="authPassword" type="password" required minlength="4" placeholder="请输入密码" autocomplete="current-password" />
+        </label>
+        <p id="authError" class="auth-error hidden"></p>
+        <button id="authSubmitBtn" class="btn btn-primary btn-block" type="submit">登录进入工作台</button>
+      </form>
+      <p class="auth-hint">登录后自动通过 Redis + Cookie 保持 7 天登录态，并加载你的全部历史对话。</p>
+    </div>
+  </div>
+
+  <!-- 登录后显示：主工作台 -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- 左侧边栏：用户信息、历史会话列表与管理操作 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CC</div>
+        <div>
+          <h1>CampusCare</h1>
+          <p class="brand-sub">校园健康求助多角色 Agent</p>
+        </div>
+      </div>
+
+      <section class="panel user-panel">
+        <div class="user-row">
+          <div>
+            <div class="panel-title" style="margin-bottom: 2px;">当前登录用户</div>
+            <div id="loggedInUser" class="user-name">-</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-danger-soft btn-sm" type="button">退出</button>
+        </div>
+      </section>
+
+      <section class="panel sessions-panel">
+        <div class="panel-header-row">
+          <div class="panel-title" style="margin-bottom: 0;">我的历史会话</div>
+          <button id="newSessionBtn" class="btn btn-primary btn-xs" type="button">+ 新建会话</button>
+        </div>
+        <div id="sessionList" class="session-list">
+          <div class="session-empty">暂无历史会话</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">系统状态</div>
+        <div class="status-grid" id="healthBadges">
+          <span class="badge badge-muted">连接检查中...</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">记忆与运维</div>
+        <div class="action-list">
+          <button id="resetSessionBtn" class="btn btn-danger-soft" type="button">清空当前会话</button>
+          <button id="showProfileBtn" class="btn btn-soft" type="button">查看健康画像</button>
+          <button id="clearProfileBtn" class="btn btn-soft" type="button">清空健康画像</button>
+          <button id="showStatsBtn" class="btn btn-soft" type="button">查看 Agent 统计</button>
+          <button id="reloadKnowledgeBtn" class="btn btn-soft" type="button">重载知识库 + 清缓存</button>
+          <a class="btn btn-outline" href="/docs" target="_blank" rel="noopener">打开 Swagger /docs ↗</a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右侧主聊天区 -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div>
+          <h2 id="currentSessionTitle">-</h2>
+          <p id="sessionMetaText" class="header-sub">已加载 0 轮历史对话</p>
+        </div>
+        <button id="refreshHealthBtn" class="btn btn-soft btn-sm" type="button">刷新状态</button>
+      </header>
+
+      <div class="safety-banner" role="note">
+        <strong>健康与安全提示：</strong>本助手仅提供校园日常健康科普、症状整理与就医参考，<strong>不能替代专业医生诊断或开具处方</strong>。如遇胸痛、呼吸困难、晕厥、大出血、持续超高热等急危症状请立即拨打 <strong>120</strong>；如遇心理危机请拨打 24 小时全国心理援助热线 <strong>12356</strong>。
+      </div>
+
+      <div id="messagesContainer" class="messages"></div>
+
+      <form id="chatForm" class="composer">
+        <textarea
+          id="messageInput"
+          rows="2"
+          placeholder="描述你的身体不适、用药疑问、失眠压力或校医院咨询，按 Enter 发送..."
+        ></textarea>
+        <button id="sendBtn" class="btn btn-primary send-btn" type="submit">发送</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- 弹窗：展示画像 / 统计详情 -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">详情</h3>
+        <button id="modalCloseBtn" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <pre id="modalBody" class="modal-body"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

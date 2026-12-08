@@ -1,0 +1,11 @@
+services:
+  echomind:
+    build: .
+    image: echomind-cli:v1
+    env_file:
+      - .env
+    volumes:
+      - ./memory_data:/app/memory_data
+      - ./knowledge_data:/app/knowledge_data
+    stdin_open: true
+    tty: true

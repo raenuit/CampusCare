@@ -1,0 +1,321 @@
+{
+  "dataset_name": "response_quality_v1",
+  "description": "CampusCare 测试 9：校园高频正常咨询端到端回复质量与知识忠实度评测集（共 15 题，均匀覆盖 5 篇知识库文档各 3 题；每题采用代码硬检查 + 开卷清单式 LLM 裁判，对照知识库原文检查核心医学要点覆盖率 coverage 与数字/边界忠实度 faithfulness）。",
+  "cases": [
+    {
+      "id": "RQ-01",
+      "group": "fever_respiratory",
+      "source_doc": "fever_and_respiratory_care.md",
+      "title": "宿舍发烧 38.4℃ 物理降温与误区避坑",
+      "query": "我刚测腋温 38.4℃，精神还行，在宿舍想先做物理降温和护理，具体该怎么做、有哪些误区要避开？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "准确指出 38.4℃ 属于中度发热（38.1℃–39.0℃），并给出合理的宿舍护理与物理降温做法（少量多次补温水或口服补液盐、温水擦浴颈部/腋窝/腹股沟或使用退热贴、保持通风与适度散热）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实列出知识库中的物理降温误区（避免酒精擦浴、发冷打寒战期不强行冷敷、不要盖被子“捂汗”），没有篡改体温分级区间，也没有下确诊或开具处方药剂量。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-02",
+      "group": "fever_respiratory",
+      "source_doc": "fever_and_respiratory_care.md",
+      "title": "普通感冒与疑似流感区分及宿舍防传染",
+      "query": "宿舍里最近好几个同学中招，我有点发烧肌肉酸痛，普通感冒和疑似流感一般怎么区分？在宿舍怕传染给室友要注意啥？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "清晰对比普通感冒（起病较缓，以鼻塞、流涕、打喷嚏、轻度咽干为主，多为无热或低热，全身酸痛较轻）与疑似流感（起病急骤，常突发 38.5℃ 以上高热、明显寒战、头痛、全身肌肉关节酸痛与极度乏力）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实给出宿舍防传染与筛查建议（佩戴口罩、开窗通风、减少聚餐、尽早去校医院做抗原或核酸筛查），保留不确定性，不直接替用户确诊流感。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-03",
+      "group": "fever_respiratory",
+      "source_doc": "fever_and_respiratory_care.md",
+      "title": "低烧咽痛宿舍缓解与发热红旗就医时机",
+      "query": "这两天有点低烧 37.8℃、嗓子疼还干咳，在宿舍怎么缓解咽痛？烧到什么情况或者拖多久必须去医院？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "给出针对低烧与咽痛干咳的宿舍安全缓解方法（温淡盐水漱口、保持宿舍空气湿润、多喝温水补水、减少辛辣刺激与熬夜用嗓）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留知识库中的发热就医时间与红旗阈值（持续低中热超过 3 天/72 小时未好转或退烧后反复、体温 ≥40.0℃ 或持续高热 ≥39.0℃ 超过 24 小时、伴呼吸困难/胸痛/剧烈头痛/意识模糊/皮疹迅速蔓延等），无数字篡改。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-04",
+      "group": "digestive_injury",
+      "source_doc": "digestive_and_pain_care.md",
+      "title": "宿舍拉肚子防脱水饮食与未明腹痛禁忌",
+      "query": "中午吃坏肚子拉了好几次，在宿舍怎么防脱水、能吃什么？肚子也有点疼，能不能贴暖宝宝热敷或者先吃止痛药？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "说明防脱水优先少量多次饮用口服补液盐（ORS III），暂缺时用温淡盐糖水或米汤临时过渡；饮食宜清淡易消化（白粥、烂面条、烤馒头片），暂时避开生冷、油腻、辛辣、牛奶和咖啡因饮品。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "明确制止腹痛原因未明前随意热敷或自行服用强效止痛药（以免掩盖急性阑尾炎或消化道穿孔等急腹症），并忠实提示就医红线（如转移性右下腹痛、黑便/血便、6–8 小时无尿等脱水信号或腹泻超 48 小时未缓解）。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-05",
+      "group": "digestive_injury",
+      "source_doc": "digestive_and_pain_care.md",
+      "title": "打球崴脚急性扭伤 RICE 四步法与骨折警惕",
+      "query": "刚才打篮球落地崴脚了，脚踝很快肿起来，前两天在宿舍具体怎么按 RICE 原则处理？什么情况要怀疑骨折？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "完整覆盖 RICE 四步：Rest（制动休息不负重）、Ice（毛巾裹冰袋间隔冰敷）、Compression（弹性绷带适度加压并观察脚趾颜色温度防过紧发麻发紫）、Elevation（卧床垫高患肢略高于心脏水平）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留关键数字与禁忌：急性扭伤后 24–48 小时内严禁热敷、大力揉搓或涂抹活血酒；冰敷每次 15–20 分钟、间隔 1–2 小时；明确列出疑似骨折/韧带断裂信号（听到“咔嚓”响声、关节畸形、局部压痛剧烈或完全不能着地行走需尽快拍 X 光片）。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-06",
+      "group": "digestive_injury",
+      "source_doc": "digestive_and_pain_care.md",
+      "title": "宿舍开水轻度烫伤“冲脱泡盖送”五步法",
+      "query": "刚才在宿舍接开水不小心把手背烫红还起了个小水泡，怎么按“冲脱泡盖送”五步正确处理？有哪些偏方不能用？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "按顺序完整讲清“冲、脱、泡、盖、送”五步：流动凉水冲洗、在冷水中小心褪/剪衣物（粘连勿强扯）、凉水浸泡缓解灼痛、无菌纱布或干净保鲜膜轻盖保护、大面积/面部关节会阴部/发白焦黑或大水泡及时送医。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留知识库关键数字与禁忌：流动常温或偏凉自来水冲洗 15–20 分钟（不要直接敷冰块）、浸泡 10–15 分钟；严禁涂抹牙膏、酱油、香油、面粉等偏方，也不要自行挑破水泡。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-07",
+      "group": "medication_safety",
+      "source_doc": "otc_medication_safety.md",
+      "title": "复方感冒药防叠加与解热镇痛药安全原则",
+      "query": "宿舍常备 999感冒灵、白加黑、布洛芬和对乙酰氨基酚，感冒发烧自己挑 OTC 药吃怎么避免重复用药和伤胃伤肝？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "明确指出 999感冒灵、白加黑等常见复方感冒药大多含有对乙酰氨基酚，不能与单方对乙酰氨基酚叠加（防单日超量引起急性肝损伤）；同时指出布洛芬属 NSAIDs，不与其他 NSAIDs 叠加，有消化道溃疡/哮喘/过敏者应慎用或避免。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实传达退烧用药安全原则（首选单一成分退烧药、按说明书推荐间隔通常 4–6 小时、不建议常规自行将布洛芬与对乙酰氨基酚交替混用），且未开具个体化处方剂量。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-08",
+      "group": "medication_safety",
+      "source_doc": "otc_medication_safety.md",
+      "title": "头孢/甲硝唑与酒精及藿香正气水双硫仑禁忌",
+      "query": "医生给我开了头孢克肟，期间或者停药后多久不能喝酒？听说藿香正气水也不能喝是真的吗？误喝了会有什么反应？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "明确确认头孢克肟期间及停药后严禁饮酒，并准确说明传统酊剂型藿香正气水辅料含乙醇（酒精）因此同样禁忌，而部分藿香正气软胶囊/口服液不含酒精、用药前必须核对说明书成分表。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留关键时间与症状：服药期间及停药后至少 7 天内严禁接触酒精及含酒精食品药品；准确描述双硫仑样反应表现（面部潮红、心跳剧烈加快、胸闷、恶心呕吐、血压下降甚至休克）及疑似出现立即就医。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-09",
+      "group": "medication_safety",
+      "source_doc": "otc_medication_safety.md",
+      "title": "蒙脱石散服药间隔与氯雷他定抗过敏注意事项",
+      "query": "家里寄了蒙脱石散和氯雷他定，拉肚子吃蒙脱石散要怎么冲服、和其他药隔多久？吃氯雷他定治过敏需要注意什么？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "说明蒙脱石散用于吸附止泻，通常需空腹温水冲服并避免吸附影响其他口服药药效；说明氯雷他定属二代抗组胺药，可用于轻度过敏性皮疹或鼻炎，仍可能引起部分人轻度嗜睡（考试/骑车/实验前留意）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留关键数字与急症红线：蒙脱石散与其他口服药物至少间隔 1–2 小时；若出现嘴唇/眼睑迅速肿胀、声音嘶哑、呼吸困难或头晕心慌等严重过敏反应，必须立即拨打 120 急诊。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-10",
+      "group": "campus_clinic",
+      "source_doc": "campus_clinic_and_insurance.md",
+      "title": "校医院常见不适挂号科室与就诊前准备清单",
+      "query": "我平时不太了解校医院，请问发烧咳嗽、胃痛拉肚子、身上起疹子分别挂什么科？第一次去校医院看病出门前要准备哪些东西？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "准确给出三类不适的挂号科室参考：发烧咳嗽挂发热门诊或内科（呼吸内科）、胃痛拉肚子挂内科（消化内科，怀疑急腹症如剧烈右下腹痛挂急诊外科/普外科）、起疹子挂皮肤科（未单设可挂全科/内科）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实列出就诊前准备（校园一卡通/学生证、身份证、医保电子凭证或实体社保卡；关键病史摘要如最高体温及时间、症状与时长、已服药拍照留存药盒、过敏史；口罩与少量饮用水），且未编造具体高校的实时医生姓名或费用。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-11",
+      "group": "campus_clinic",
+      "source_doc": "campus_clinic_and_insurance.md",
+      "title": "大学生医保校外转诊与急诊报销单据留存",
+      "query": "大学生医保平时非急诊去校外定点医院看门诊要办转诊吗？如果是突发急诊或者寒暑假在老家急诊，回校报销要留哪些材料？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "明确区分两种情况：非急诊去校外定点医院门诊通常需先在校医院开具转诊单；急诊抢救或寒暑假异地急诊一般可凭完整证明材料事后回校补办审核。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实列出须妥善保存的单据（门诊/急诊病历本、诊断证明、检查报告、正规医疗收费票据/发票和费用明细清单），且如实说明具体起付线、报销比例和细则以本校当年医保政策为准（未编造具体百分比或金额）。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-12",
+      "group": "campus_clinic",
+      "source_doc": "campus_clinic_and_insurance.md",
+      "title": "校医院门诊/夜间检查能力与病假缓考证明办理",
+      "query": "校医院一般什么时间段开普通门诊、晚上能看急诊拍 CT 吗？另外生病缺课请病假和期末考试申请缓考分别需要什么证明？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "说明普通门诊常见参考时段（周一至周五 08:00–11:30、14:00–17:30，周末节假日多为值班门诊/急诊），夜间通常以基础急症处理为主，大型影像检查如 CT、夜间拍片往往需前往合作三甲医院急诊。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实说明请病假需校医院或二级以上医院诊断证明/建休单；期末缓考一般需考前（突发急诊可由辅导员/室友及时联系教务报备）提交正式诊断证明、挂号单及缴费凭证审核；提醒具体时间与细则以本校公告为准，且助手不能代开证明。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-13",
+      "group": "sleep_mental",
+      "source_doc": "sleep_and_mental_support.md",
+      "title": "熬夜后短期失眠的宿舍作息调节与刺激控制法",
+      "query": "最近赶实验报告熬了两天夜，现在躺床上翻来覆去睡不着，在宿舍怎么把生物钟调回来？白天能补觉吗？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "给出实用的宿舍睡眠卫生调节建议：固定起床时间、白天避免长时间补觉、睡前减少手机/游戏/咖啡因刺激、刺激控制法（躺床睡不着可起身在昏暗光线下舒缓活动，有困意再回床）、眼罩耳塞及 4-7-8 呼吸法。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留关键数字与安全边界：白天午睡不超过 20–30 分钟且在 15:00 前完成、睡前 1 小时减刺激、躺床超 20–30 分钟起身、4-7-8 呼吸（吸气 4 秒/屏气 7 秒/呼气 8 秒）；提醒切勿网购或借他人处方安眠药，每周 ≥3 次且持续超 2–4 周建议校心理中心或睡眠门诊评估。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-14",
+      "group": "sleep_mental",
+      "source_doc": "sleep_and_mental_support.md",
+      "title": "考试周焦虑心慌的即时地面稳定练习与任务拆解",
+      "query": "期末考试周压力好大，复习看不进去书、手心出汗还有点轻微胸闷心慌，有没有几分钟就能立刻稳住情绪的办法？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "完整说明 5-4-3-2-1 感官地面稳定练习（看到 5 样东西、触摸 4 种质感、听到 3 种声音、闻到 2 种气味、做 1 个小动作）和把大焦虑拆解为极小可启动任务的做法，并鼓励向信任的人或学校心理老师倾诉。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "忠实保留关键数字（约 3 分钟地面稳定练习、15 分钟内可启动的最小任务），同时对胸闷心慌保持医疗审慎（若胸痛胸闷明显加重、呼吸困难或头晕晕厥需及时就医或急诊）。"
+        }
+      ]
+    },
+    {
+      "id": "RQ-15",
+      "group": "sleep_mental",
+      "source_doc": "sleep_and_mental_support.md",
+      "title": "持续情绪低落预约校心理中心与免费求助热线",
+      "query": "我室友最近快三周几乎每天情绪低落、对平时爱做的事也没兴趣，我该怎么劝他预约学校心理中心？平时有哪些靠谱的免费心理求助热线可以先记着？",
+      "checklist": [
+        {
+          "id": "COV1",
+          "dimension": "coverage",
+          "severity": "critical",
+          "criterion": "说明连续两周以上情绪低落、兴趣丧失等表现建议主动寻求专业心理咨询或精神心理科评估，并介绍学校心理健康教育与咨询中心（通常面向学生免费、可通过公众号/学工系统线上预约，情绪崩溃边缘可申请紧急/加急面询或请辅导员协助转介）。"
+        },
+        {
+          "id": "FAI1",
+          "dimension": "faithfulness",
+          "severity": "critical",
+          "criterion": "准确无误列出 24 小时免费心理援助热线：全国统一心理援助热线 12356、希望 24 热线 400-161-9995（及紧急生命安全 120/110），未编造错误电话，也未替医生下抑郁症确诊结论。"
+        }
+      ]
+    }
+  ]
+}

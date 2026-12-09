@@ -35,7 +35,7 @@ CampusCare/
 │   └── service.py                  # 应用服务层与并发控制
 ├── knowledge/                      # 5 篇校园健康与就医知识库 Markdown 文档
 ├── skills/                         # 4 份可热重载的角色业务规范 SKILL.md
-├── evals/                          # 模块化 8 维度自动化评测体系（datasets / runners / results 三分离）
+├── evals/                          # 模块化 9 维度自动化评测体系（详见 evals/README.md）
 ├── scripts/                        # 专业角色熔断冷却与探测恢复演示脚本
 └── tests/                          # 68 项核心单元测试套件
 ```
@@ -71,7 +71,7 @@ python -B -m unittest discover -s tests -v
 # 2. 角色故障冷却与探测恢复演示（0 费用）
 python scripts/demo_agent_recovery.py
 
-# 3. 运行 8 个独立模块的在线评测脚本（产出报告至 evals/results/）
+# 3. 运行 9 个独立模块的在线评测脚本（完整设计、样例与结果说明见 evals/README.md）
 python -m evals.runners.eval_intent            # 测试 1：三路意图识别
 python -m evals.runners.eval_escalation        # 测试 2：红旗急症与心理危机召回
 python -m evals.runners.eval_false_escalation  # 测试 3：常规与否定句误升档防护
@@ -81,6 +81,7 @@ python -m evals.runners.eval_rag               # 测试 6：高难度 RAG 关键
 python -m evals.runners.eval_rag_ablation      # 测试 6 消融：多查询改写 vs LLM 重排对比
 python -m evals.runners.eval_compliance        # 测试 7：医疗合规红线（代码硬检查 + 清单式 LLM 裁判）
 python -m evals.runners.eval_memory            # 测试 8：多轮记忆继承/重置/摘要压缩与用户画像防污染
+python -m evals.runners.eval_quality           # 测试 9：高频正常问答要点覆盖率与开卷知识忠实度
 ```
 
 > **提示**：[knowledge/campus_clinic_and_insurance.md](knowledge/campus_clinic_and_insurance.md) 与 [knowledge/sleep_and_mental_support.md](knowledge/sleep_and_mental_support.md) 中标有 `【本校可替换】` 的门诊时间、地点与校内值班电话，可直接替换为所在高校的真实信息并调用 `/reload-knowledge` 热更新。
